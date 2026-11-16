@@ -6,16 +6,12 @@ import '../services/api_exception.dart';
 import '../services/car_hire_booking_service.dart';
 
 class CarHireBookingPage extends StatefulWidget {
-  const CarHireBookingPage({
-    super.key,
-    required this.vehicle,
-  });
+  const CarHireBookingPage({super.key, required this.vehicle});
 
   final CarHireVehicle vehicle;
 
   @override
-  State<CarHireBookingPage> createState() =>
-      _CarHireBookingPageState();
+  State<CarHireBookingPage> createState() => _CarHireBookingPageState();
 }
 
 class _CarHireBookingPageState extends State<CarHireBookingPage> {
@@ -52,15 +48,10 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
   int get _days {
     if (_pickupDate == null || _returnDate == null) return 1;
 
-    return _returnDate!
-            .difference(_pickupDate!)
-            .inDays
-            .clamp(0, 364) +
-        1;
+    return _returnDate!.difference(_pickupDate!).inDays.clamp(0, 364) + 1;
   }
 
-  double get _estimatedTotal =>
-      vehicle.pricePerDay * _days;
+  double get _estimatedTotal => vehicle.pricePerDay * _days;
 
   Future<void> _pickPickupDate() async {
     final now = DateTime.now();
@@ -75,8 +66,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
     setState(() {
       _pickupDate = selected;
-      if (_returnDate != null &&
-          _returnDate!.isBefore(selected)) {
+      if (_returnDate != null && _returnDate!.isBefore(selected)) {
         _returnDate = null;
       }
     });
@@ -84,8 +74,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
   Future<void> _pickReturnDate() async {
     final now = DateTime.now();
-    final first =
-        _pickupDate ?? DateTime(now.year, now.month, now.day);
+    final first = _pickupDate ?? DateTime(now.year, now.month, now.day);
 
     final selected = await showDatePicker(
       context: context,
@@ -102,8 +91,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
   Future<void> _pickPickupTime() async {
     final selected = await showTimePicker(
       context: context,
-      initialTime:
-          _pickupTime ?? const TimeOfDay(hour: 8, minute: 0),
+      initialTime: _pickupTime ?? const TimeOfDay(hour: 8, minute: 0),
     );
 
     if (selected != null && mounted) {
@@ -114,8 +102,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
   Future<void> _pickReturnTime() async {
     final selected = await showTimePicker(
       context: context,
-      initialTime:
-          _returnTime ?? const TimeOfDay(hour: 17, minute: 0),
+      initialTime: _returnTime ?? const TimeOfDay(hour: 17, minute: 0),
     );
 
     if (selected != null && mounted) {
@@ -138,8 +125,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
     setState(() => _submitting = true);
 
     try {
-      final booking =
-          await CarHireBookingService.instance.createBooking(
+      final booking = await CarHireBookingService.instance.createBooking(
         vehicle: vehicle,
         pickupDate: _pickupDate!,
         returnDate: _returnDate!,
@@ -165,9 +151,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
       }
     } catch (_) {
       if (mounted) {
-        _snack(
-          'The booking request could not be sent. Please try again.',
-        );
+        _snack('The booking request could not be sent. Please try again.');
       }
     } finally {
       if (mounted) {
@@ -176,9 +160,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
     }
   }
 
-  Future<void> _showSuccess(
-    CarHireBooking booking,
-  ) {
+  Future<void> _showSuccess(CarHireBooking booking) {
     return showDialog<void>(
       context: context,
       barrierDismissible: false,
@@ -194,18 +176,12 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
               color: _primary.withOpacity(.08),
               shape: BoxShape.circle,
             ),
-            child: const Icon(
-              Icons.check_rounded,
-              color: _primary,
-              size: 30,
-            ),
+            child: const Icon(Icons.check_rounded, color: _primary, size: 30),
           ),
           title: const Text(
             'Request Sent',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.w900,
-            ),
+            style: TextStyle(fontWeight: FontWeight.w900),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -228,8 +204,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
           actionsAlignment: MainAxisAlignment.center,
           actions: [
             FilledButton(
-              onPressed: () =>
-                  Navigator.pop(dialogContext),
+              onPressed: () => Navigator.pop(dialogContext),
               style: FilledButton.styleFrom(
                 backgroundColor: _primary,
                 shape: const StadiumBorder(),
@@ -244,10 +219,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
   void _snack(String message) {
     ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(message),
-        behavior: SnackBarBehavior.floating,
-      ),
+      SnackBar(content: Text(message), behavior: SnackBarBehavior.floating),
     );
   }
 
@@ -262,20 +234,13 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Book Vehicle',
-          style: TextStyle(
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(fontWeight: FontWeight.w900),
         ),
       ),
       body: Form(
         key: _formKey,
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(
-            18,
-            6,
-            18,
-            126,
-          ),
+          padding: const EdgeInsets.fromLTRB(18, 6, 18, 126),
           children: [
             _VehicleSummaryCard(vehicle: vehicle),
 
@@ -283,8 +248,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
             const _SectionTitle(
               title: 'Your Trip',
-              subtitle:
-                  'Choose the dates and times you need the vehicle.',
+              subtitle: 'Choose the dates and times you need the vehicle.',
             ),
             const SizedBox(height: 12),
 
@@ -338,8 +302,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
             const _SectionTitle(
               title: 'Locations',
-              subtitle:
-                  'Tell the operator where the vehicle should meet you.',
+              subtitle: 'Tell the operator where the vehicle should meet you.',
             ),
             const SizedBox(height: 12),
 
@@ -348,10 +311,11 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
               label: 'Pick-up location',
               hint: 'e.g. Entebbe International Airport',
               icon: Icons.trip_origin_rounded,
-              validator: (value) =>
-                  value == null || value.trim().isEmpty
-                      ? 'Enter the pick-up location.'
-                      : null,
+              validator:
+                  (value) =>
+                      value == null || value.trim().isEmpty
+                          ? 'Enter the pick-up location.'
+                          : null,
             ),
 
             const SizedBox(height: 12),
@@ -367,8 +331,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
             const _SectionTitle(
               title: 'Hire Preference',
-              subtitle:
-                  'Choose how you want to use the vehicle.',
+              subtitle: 'Choose how you want to use the vehicle.',
             ),
             const SizedBox(height: 12),
 
@@ -378,11 +341,8 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
                   child: _HireTypeCard(
                     title: 'With Driver',
                     subtitle: 'Safari driver included',
-                    selected:
-                        _hireType == 'with_driver',
-                    onTap: () => setState(
-                      () => _hireType = 'with_driver',
-                    ),
+                    selected: _hireType == 'with_driver',
+                    onTap: () => setState(() => _hireType = 'with_driver'),
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -390,11 +350,8 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
                   child: _HireTypeCard(
                     title: 'Self Drive',
                     subtitle: 'Subject to approval',
-                    selected:
-                        _hireType == 'self_drive',
-                    onTap: () => setState(
-                      () => _hireType = 'self_drive',
-                    ),
+                    selected: _hireType == 'self_drive',
+                    onTap: () => setState(() => _hireType = 'self_drive'),
                   ),
                 ),
               ],
@@ -412,8 +369,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
                 children: [
                   const Expanded(
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           'Passengers',
@@ -434,33 +390,25 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
                     ),
                   ),
                   IconButton(
-                    onPressed: _passengers > 1
-                        ? () => setState(
-                              () => _passengers--,
-                            )
-                        : null,
-                    icon: const Icon(
-                      Icons.remove_circle_outline,
-                    ),
+                    onPressed:
+                        _passengers > 1
+                            ? () => setState(() => _passengers--)
+                            : null,
+                    icon: const Icon(Icons.remove_circle_outline),
                     color: _primary,
                   ),
                   Text(
                     '$_passengers',
-                    style: theme.textTheme.titleMedium
-                        ?.copyWith(
+                    style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.w900,
                     ),
                   ),
                   IconButton(
-                    onPressed: vehicle.seats == null ||
-                            _passengers < vehicle.seats!
-                        ? () => setState(
-                              () => _passengers++,
-                            )
-                        : null,
-                    icon: const Icon(
-                      Icons.add_circle_outline,
-                    ),
+                    onPressed:
+                        vehicle.seats == null || _passengers < vehicle.seats!
+                            ? () => setState(() => _passengers++)
+                            : null,
+                    icon: const Icon(Icons.add_circle_outline),
                     color: _primary,
                   ),
                 ],
@@ -471,16 +419,14 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
             const _SectionTitle(
               title: 'Special Requests',
-              subtitle:
-                  'Optional details that will help the operator prepare.',
+              subtitle: 'Optional details that will help the operator prepare.',
             ),
             const SizedBox(height: 12),
 
             _PremiumTextField(
               controller: _specialRequests,
               label: 'Trip notes',
-              hint:
-                  'Route, luggage, border crossing, child seats...',
+              hint: 'Route, luggage, border crossing, child seats...',
               icon: Icons.notes_rounded,
               minLines: 4,
               maxLines: 6,
@@ -499,8 +445,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 
       bottomNavigationBar: SafeArea(
         top: false,
-        minimum:
-            const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: Container(
           padding: const EdgeInsets.all(9),
           decoration: BoxDecoration(
@@ -523,21 +468,20 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
                 foregroundColor: Colors.white,
                 shape: const StadiumBorder(),
               ),
-              child: _submitting
-                  ? const SizedBox(
-                      width: 22,
-                      height: 22,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2.4,
-                        color: Colors.white,
+              child:
+                  _submitting
+                      ? const SizedBox(
+                        width: 22,
+                        height: 22,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2.4,
+                          color: Colors.white,
+                        ),
+                      )
+                      : const Text(
+                        'Send Booking Request',
+                        style: TextStyle(fontWeight: FontWeight.w900),
                       ),
-                    )
-                  : const Text(
-                      'Send Booking Request',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                      ),
-                    ),
             ),
           ),
         ),
@@ -556,13 +500,9 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
   static String _timeText(TimeOfDay? value) {
     if (value == null) return 'Optional';
 
-    final hour = value.hourOfPeriod == 0
-        ? 12
-        : value.hourOfPeriod;
-    final minute =
-        value.minute.toString().padLeft(2, '0');
-    final period =
-        value.period == DayPeriod.am ? 'AM' : 'PM';
+    final hour = value.hourOfPeriod == 0 ? 12 : value.hourOfPeriod;
+    final minute = value.minute.toString().padLeft(2, '0');
+    final period = value.period == DayPeriod.am ? 'AM' : 'PM';
 
     return '$hour:$minute $period';
   }
@@ -576,9 +516,7 @@ class _CarHireBookingPageState extends State<CarHireBookingPage> {
 }
 
 class _VehicleSummaryCard extends StatelessWidget {
-  const _VehicleSummaryCard({
-    required this.vehicle,
-  });
+  const _VehicleSummaryCard({required this.vehicle});
 
   final CarHireVehicle vehicle;
 
@@ -598,35 +536,35 @@ class _VehicleSummaryCard extends StatelessWidget {
           SizedBox(
             width: 126,
             height: double.infinity,
-            child: vehicle.imageUrl.isEmpty
-                ? Container(
-                    color: primary.withOpacity(.08),
-                    child: const Icon(
-                      Icons.directions_car_filled_rounded,
-                      color: primary,
-                      size: 42,
-                    ),
-                  )
-                : Image.network(
-                    vehicle.imageUrl,
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, __, ___) =>
-                        Container(
+            child:
+                vehicle.imageUrl.isEmpty
+                    ? Container(
                       color: primary.withOpacity(.08),
                       child: const Icon(
                         Icons.directions_car_filled_rounded,
                         color: primary,
                         size: 42,
                       ),
+                    )
+                    : Image.network(
+                      vehicle.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder:
+                          (_, __, ___) => Container(
+                            color: primary.withOpacity(.08),
+                            child: const Icon(
+                              Icons.directions_car_filled_rounded,
+                              color: primary,
+                              size: 42,
+                            ),
+                          ),
                     ),
-                  ),
           ),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.all(14),
               child: Column(
-                crossAxisAlignment:
-                    CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     vehicle.name,
@@ -667,10 +605,7 @@ class _VehicleSummaryCard extends StatelessWidget {
 }
 
 class _SectionTitle extends StatelessWidget {
-  const _SectionTitle({
-    required this.title,
-    required this.subtitle,
-  });
+  const _SectionTitle({required this.title, required this.subtitle});
 
   final String title;
   final String subtitle;
@@ -682,20 +617,18 @@ class _SectionTitle extends StatelessWidget {
       children: [
         Text(
           title,
-          style:
-              Theme.of(context).textTheme.titleLarge?.copyWith(
-                    color: const Color(0xFF165B5D),
-                    fontWeight: FontWeight.w900,
-                  ),
+          style: Theme.of(context).textTheme.titleLarge?.copyWith(
+            color: const Color(0xFF165B5D),
+            fontWeight: FontWeight.w900,
+          ),
         ),
         const SizedBox(height: 3),
         Text(
           subtitle,
-          style:
-              Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: const Color(0xFF737D79),
-                    height: 1.4,
-                  ),
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+            color: const Color(0xFF737D79),
+            height: 1.4,
+          ),
         ),
       ],
     );
@@ -727,19 +660,12 @@ class _SelectionCard extends StatelessWidget {
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(20),
-            border: Border.all(
-              color:
-                  const Color(0xFF165B5D).withOpacity(.07),
-            ),
+            border: Border.all(color: const Color(0xFF165B5D).withOpacity(.07)),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                icon,
-                color: const Color(0xFF165B5D),
-                size: 19,
-              ),
+              Icon(icon, color: const Color(0xFF165B5D), size: 19),
               const SizedBox(height: 9),
               Text(
                 label,
@@ -785,9 +711,7 @@ class _HireTypeCard extends StatelessWidget {
     const primary = Color(0xFF165B5D);
 
     return Material(
-      color: selected
-          ? primary.withOpacity(.07)
-          : Colors.white,
+      color: selected ? primary.withOpacity(.07) : Colors.white,
       borderRadius: BorderRadius.circular(21),
       child: InkWell(
         onTap: onTap,
@@ -797,9 +721,10 @@ class _HireTypeCard extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(21),
             border: Border.all(
-              color: selected
-                  ? primary.withOpacity(.35)
-                  : primary.withOpacity(.07),
+              color:
+                  selected
+                      ? primary.withOpacity(.35)
+                      : primary.withOpacity(.07),
             ),
           ),
           child: Column(
@@ -826,10 +751,7 @@ class _HireTypeCard extends StatelessWidget {
               const SizedBox(height: 3),
               Text(
                 subtitle,
-                style: const TextStyle(
-                  color: Color(0xFF737D79),
-                  fontSize: 11,
-                ),
+                style: const TextStyle(color: Color(0xFF737D79), fontSize: 11),
               ),
             ],
           ),
@@ -869,9 +791,7 @@ class _PremiumTextField extends StatelessWidget {
         labelText: label,
         hintText: hint,
         alignLabelWithHint: maxLines > 1,
-        prefixIcon: maxLines == 1
-            ? Icon(icon)
-            : null,
+        prefixIcon: maxLines == 1 ? Icon(icon) : null,
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
@@ -881,16 +801,12 @@ class _PremiumTextField extends StatelessWidget {
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
           borderSide: BorderSide(
-            color:
-                const Color(0xFF165B5D).withOpacity(.07),
+            color: const Color(0xFF165B5D).withOpacity(.07),
           ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(20),
-          borderSide: const BorderSide(
-            color: Color(0xFF165B5D),
-            width: 1.2,
-          ),
+          borderSide: const BorderSide(color: Color(0xFF165B5D), width: 1.2),
         ),
       ),
     );
@@ -948,9 +864,7 @@ class _PriceSummary extends StatelessWidget {
             children: [
               Text(
                 '$currency ${vehicle.pricePerDay.toStringAsFixed(0)} × $days',
-                style: TextStyle(
-                  color: Colors.white.withOpacity(.72),
-                ),
+                style: TextStyle(color: Colors.white.withOpacity(.72)),
               ),
               const Spacer(),
               Text(
@@ -964,10 +878,7 @@ class _PriceSummary extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 11),
-          Divider(
-            height: 1,
-            color: Colors.white.withOpacity(.16),
-          ),
+          Divider(height: 1, color: Colors.white.withOpacity(.16)),
           const SizedBox(height: 11),
           Text(
             'Estimated total only. The tour operator will confirm availability and the final price before the booking is confirmed.',

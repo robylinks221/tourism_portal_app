@@ -98,11 +98,7 @@ class _CountryHero extends StatelessWidget {
             gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                Color(0x18000000),
-                Color(0x28000000),
-                Color(0xE0001D1B),
-              ],
+              colors: [Color(0x18000000), Color(0x28000000), Color(0xE0001D1B)],
               stops: [0, .45, 1],
             ),
           ),

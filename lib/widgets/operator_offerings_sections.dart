@@ -6,6 +6,7 @@ import '../models/discovery_item.dart';
 import '../models/operator_management.dart';
 import '../models/safari_mood.dart';
 import '../pages/car_hire_page.dart';
+import '../pages/tour_details_page.dart';
 import '../services/catalog_service.dart';
 import '../services/discovery_store.dart';
 import '../services/operator_offerings_service.dart';
@@ -55,9 +56,7 @@ class _OperatorOfferingsSectionsState extends State<OperatorOfferingsSections> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _TourSection(
-          tours: tours,
-        ),
+        _TourSection(tours: tours),
         const SizedBox(height: 30),
         _VehicleSection(vehicles: offerings.vehicles),
       ],
@@ -88,31 +87,36 @@ class _OperatorOfferingsSectionsState extends State<OperatorOfferingsSections> {
             final offerings = data.offerings;
             final catalog = data.catalog;
             final country = widget.countryName?.trim().toLowerCase();
-            final destinationIds = country == null || country.isEmpty
-                ? <int>{}
-                : catalog.destinations
-                    .where(
-                      (destination) =>
-                          (destination.country ?? '').trim().toLowerCase() ==
-                          country,
-                    )
-                    .map((destination) => destination.id)
-                    .toSet();
-            final countryTours = country == null || country.isEmpty
-                ? offerings.tours
-                : offerings.tours
-                    .where(
-                      (tour) =>
-                          tour.destinationIds.any(destinationIds.contains),
-                    )
-                    .toList();
+            final destinationIds =
+                country == null || country.isEmpty
+                    ? <int>{}
+                    : catalog.destinations
+                        .where(
+                          (destination) =>
+                              (destination.country ?? '')
+                                  .trim()
+                                  .toLowerCase() ==
+                              country,
+                        )
+                        .map((destination) => destination.id)
+                        .toSet();
+            final countryTours =
+                country == null || country.isEmpty
+                    ? offerings.tours
+                    : offerings.tours
+                        .where(
+                          (tour) =>
+                              tour.destinationIds.any(destinationIds.contains),
+                        )
+                        .toList();
             final activityIds =
                 countryTours.expand((tour) => tour.activityIds).toSet();
-            final countryActivities = country == null || country.isEmpty
-                ? catalog.activities
-                : catalog.activities
-                    .where((activity) => activityIds.contains(activity.id))
-                    .toList();
+            final countryActivities =
+                country == null || country.isEmpty
+                    ? catalog.activities
+                    : catalog.activities
+                        .where((activity) => activityIds.contains(activity.id))
+                        .toList();
             final selectedMood = safariMoodByKey(
               catalog.moods,
               selectedMoodKey,
@@ -188,9 +192,10 @@ class _TourSection extends StatelessWidget {
               return _PremiumLocalSafariCard(
                 tour: tour,
                 onTap: () => _openTour(context, tour),
-                onProviderTap: tour.operatorId > 0
-                    ? () => _showProvider(context, tour)
-                    : null,
+                onProviderTap:
+                    tour.operatorId > 0
+                        ? () => _showProvider(context, tour)
+                        : null,
               );
             },
           ),
@@ -201,9 +206,7 @@ class _TourSection extends StatelessWidget {
 }
 
 class _LocalExpertSafarisHeader extends StatelessWidget {
-  const _LocalExpertSafarisHeader({
-    required this.total,
-  });
+  const _LocalExpertSafarisHeader({required this.total});
 
   final int total;
 
@@ -250,10 +253,7 @@ class _LocalExpertSafarisHeader extends StatelessWidget {
         if (total > 0) ...[
           const SizedBox(width: 12),
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 11,
-              vertical: 7,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
             decoration: BoxDecoration(
               color: const Color(0xFF165B5D).withOpacity(.07),
               borderRadius: BorderRadius.circular(999),
@@ -289,9 +289,10 @@ class _PremiumLocalSafariCard extends StatelessWidget {
     final record = DiscoveryRecord.fromTour(tour);
 
     return SizedBox(
-      width: (MediaQuery.sizeOf(context).width * .74)
-          .clamp(260.0, 292.0)
-          .toDouble(),
+      width:
+          (MediaQuery.sizeOf(context).width * .74)
+              .clamp(260.0, 292.0)
+              .toDouble(),
       child: Material(
         color: Colors.white,
         surfaceTintColor: Colors.transparent,
@@ -342,16 +343,17 @@ class _PremiumLocalSafariCard extends StatelessWidget {
                       child: AnimatedBuilder(
                         animation: DiscoveryStore.instance,
                         builder: (context, _) {
-                          final saved =
-                              DiscoveryStore.instance.isSaved(record);
+                          final saved = DiscoveryStore.instance.isSaved(record);
 
                           return Material(
                             color: Colors.white.withOpacity(.92),
                             shape: const CircleBorder(),
                             elevation: 2,
                             child: InkWell(
-                              onTap: () =>
-                                  DiscoveryStore.instance.toggleSaved(record),
+                              onTap:
+                                  () => DiscoveryStore.instance.toggleSaved(
+                                    record,
+                                  ),
                               customBorder: const CircleBorder(),
                               child: SizedBox(
                                 width: 39,
@@ -360,9 +362,10 @@ class _PremiumLocalSafariCard extends StatelessWidget {
                                   saved
                                       ? Icons.favorite_rounded
                                       : Icons.favorite_border_rounded,
-                                  color: saved
-                                      ? const Color(0xFFF46627)
-                                      : const Color(0xFF165B5D),
+                                  color:
+                                      saved
+                                          ? const Color(0xFFF46627)
+                                          : const Color(0xFF165B5D),
                                   size: 20,
                                 ),
                               ),
@@ -414,22 +417,22 @@ class _PremiumLocalSafariCard extends StatelessWidget {
                                       tour.isGuideLed
                                           ? 'Guided by'
                                           : 'Created by',
-                                      style:
-                                          theme.textTheme.labelSmall?.copyWith(
-                                        color: const Color(0xFF7A8380),
-                                        fontWeight: FontWeight.w700,
-                                      ),
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: const Color(0xFF7A8380),
+                                            fontWeight: FontWeight.w700,
+                                          ),
                                     ),
                                     const SizedBox(height: 1),
                                     Text(
                                       tour.operatorName,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style:
-                                          theme.textTheme.labelLarge?.copyWith(
-                                        color: const Color(0xFF165B5D),
-                                        fontWeight: FontWeight.w900,
-                                      ),
+                                      style: theme.textTheme.labelLarge
+                                          ?.copyWith(
+                                            color: const Color(0xFF165B5D),
+                                            fontWeight: FontWeight.w900,
+                                          ),
                                     ),
                                   ],
                                 ),
@@ -497,9 +500,7 @@ class _PremiumLocalSafariCard extends StatelessWidget {
 }
 
 class _TourCountryBadge extends StatelessWidget {
-  const _TourCountryBadge({
-    required this.tour,
-  });
+  const _TourCountryBadge({required this.tour});
 
   final OperatorTour tour;
 
@@ -507,27 +508,20 @@ class _TourCountryBadge extends StatelessWidget {
   Widget build(BuildContext context) {
     final countries = tour.countryNames;
 
-    final label = countries.isNotEmpty
-        ? countries.join(' • ').toUpperCase()
-        : tour.destinationNames.isNotEmpty
-            ? tour.destinationNames.first.toUpperCase()
-            : 'EAST AFRICA';
+    final label =
+        countries.isNotEmpty
+            ? countries.join(' • ').toUpperCase()
+            : _safariDestinationLabel(tour).toUpperCase();
 
     return Align(
       alignment: Alignment.centerLeft,
       child: Container(
         constraints: const BoxConstraints(maxWidth: 205),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 10,
-          vertical: 6,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white.withOpacity(.17),
           borderRadius: BorderRadius.circular(999),
-          border: Border.all(
-            color: Colors.white.withOpacity(.40),
-            width: .8,
-          ),
+          border: Border.all(color: Colors.white.withOpacity(.40), width: .8),
         ),
         child: Text(
           label,
@@ -546,19 +540,14 @@ class _TourCountryBadge extends StatelessWidget {
 }
 
 class _TourMetaPill extends StatelessWidget {
-  const _TourMetaPill({
-    required this.text,
-  });
+  const _TourMetaPill({required this.text});
 
   final String text;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 10,
-        vertical: 7,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
       decoration: BoxDecoration(
         color: const Color(0xFF165B5D).withOpacity(.07),
         borderRadius: BorderRadius.circular(999),
@@ -566,9 +555,9 @@ class _TourMetaPill extends StatelessWidget {
       child: Text(
         text,
         style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: const Color(0xFF165B5D),
-              fontWeight: FontWeight.w900,
-            ),
+          color: const Color(0xFF165B5D),
+          fontWeight: FontWeight.w900,
+        ),
       ),
     );
   }
@@ -665,15 +654,17 @@ class _VehicleSection extends StatelessWidget {
 
                 return _PremiumVehiclePreviewCard(
                   vehicle: vehicle,
-                  onTap: () => Navigator.push<void>(
-                    context,
-                    MaterialPageRoute<void>(
-                      builder: (_) => CarHirePage(
-                        vehicles: vehicles,
-                        initialVehicleId: vehicle.id,
+                  onTap:
+                      () => Navigator.push<void>(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder:
+                              (_) => CarHirePage(
+                                vehicles: vehicles,
+                                initialVehicleId: vehicle.id,
+                              ),
+                        ),
                       ),
-                    ),
-                  ),
                 );
               },
             ),
@@ -702,9 +693,10 @@ class _PremiumVehiclePreviewCard extends StatelessWidget {
     ];
 
     return SizedBox(
-      width: (MediaQuery.sizeOf(context).width * .68)
-          .clamp(238.0, 270.0)
-          .toDouble(),
+      width:
+          (MediaQuery.sizeOf(context).width * .68)
+              .clamp(238.0, 270.0)
+              .toDouble(),
       child: Material(
         color: Colors.white,
         borderRadius: BorderRadius.circular(25),
@@ -1129,7 +1121,10 @@ class _OfferingImage extends StatelessWidget {
 Future<void> _openTour(BuildContext context, OperatorTour tour) async {
   await DiscoveryStore.instance.recordView(DiscoveryRecord.fromTour(tour));
   if (!context.mounted) return;
-  return _showTour(context, tour);
+  return Navigator.push<void>(
+    context,
+    MaterialPageRoute<void>(builder: (_) => TourDetailsPage(tour: tour)),
+  );
 }
 
 Future<void> _showTour(BuildContext context, OperatorTour tour) {
@@ -1147,8 +1142,7 @@ Future<void> _showTour(BuildContext context, OperatorTour tour) {
           price: _usd(tour.price),
           facts: [
             '${tour.days} ${tour.days == 1 ? 'day' : 'days'}',
-            if (tour.destinationNames.isNotEmpty)
-              'Destinations: ${tour.destinationNames.join(', ')}',
+            if (tour.destinationNames.isNotEmpty) _safariDestinationLabel(tour),
             if (tour.activityNames.isNotEmpty)
               'Activities: ${tour.activityNames.join(', ')}',
           ],
@@ -1332,4 +1326,17 @@ String _usd(double value) {
     buffer.write(digits[index]);
   }
   return 'USD $buffer${parts.length == 2 ? '.${parts[1]}' : ''}';
+}
+
+String _safariDestinationLabel(OperatorTour tour) {
+  final ids = tour.destinationIds.where((id) => id > 0).toSet();
+  final count =
+      ids.isNotEmpty
+          ? ids.length
+          : tour.destinationNames
+              .map((name) => name.trim().toLowerCase())
+              .where((name) => name.isNotEmpty)
+              .toSet()
+              .length;
+  return '$count ${count == 1 ? 'Destination' : 'Destinations'}';
 }

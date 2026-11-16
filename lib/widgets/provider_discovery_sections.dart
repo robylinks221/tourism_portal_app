@@ -101,16 +101,19 @@ class _ProviderDiscoverySectionsState extends State<ProviderDiscoverySections> {
 
         final rawProviders = snapshot.data!;
         final country = widget.countryName?.trim();
-        final providers = country == null || country.isEmpty
-            ? rawProviders
-            : FeaturedProviders(
-                guides: rawProviders.guides
-                    .where((member) => member.operatesIn(country))
-                    .toList(),
-                operators: rawProviders.operators
-                    .where((member) => member.operatesIn(country))
-                    .toList(),
-              );
+        final providers =
+            country == null || country.isEmpty
+                ? rawProviders
+                : FeaturedProviders(
+                  guides:
+                      rawProviders.guides
+                          .where((member) => member.operatesIn(country))
+                          .toList(),
+                  operators:
+                      rawProviders.operators
+                          .where((member) => member.operatesIn(country))
+                          .toList(),
+                );
         if (providers.guides.isEmpty && providers.operators.isEmpty) {
           return const AppStatePanel(
             title: 'No providers are available yet',
@@ -333,9 +336,11 @@ class _ProviderTypeTabs extends StatelessWidget {
                 Navigator.push<void>(
                   context,
                   MaterialPageRoute<void>(
-                    builder: (_) => showOperators
-                        ? const AllTourOperatorsPage()
-                        : const AllTouristGuidesPage(),
+                    builder:
+                        (_) =>
+                            showOperators
+                                ? const AllTourOperatorsPage()
+                                : const AllTouristGuidesPage(),
                   ),
                 );
               },
@@ -548,11 +553,7 @@ class _LocalExpertCard extends StatelessWidget {
       elevation: 8,
       shadowColor: Colors.black.withOpacity(.16),
       child: InkWell(
-        onTap: () => _openProviderProfile(
-          context,
-          member,
-          isGuest: isGuest,
-        ),
+        onTap: () => _openProviderProfile(context, member, isGuest: isGuest),
         splashColor: const Color(0xFF165B5D).withOpacity(.05),
         highlightColor: const Color(0xFF165B5D).withOpacity(.025),
         child: Container(
@@ -568,91 +569,173 @@ class _LocalExpertCard extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 14, 16, 15),
                 child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          _PremiumProviderAvatar(
-                            member: member,
-                            size: 72,
-                            borderColor: Colors.white,
-                            borderWidth: 2,
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Flexible(
-                                      child: Text(
-                                        member.name,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: theme.textTheme.titleMedium
-                                            ?.copyWith(
-                                          color: const Color(0xFF17211F),
-                                          fontWeight: FontWeight.w900,
-                                          height: 1.05,
-                                          letterSpacing: -.35,
-                                        ),
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        _PremiumProviderAvatar(
+                          member: member,
+                          size: 72,
+                          borderColor: Colors.white,
+                          borderWidth: 2,
+                        ),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  Flexible(
+                                    child: Text(
+                                      member.name,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                            color: const Color(0xFF17211F),
+                                            fontWeight: FontWeight.w900,
+                                            height: 1.05,
+                                            letterSpacing: -.35,
+                                          ),
+                                    ),
+                                  ),
+                                  if (member.isVerified) ...[
+                                    const SizedBox(width: 5),
+                                    const Tooltip(
+                                      message: 'Verified provider',
+                                      child: Icon(
+                                        Icons.verified_rounded,
+                                        color: Color(0xFF165B5D),
+                                        size: 18,
                                       ),
                                     ),
-                                    if (member.isVerified) ...[
-                                      const SizedBox(width: 5),
-                                      const Tooltip(
-                                        message: 'Verified provider',
-                                        child: Icon(
-                                          Icons.verified_rounded,
-                                          color: Color(0xFF165B5D),
-                                          size: 18,
-                                        ),
-                                      ),
-                                    ],
                                   ],
-                                ),
-                                const SizedBox(height: 4),
-                                Text(
-                                  isOperator ? 'Tour Operator' : 'Safari Guide',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: const Color(0xFF165B5D),
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-
-                      const SizedBox(height: 12),
-
-                      Row(
-                        children: [
-                          _PremiumRating(member: member),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: Text(
-                              _joinedAgoLabel(member.joinedAt),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodySmall?.copyWith(
-                                color: colors.onSurface.withOpacity(.58),
-                                fontWeight: FontWeight.w700,
+                                ],
                               ),
+                              const SizedBox(height: 4),
+                              Text(
+                                isOperator ? 'Tour Operator' : 'Safari Guide',
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: const Color(0xFF165B5D),
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 12),
+
+                    Row(
+                      children: [
+                        _PremiumRating(member: member),
+                        const SizedBox(width: 10),
+                        Expanded(
+                          child: Text(
+                            _joinedAgoLabel(member.joinedAt),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: colors.onSurface.withOpacity(.58),
+                              fontWeight: FontWeight.w700,
                             ),
                           ),
-                          const SizedBox(width: 8),
-                          _InlineSaveProviderButton(
-                            member: member,
-                            isGuest: isGuest,
-                          ),
-                        ],
-                      ),
+                        ),
+                        const SizedBox(width: 8),
+                        _InlineSaveProviderButton(
+                          member: member,
+                          isGuest: isGuest,
+                        ),
+                      ],
+                    ),
 
-                      const SizedBox(height: 10),
+                    const SizedBox(height: 10),
+
+                    Divider(
+                      height: 1,
+                      thickness: .8,
+                      color: colors.outlineVariant.withOpacity(.62),
+                    ),
+
+                    const SizedBox(height: 10),
+
+                    Row(
+                      children: [
+                        const Icon(
+                          Icons.location_on_outlined,
+                          size: 17,
+                          color: Color(0xFF165B5D),
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          'Based in',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: colors.onSurface.withOpacity(.60),
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(width: 7),
+                        _RectangularCountryFlag(
+                          countryName:
+                              member.country.trim().isNotEmpty
+                                  ? member.country.trim()
+                                  : member.location.trim(),
+                          width: 27,
+                          height: 18,
+                        ),
+                        const SizedBox(width: 7),
+                        Expanded(
+                          child: Text(
+                            member.country.trim().isNotEmpty
+                                ? member.country.trim()
+                                : member.location.trim().isNotEmpty
+                                ? member.location.trim()
+                                : 'East Africa',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: const Color(0xFF17211F),
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 8,
+                            vertical: 6,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF5F7F4),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(
+                                Icons.visibility_outlined,
+                                size: 15,
+                                color: Color(0xFF165B5D),
+                              ),
+                              const SizedBox(width: 4),
+                              Text(
+                                '${member.viewCount}',
+                                style: theme.textTheme.labelMedium?.copyWith(
+                                  color: const Color(0xFF165B5D),
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    if (showOperatingCountries) ...[
+                      const SizedBox(height: 12),
 
                       Divider(
                         height: 1,
@@ -662,106 +745,24 @@ class _LocalExpertCard extends StatelessWidget {
 
                       const SizedBox(height: 10),
 
-                      Row(
-                        children: [
-                          const Icon(
-                            Icons.location_on_outlined,
-                            size: 17,
-                            color: Color(0xFF165B5D),
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            'Based in',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: colors.onSurface.withOpacity(.60),
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(width: 7),
-                          _RectangularCountryFlag(
-                            countryName:
-                                member.country.trim().isNotEmpty
-                                    ? member.country.trim()
-                                    : member.location.trim(),
-                            width: 27,
-                            height: 18,
-                          ),
-                          const SizedBox(width: 7),
-                          Expanded(
-                            child: Text(
-                              member.country.trim().isNotEmpty
-                                  ? member.country.trim()
-                                  : member.location.trim().isNotEmpty
-                                  ? member.location.trim()
-                                  : 'East Africa',
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: theme.textTheme.bodyMedium?.copyWith(
-                                color: const Color(0xFF17211F),
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                          ),
-                          Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 6,
-                            ),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF5F7F4),
-                              borderRadius: BorderRadius.circular(999),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                const Icon(
-                                  Icons.visibility_outlined,
-                                  size: 15,
-                                  color: Color(0xFF165B5D),
-                                ),
-                                const SizedBox(width: 4),
-                                Text(
-                                  '${member.viewCount}',
-                                  style: theme.textTheme.labelMedium?.copyWith(
-                                    color: const Color(0xFF165B5D),
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
+                      Text(
+                        'OPERATES IN',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colors.onSurface.withOpacity(.58),
+                          fontWeight: FontWeight.w900,
+                          letterSpacing: .65,
+                        ),
                       ),
 
-                      if (showOperatingCountries) ...[
-                        const SizedBox(height: 12),
+                      const SizedBox(height: 7),
 
-                        Divider(
-                          height: 1,
-                          thickness: .8,
-                          color: colors.outlineVariant.withOpacity(.62),
-                        ),
-
-                        const SizedBox(height: 10),
-
-                        Text(
-                          'OPERATES IN',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: colors.onSurface.withOpacity(.58),
-                            fontWeight: FontWeight.w900,
-                            letterSpacing: .65,
-                          ),
-                        ),
-
-                        const SizedBox(height: 7),
-
-                        Align(
-                          alignment: Alignment.topLeft,
-                          child: _PremiumOperatingCountryChips(member: member),
-                        ),
-                      ],
+                      Align(
+                        alignment: Alignment.topLeft,
+                        child: _PremiumOperatingCountryChips(member: member),
+                      ),
                     ],
-                  ),
+                  ],
+                ),
               ),
             ],
           ),
@@ -770,7 +771,6 @@ class _LocalExpertCard extends StatelessWidget {
     );
   }
 }
-
 
 class _InlineSaveProviderButton extends StatelessWidget {
   const _InlineSaveProviderButton({
@@ -791,9 +791,10 @@ class _InlineSaveProviderButton extends StatelessWidget {
         final saved = DiscoveryStore.instance.isSaved(record);
 
         return Material(
-          color: saved
-              ? const Color(0xFFF46627).withOpacity(.12)
-              : const Color(0xFF165B5D).withOpacity(.07),
+          color:
+              saved
+                  ? const Color(0xFFF46627).withOpacity(.12)
+                  : const Color(0xFF165B5D).withOpacity(.07),
           shape: const CircleBorder(),
           child: InkWell(
             onTap: () async {
@@ -814,13 +815,10 @@ class _InlineSaveProviderButton extends StatelessWidget {
               width: 40,
               height: 40,
               child: Icon(
-                saved
-                    ? Icons.favorite_rounded
-                    : Icons.favorite_border_rounded,
+                saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
                 size: 20,
-                color: saved
-                    ? const Color(0xFFF46627)
-                    : const Color(0xFF165B5D),
+                color:
+                    saved ? const Color(0xFFF46627) : const Color(0xFF165B5D),
               ),
             ),
           ),
@@ -829,7 +827,6 @@ class _InlineSaveProviderButton extends StatelessWidget {
     );
   }
 }
-
 
 class _PremiumTypeBadge extends StatelessWidget {
   const _PremiumTypeBadge({required this.member});
@@ -845,9 +842,7 @@ class _PremiumTypeBadge extends StatelessWidget {
             : (member.ratingCount > 0 ? 'TOP RATED GUIDE' : 'LOCAL GUIDE');
 
     final color =
-        isOperator
-            ? const Color(0xFFF46627)
-            : const Color(0xFFD7A842);
+        isOperator ? const Color(0xFFF46627) : const Color(0xFFD7A842);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
@@ -866,9 +861,7 @@ class _PremiumTypeBadge extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
-            isOperator
-                ? Icons.verified_user_outlined
-                : Icons.star_rounded,
+            isOperator ? Icons.verified_user_outlined : Icons.star_rounded,
             size: 15,
             color: Colors.white,
           ),
@@ -921,11 +914,7 @@ class _PremiumRating extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.star_rounded,
-              color: Color(0xFFD7A842),
-              size: 19,
-            ),
+            const Icon(Icons.star_rounded, color: Color(0xFFD7A842), size: 19),
             const SizedBox(width: 4),
             Text(
               member.ratingAverage.toStringAsFixed(1),
@@ -962,10 +951,7 @@ class _PremiumOperatingCountryChips extends StatelessWidget {
     if (countries.isEmpty) {
       return const Text(
         'East Africa',
-        style: TextStyle(
-          color: Color(0xFF66716E),
-          fontWeight: FontWeight.w700,
-        ),
+        style: TextStyle(color: Color(0xFF66716E), fontWeight: FontWeight.w700),
       );
     }
 
@@ -979,10 +965,7 @@ class _PremiumOperatingCountryChips extends StatelessWidget {
       children: [
         ...visible.map(
           (country) => Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 9,
-              vertical: 6,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
             decoration: BoxDecoration(
               color: const Color(0xFFF7F4ED),
               borderRadius: BorderRadius.circular(12),
@@ -1013,10 +996,7 @@ class _PremiumOperatingCountryChips extends StatelessWidget {
         ),
         if (hidden > 0)
           Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 10,
-              vertical: 7,
-            ),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
@@ -1346,32 +1326,33 @@ class _OperatingCountries extends StatelessWidget {
             child: Wrap(
               spacing: 6,
               runSpacing: 6,
-              children: countries
-                  .take(4)
-                  .map(
-                    (country) => Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 9,
-                        vertical: 5,
-                      ),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF165B5D).withOpacity(.07),
-                        borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: const Color(0xFF165B5D).withOpacity(.09),
+              children:
+                  countries
+                      .take(4)
+                      .map(
+                        (country) => Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 9,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFF165B5D).withOpacity(.07),
+                            borderRadius: BorderRadius.circular(999),
+                            border: Border.all(
+                              color: const Color(0xFF165B5D).withOpacity(.09),
+                            ),
+                          ),
+                          child: Text(
+                            country,
+                            style: TextStyle(
+                              color: foregroundColor.withOpacity(.88),
+                              fontSize: 10.7,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
                         ),
-                      ),
-                      child: Text(
-                        country,
-                        style: TextStyle(
-                          color: foregroundColor.withOpacity(.88),
-                          fontSize: 10.7,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
-                    ),
-                  )
-                  .toList(),
+                      )
+                      .toList(),
             ),
           ),
         ] else
@@ -2142,8 +2123,9 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
                                         ),
                                         label: const Text('Message'),
                                         style: FilledButton.styleFrom(
-                                          backgroundColor:
-                                              const Color(0xFF165B5D),
+                                          backgroundColor: const Color(
+                                            0xFF165B5D,
+                                          ),
                                           foregroundColor: Colors.white,
                                           minimumSize: const Size(0, 54),
                                           elevation: 0,
@@ -2168,8 +2150,9 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
                                               : 'Edit rating',
                                         ),
                                         style: OutlinedButton.styleFrom(
-                                          foregroundColor:
-                                              const Color(0xFF165B5D),
+                                          foregroundColor: const Color(
+                                            0xFF165B5D,
+                                          ),
                                           side: const BorderSide(
                                             color: Color(0xFF165B5D),
                                           ),
@@ -2196,9 +2179,7 @@ class _ProviderProfilePageState extends State<ProviderProfilePage> {
                             if ((current.isOperator || current.isGuide) &&
                                 current.carHireEnabled) ...[
                               const SizedBox(height: 30),
-                              _OperatorCarHireProfileSection(
-                                operator: current,
-                              ),
+                              _OperatorCarHireProfileSection(operator: current),
                             ],
                             if (current.biography.isNotEmpty) ...[
                               const SizedBox(height: 28),
@@ -2266,11 +2247,7 @@ class _ProviderProfileHero extends StatelessWidget {
     final fallback = Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF315F60),
-            Color(0xFF165B5D),
-            Color(0xFF0B3D3F),
-          ],
+          colors: [Color(0xFF315F60), Color(0xFF165B5D), Color(0xFF0B3D3F)],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
         ),
@@ -2295,9 +2272,7 @@ class _ProviderProfileHero extends StatelessWidget {
     return SizedBox(
       height: 318,
       child: ClipRRect(
-        borderRadius: const BorderRadius.vertical(
-          bottom: Radius.circular(38),
-        ),
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(38)),
         child: Stack(
           fit: StackFit.expand,
           children: [
@@ -2359,9 +2334,10 @@ class _ProviderProfileHero extends StatelessWidget {
                                     : member.isOperator
                                     ? Icons.business_center_outlined
                                     : Icons.hiking_rounded,
-                                color: member.isVerified
-                                    ? const Color(0xFFFFC75A)
-                                    : Colors.white,
+                                color:
+                                    member.isVerified
+                                        ? const Color(0xFFFFC75A)
+                                        : Colors.white,
                                 size: 16,
                               ),
                               const SizedBox(width: 6),
@@ -2420,9 +2396,7 @@ class _ProviderProfileHero extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: accent.withOpacity(.92),
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: Colors.white.withOpacity(.32),
-                      ),
+                      border: Border.all(color: Colors.white.withOpacity(.32)),
                     ),
                     child: const Icon(
                       Icons.workspace_premium_rounded,
@@ -2483,9 +2457,10 @@ class _ProviderIdentityCard extends StatelessWidget {
     const primary = Color(0xFF165B5D);
     const secondary = Color(0xFFF46627);
     final accent = member.isOperator ? secondary : primary;
-    final baseCountry = member.country.trim().isNotEmpty
-        ? member.country.trim()
-        : member.location.trim();
+    final baseCountry =
+        member.country.trim().isNotEmpty
+            ? member.country.trim()
+            : member.location.trim();
 
     return Container(
       width: double.infinity,
@@ -2493,9 +2468,7 @@ class _ProviderIdentityCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(30),
-        border: Border.all(
-          color: primary.withOpacity(.07),
-        ),
+        border: Border.all(color: primary.withOpacity(.07)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.10),
@@ -2512,60 +2485,60 @@ class _ProviderIdentityCard extends StatelessWidget {
             children: [
               Hero(
                 tag: 'provider-${member.id}',
-                child: member.isOperator
-                    ? Container(
-                        width: 102,
-                        height: 102,
-                        padding: const EdgeInsets.all(3),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          shape: BoxShape.circle,
-                          border: Border.all(
+                child:
+                    member.isOperator
+                        ? Container(
+                          width: 102,
+                          height: 102,
+                          padding: const EdgeInsets.all(3),
+                          decoration: BoxDecoration(
                             color: Colors.white,
-                            width: 3,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: Colors.white, width: 3),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(.13),
+                                blurRadius: 16,
+                                offset: const Offset(0, 7),
+                              ),
+                            ],
                           ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withOpacity(.13),
-                              blurRadius: 16,
-                              offset: const Offset(0, 7),
+                          child: ClipOval(
+                            child: Container(
+                              color: Colors.white,
+                              padding: const EdgeInsets.all(12),
+                              alignment: Alignment.center,
+                              child:
+                                  member.profilePhotoUrl.isEmpty
+                                      ? Icon(
+                                        Icons.business_outlined,
+                                        color: primary,
+                                        size: 42,
+                                      )
+                                      : Image.network(
+                                        member.profilePhotoUrl,
+                                        width: double.infinity,
+                                        height: double.infinity,
+                                        fit: BoxFit.contain,
+                                        alignment: Alignment.center,
+                                        filterQuality: FilterQuality.high,
+                                        errorBuilder:
+                                            (_, __, ___) => Icon(
+                                              Icons.business_outlined,
+                                              color: primary,
+                                              size: 42,
+                                            ),
+                                      ),
                             ),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child: Container(
-                            color: Colors.white,
-                            padding: const EdgeInsets.all(12),
-                            alignment: Alignment.center,
-                            child: member.profilePhotoUrl.isEmpty
-                                ? Icon(
-                                    Icons.business_outlined,
-                                    color: primary,
-                                    size: 42,
-                                  )
-                                : Image.network(
-                                    member.profilePhotoUrl,
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    fit: BoxFit.contain,
-                                    alignment: Alignment.center,
-                                    filterQuality: FilterQuality.high,
-                                    errorBuilder: (_, __, ___) => Icon(
-                                      Icons.business_outlined,
-                                      color: primary,
-                                      size: 42,
-                                    ),
-                                  ),
                           ),
+                        )
+                        : _ProviderImage(
+                          member: member,
+                          operatorStyle: false,
+                          size: 102,
+                          borderWidth: 3,
+                          borderColor: Colors.white,
                         ),
-                      )
-                    : _ProviderImage(
-                        member: member,
-                        operatorStyle: false,
-                        size: 102,
-                        borderWidth: 3,
-                        borderColor: Colors.white,
-                      ),
               ),
 
               const SizedBox(width: 15),
@@ -2702,10 +2675,7 @@ class _ProviderIdentityCard extends StatelessWidget {
 
           if (member.countriesServed.isNotEmpty) ...[
             const SizedBox(height: 17),
-            Divider(
-              height: 1,
-              color: primary.withOpacity(.10),
-            ),
+            Divider(height: 1, color: primary.withOpacity(.10)),
             const SizedBox(height: 13),
             Text(
               'OPERATES IN',
@@ -2719,48 +2689,44 @@ class _ProviderIdentityCard extends StatelessWidget {
             Wrap(
               spacing: 8,
               runSpacing: 8,
-              children: member.countriesServed.map((country) {
-                return Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 11,
-                    vertical: 7,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFFF7F4ED),
-                    borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: primary.withOpacity(.08),
-                    ),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      _RectangularCountryFlag(
-                        countryName: country,
-                        width: 21,
-                        height: 14,
+              children:
+                  member.countriesServed.map((country) {
+                    return Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 11,
+                        vertical: 7,
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        country,
-                        style: theme.textTheme.labelMedium?.copyWith(
-                          color: const Color(0xFF17211F),
-                          fontWeight: FontWeight.w900,
-                        ),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF7F4ED),
+                        borderRadius: BorderRadius.circular(999),
+                        border: Border.all(color: primary.withOpacity(.08)),
                       ),
-                    ],
-                  ),
-                );
-              }).toList(),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          _RectangularCountryFlag(
+                            countryName: country,
+                            width: 21,
+                            height: 14,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            country,
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              color: const Color(0xFF17211F),
+                              fontWeight: FontWeight.w900,
+                            ),
+                          ),
+                        ],
+                      ),
+                    );
+                  }).toList(),
             ),
           ],
 
           const SizedBox(height: 17),
 
-          Divider(
-            height: 1,
-            color: primary.withOpacity(.10),
-          ),
+          Divider(height: 1, color: primary.withOpacity(.10)),
 
           const SizedBox(height: 14),
 
@@ -2768,12 +2734,14 @@ class _ProviderIdentityCard extends StatelessWidget {
             children: [
               Expanded(
                 child: _ProviderMiniStat(
-                  value: member.ratingCount == 0
-                      ? 'New'
-                      : member.ratingAverage.toStringAsFixed(1),
-                  label: member.ratingCount == 0
-                      ? 'No reviews yet'
-                      : '${member.ratingCount} ${member.ratingCount == 1 ? 'review' : 'reviews'}',
+                  value:
+                      member.ratingCount == 0
+                          ? 'New'
+                          : member.ratingAverage.toStringAsFixed(1),
+                  label:
+                      member.ratingCount == 0
+                          ? 'No reviews yet'
+                          : '${member.ratingCount} ${member.ratingCount == 1 ? 'review' : 'reviews'}',
                   icon: Icons.star_rounded,
                   iconColor: const Color(0xFFD7A842),
                 ),
@@ -2829,9 +2797,10 @@ class _ProviderTrustPanel extends StatelessWidget {
       ),
       (
         icon: Icons.translate_rounded,
-        title: member.languages.isEmpty
-            ? 'Local expert'
-            : member.languages.take(2).join(' • '),
+        title:
+            member.languages.isEmpty
+                ? 'Local expert'
+                : member.languages.take(2).join(' • '),
         subtitle: 'Languages',
       ),
       (
@@ -2933,56 +2902,61 @@ class _ProviderTrustPanel extends StatelessWidget {
               return Wrap(
                 spacing: 10,
                 runSpacing: 10,
-                children: items.map((item) {
-                  return SizedBox(
-                    width: width,
-                    child: Container(
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(.09),
-                        borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(.10),
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            item.icon,
-                            color: const Color(0xFFFFC75A),
-                            size: 19,
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  item.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.labelLarge?.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.w900,
-                                  ),
-                                ),
-                                const SizedBox(height: 1),
-                                Text(
-                                  item.subtitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: theme.textTheme.labelSmall?.copyWith(
-                                    color: Colors.white.withOpacity(.62),
-                                  ),
-                                ),
-                              ],
+                children:
+                    items.map((item) {
+                      return SizedBox(
+                        width: width,
+                        child: Container(
+                          padding: const EdgeInsets.all(12),
+                          decoration: BoxDecoration(
+                            color: Colors.white.withOpacity(.09),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(
+                              color: Colors.white.withOpacity(.10),
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                  );
-                }).toList(),
+                          child: Row(
+                            children: [
+                              Icon(
+                                item.icon,
+                                color: const Color(0xFFFFC75A),
+                                size: 19,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      item.title,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelLarge
+                                          ?.copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.w900,
+                                          ),
+                                    ),
+                                    const SizedBox(height: 1),
+                                    Text(
+                                      item.subtitle,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: Colors.white.withOpacity(
+                                              .62,
+                                            ),
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }).toList(),
               );
             },
           ),
@@ -3859,12 +3833,13 @@ class _ProviderToursSection extends StatelessWidget {
     final colors = theme.colorScheme;
     final previewTours = member.tours.take(_previewLimit).toList();
 
-    final totalTours = member.publishedToursCount > member.tours.length
-        ? member.publishedToursCount
-        : member.tours.length;
+    final totalTours =
+        member.publishedToursCount > member.tours.length
+            ? member.publishedToursCount
+            : member.tours.length;
 
-    final canViewAll = totalTours > previewTours.length ||
-        member.tours.length > 1;
+    final canViewAll =
+        totalTours > previewTours.length || member.tours.length > 1;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -3877,9 +3852,7 @@ class _ProviderToursSection extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    member.isGuide
-                        ? 'Guided tours'
-                        : 'Tours by this Operator',
+                    member.isGuide ? 'Guided tours' : 'Tours by this Operator',
                     style: theme.textTheme.headlineSmall?.copyWith(
                       color: const Color(0xFF165B5D),
                       fontWeight: FontWeight.w900,
@@ -3906,22 +3879,15 @@ class _ProviderToursSection extends StatelessWidget {
                   Navigator.push<void>(
                     context,
                     MaterialPageRoute<void>(
-                      builder: (_) => _OperatorAllToursPage(
-                        member: member,
-                      ),
+                      builder: (_) => _OperatorAllToursPage(member: member),
                     ),
                   );
                 },
                 iconAlignment: IconAlignment.end,
-                icon: const Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                ),
+                icon: const Icon(Icons.chevron_right_rounded, size: 20),
                 label: const Text(
                   'View All',
-                  style: TextStyle(
-                    fontWeight: FontWeight.w900,
-                  ),
+                  style: TextStyle(fontWeight: FontWeight.w900),
                 ),
                 style: TextButton.styleFrom(
                   foregroundColor: const Color(0xFF165B5D),
@@ -3939,10 +3905,7 @@ class _ProviderToursSection extends StatelessWidget {
         Row(
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 11,
-                vertical: 7,
-              ),
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
               decoration: BoxDecoration(
                 color: const Color(0xFF165B5D).withOpacity(.07),
                 borderRadius: BorderRadius.circular(999),
@@ -3979,10 +3942,11 @@ class _ProviderToursSection extends StatelessWidget {
             clipBehavior: Clip.none,
             itemCount: previewTours.length,
             separatorBuilder: (_, __) => const SizedBox(width: 14),
-            itemBuilder: (context, index) => _ProviderTourCard(
-              tour: previewTours[index],
-              member: member,
-            ),
+            itemBuilder:
+                (context, index) => _ProviderTourCard(
+                  tour: previewTours[index],
+                  member: member,
+                ),
           ),
         ),
       ],
@@ -3991,37 +3955,28 @@ class _ProviderToursSection extends StatelessWidget {
 }
 
 class _OperatorAllToursPage extends StatefulWidget {
-  const _OperatorAllToursPage({
-    required this.member,
-  });
+  const _OperatorAllToursPage({required this.member});
 
   final CommunityMember member;
 
   @override
-  State<_OperatorAllToursPage> createState() =>
-      _OperatorAllToursPageState();
+  State<_OperatorAllToursPage> createState() => _OperatorAllToursPageState();
 }
 
-enum _OperatorTourPriceSort {
-  recommended,
-  lowToHigh,
-  highToLow,
-}
+enum _OperatorTourPriceSort { recommended, lowToHigh, highToLow }
 
 class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
   static const _primary = Color(0xFF165B5D);
   static const _secondary = Color(0xFFF46627);
   static const _background = Color(0xFFF4EEE1);
 
-  final TextEditingController _searchController =
-      TextEditingController();
+  final TextEditingController _searchController = TextEditingController();
 
   String _query = '';
   String _country = 'All';
   String _activity = 'All Activities';
   int _duration = 0;
-  _OperatorTourPriceSort _sort =
-      _OperatorTourPriceSort.recommended;
+  _OperatorTourPriceSort _sort = _OperatorTourPriceSort.recommended;
 
   CommunityMember get member => widget.member;
 
@@ -4032,24 +3987,26 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
   }
 
   List<String> get _countries {
-    final values = member.tours
-        .expand((tour) => tour.countryNames)
-        .map((value) => value.trim())
-        .where((value) => value.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final values =
+        member.tours
+            .expand((tour) => tour.countryNames)
+            .map((value) => value.trim())
+            .where((value) => value.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
     return ['All', ...values];
   }
 
   List<String> get _activities {
-    final values = member.tours
-        .expand((tour) => tour.activityNames)
-        .map((value) => value.trim())
-        .where((value) => value.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final values =
+        member.tours
+            .expand((tour) => tour.activityNames)
+            .map((value) => value.trim())
+            .where((value) => value.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
     return ['All Activities', ...values];
   }
 
@@ -4071,33 +4028,34 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
   List<OperatorTour> get _filteredTours {
     final query = _query.trim().toLowerCase();
 
-    final tours = member.tours.where((tour) {
-      if (!_matchesDuration(tour)) return false;
+    final tours =
+        member.tours.where((tour) {
+          if (!_matchesDuration(tour)) return false;
 
-      if (_country != 'All' &&
-          !tour.countryNames
-              .map((e) => e.toLowerCase())
-              .contains(_country.toLowerCase())) {
-        return false;
-      }
+          if (_country != 'All' &&
+              !tour.countryNames
+                  .map((e) => e.toLowerCase())
+                  .contains(_country.toLowerCase())) {
+            return false;
+          }
 
-      if (_activity != 'All Activities' &&
-          !tour.activityNames
-              .map((e) => e.toLowerCase())
-              .contains(_activity.toLowerCase())) {
-        return false;
-      }
+          if (_activity != 'All Activities' &&
+              !tour.activityNames
+                  .map((e) => e.toLowerCase())
+                  .contains(_activity.toLowerCase())) {
+            return false;
+          }
 
-      if (query.isEmpty) return true;
+          if (query.isEmpty) return true;
 
-      return <String>[
-        tour.name,
-        tour.overview,
-        ...tour.countryNames,
-        ...tour.destinationNames,
-        ...tour.activityNames,
-      ].join(' ').toLowerCase().contains(query);
-    }).toList();
+          return <String>[
+            tour.name,
+            tour.overview,
+            ...tour.countryNames,
+            ...tour.destinationNames,
+            ...tour.activityNames,
+          ].join(' ').toLowerCase().contains(query);
+        }).toList();
 
     switch (_sort) {
       case _OperatorTourPriceSort.lowToHigh:
@@ -4162,30 +4120,30 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                 ),
                 _OperatorSortTile(
                   title: 'Recommended',
-                  selected:
-                      _sort == _OperatorTourPriceSort.recommended,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _OperatorTourPriceSort.recommended,
-                  ),
+                  selected: _sort == _OperatorTourPriceSort.recommended,
+                  onTap:
+                      () => Navigator.pop(
+                        context,
+                        _OperatorTourPriceSort.recommended,
+                      ),
                 ),
                 _OperatorSortTile(
                   title: 'Price: Low to High',
-                  selected:
-                      _sort == _OperatorTourPriceSort.lowToHigh,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _OperatorTourPriceSort.lowToHigh,
-                  ),
+                  selected: _sort == _OperatorTourPriceSort.lowToHigh,
+                  onTap:
+                      () => Navigator.pop(
+                        context,
+                        _OperatorTourPriceSort.lowToHigh,
+                      ),
                 ),
                 _OperatorSortTile(
                   title: 'Price: High to Low',
-                  selected:
-                      _sort == _OperatorTourPriceSort.highToLow,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _OperatorTourPriceSort.highToLow,
-                  ),
+                  selected: _sort == _OperatorTourPriceSort.highToLow,
+                  onTap:
+                      () => Navigator.pop(
+                        context,
+                        _OperatorTourPriceSort.highToLow,
+                      ),
                 ),
               ],
             ),
@@ -4204,7 +4162,8 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
     final theme = Theme.of(context);
     final tours = _filteredTours;
 
-    final hasFilters = _query.isNotEmpty ||
+    final hasFilters =
+        _query.isNotEmpty ||
         _country != 'All' ||
         _activity != 'All Activities' ||
         _duration != 0 ||
@@ -4225,10 +4184,7 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
           IconButton(
             tooltip: 'Sort tours',
             onPressed: _showSort,
-            icon: const Icon(
-              Icons.swap_vert_rounded,
-              color: _primary,
-            ),
+            icon: const Icon(Icons.swap_vert_rounded, color: _primary),
           ),
         ],
       ),
@@ -4243,14 +4199,11 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                   decoration: BoxDecoration(
                     color: Colors.white,
                     borderRadius: BorderRadius.circular(999),
-                    border: Border.all(
-                      color: _primary.withOpacity(.09),
-                    ),
+                    border: Border.all(color: _primary.withOpacity(.09)),
                   ),
                   child: TextField(
                     controller: _searchController,
-                    onChanged: (value) =>
-                        setState(() => _query = value),
+                    onChanged: (value) => setState(() => _query = value),
                     decoration: InputDecoration(
                       hintText: 'Search tours, countries or activities',
                       border: InputBorder.none,
@@ -4258,15 +4211,16 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                         Icons.search_rounded,
                         color: _primary,
                       ),
-                      suffixIcon: _query.isEmpty
-                          ? null
-                          : IconButton(
-                              onPressed: () {
-                                _searchController.clear();
-                                setState(() => _query = '');
-                              },
-                              icon: const Icon(Icons.close_rounded),
-                            ),
+                      suffixIcon:
+                          _query.isEmpty
+                              ? null
+                              : IconButton(
+                                onPressed: () {
+                                  _searchController.clear();
+                                  setState(() => _query = '');
+                                },
+                                icon: const Icon(Icons.close_rounded),
+                              ),
                     ),
                   ),
                 ),
@@ -4276,8 +4230,7 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                 _OperatorFilterStrip(
                   values: _countries,
                   selected: _country,
-                  onChanged: (value) =>
-                      setState(() => _country = value),
+                  onChanged: (value) => setState(() => _country = value),
                 ),
 
                 if (_activities.length > 1) ...[
@@ -4286,8 +4239,7 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                     values: _activities,
                     selected: _activity,
                     accent: true,
-                    onChanged: (value) =>
-                        setState(() => _activity = value),
+                    onChanged: (value) => setState(() => _activity = value),
                   ),
                 ],
 
@@ -4301,13 +4253,14 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                     '8–14 Days',
                     '15+ Days',
                   ],
-                  selected: const [
-                    'Any Duration',
-                    '1–3 Days',
-                    '4–7 Days',
-                    '8–14 Days',
-                    '15+ Days',
-                  ][_duration],
+                  selected:
+                      const [
+                        'Any Duration',
+                        '1–3 Days',
+                        '4–7 Days',
+                        '8–14 Days',
+                        '15+ Days',
+                      ][_duration],
                   onChanged: (value) {
                     const values = [
                       'Any Duration',
@@ -4338,21 +4291,15 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
                 ),
                 TextButton.icon(
                   onPressed: _showSort,
-                  icon: const Icon(
-                    Icons.swap_vert_rounded,
-                    size: 17,
-                  ),
+                  icon: const Icon(Icons.swap_vert_rounded, size: 17),
                   label: Text(
                     _sort == _OperatorTourPriceSort.lowToHigh
                         ? 'Low to High'
-                        : _sort ==
-                                _OperatorTourPriceSort.highToLow
-                            ? 'High to Low'
-                            : 'Sort',
+                        : _sort == _OperatorTourPriceSort.highToLow
+                        ? 'High to Low'
+                        : 'Sort',
                   ),
-                  style: TextButton.styleFrom(
-                    foregroundColor: _primary,
-                  ),
+                  style: TextButton.styleFrom(foregroundColor: _primary),
                 ),
                 if (hasFilters)
                   TextButton(
@@ -4370,140 +4317,129 @@ class _OperatorAllToursPageState extends State<_OperatorAllToursPage> {
           ),
 
           Expanded(
-            child: tours.isEmpty
-                ? const Center(
-                    child: Text(
-                      'No matching tours found.',
-                      style: TextStyle(fontWeight: FontWeight.w800),
-                    ),
-                  )
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 30),
-                    itemCount: tours.length,
-                    separatorBuilder: (_, __) =>
-                        const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final tour = tours[index];
+            child:
+                tours.isEmpty
+                    ? const Center(
+                      child: Text(
+                        'No matching tours found.',
+                        style: TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    )
+                    : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 30),
+                      itemCount: tours.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final tour = tours[index];
 
-                      return Material(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                        elevation: 4,
-                        shadowColor: Colors.black.withOpacity(.08),
-                        clipBehavior: Clip.antiAlias,
-                        child: InkWell(
-                          onTap: () => _showProviderTour(
-                            context,
-                            tour,
-                            member,
-                          ),
-                          child: SizedBox(
-                            height: 142,
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 126,
-                                  height: double.infinity,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(9),
-                                    child: ClipRRect(
-                                      borderRadius:
-                                          BorderRadius.circular(16),
-                                      child: _ProviderTourImage(
-                                        tour: tour,
-                                        accent: _primary,
+                        return Material(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(22),
+                          elevation: 4,
+                          shadowColor: Colors.black.withOpacity(.08),
+                          clipBehavior: Clip.antiAlias,
+                          child: InkWell(
+                            onTap:
+                                () => _showProviderTour(context, tour, member),
+                            child: SizedBox(
+                              height: 142,
+                              child: Row(
+                                children: [
+                                  SizedBox(
+                                    width: 126,
+                                    height: double.infinity,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(9),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child: _ProviderTourImage(
+                                          tour: tour,
+                                          accent: _primary,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      12,
-                                      13,
-                                      8,
-                                      12,
-                                    ),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          tour.name,
-                                          maxLines: 2,
-                                          overflow:
-                                              TextOverflow.ellipsis,
-                                          style: theme
-                                              .textTheme.titleMedium
-                                              ?.copyWith(
-                                            fontWeight:
-                                                FontWeight.w900,
-                                            height: 1.12,
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        12,
+                                        13,
+                                        8,
+                                        12,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            tour.name,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: theme.textTheme.titleMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w900,
+                                                  height: 1.12,
+                                                ),
                                           ),
-                                        ),
-                                        const SizedBox(height: 7),
-                                        Text(
-                                          tour.countryNames.isNotEmpty
-                                              ? tour.countryNames.join(' • ')
-                                              : tour.destinationNames
-                                                      .isNotEmpty
-                                                  ? tour.destinationNames
-                                                      .first
-                                                  : 'East Africa',
-                                          maxLines: 1,
-                                          overflow:
-                                              TextOverflow.ellipsis,
-                                          style: theme
-                                              .textTheme.bodySmall
-                                              ?.copyWith(
-                                            color: const Color(
-                                              0xFF66716E,
-                                            ),
+                                          const SizedBox(height: 7),
+                                          Text(
+                                            tour.countryNames.isNotEmpty
+                                                ? tour.countryNames.join(' • ')
+                                                : _safariDestinationLabel(tour),
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: theme.textTheme.bodySmall
+                                                ?.copyWith(
+                                                  color: const Color(
+                                                    0xFF66716E,
+                                                  ),
+                                                ),
                                           ),
-                                        ),
-                                        const Spacer(),
-                                        Row(
-                                          children: [
-                                            Text(
-                                              '${tour.days} ${tour.days == 1 ? 'day' : 'days'}',
-                                              style: theme
-                                                  .textTheme.labelSmall
-                                                  ?.copyWith(
-                                                fontWeight:
-                                                    FontWeight.w700,
+                                          const Spacer(),
+                                          Row(
+                                            children: [
+                                              Text(
+                                                '${tour.days} ${tour.days == 1 ? 'day' : 'days'}',
+                                                style: theme
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      fontWeight:
+                                                          FontWeight.w700,
+                                                    ),
                                               ),
-                                            ),
-                                            const Spacer(),
-                                            Text(
-                                              _tourPrice(tour),
-                                              style: theme
-                                                  .textTheme.labelLarge
-                                                  ?.copyWith(
-                                                color: _primary,
-                                                fontWeight:
-                                                    FontWeight.w900,
+                                              const Spacer(),
+                                              Text(
+                                                _tourPrice(tour),
+                                                style: theme
+                                                    .textTheme
+                                                    .labelLarge
+                                                    ?.copyWith(
+                                                      color: _primary,
+                                                      fontWeight:
+                                                          FontWeight.w900,
+                                                    ),
                                               ),
-                                            ),
-                                          ],
-                                        ),
-                                      ],
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                                const Padding(
-                                  padding: EdgeInsets.only(right: 9),
-                                  child: Icon(
-                                    Icons.chevron_right_rounded,
-                                    color: _primary,
+                                  const Padding(
+                                    padding: EdgeInsets.only(right: 9),
+                                    child: Icon(
+                                      Icons.chevron_right_rounded,
+                                      color: _primary,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      );
-                    },
-                  ),
+                        );
+                      },
+                    ),
           ),
         ],
       ),
@@ -4526,9 +4462,8 @@ class _OperatorFilterStrip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final activeColor = accent
-        ? const Color(0xFFF46627)
-        : const Color(0xFF165B5D);
+    final activeColor =
+        accent ? const Color(0xFFF46627) : const Color(0xFF165B5D);
 
     return SizedBox(
       height: 39,
@@ -4541,9 +4476,10 @@ class _OperatorFilterStrip extends StatelessWidget {
           final isSelected = value == selected;
 
           return Material(
-            color: isSelected
-                ? activeColor.withOpacity(accent ? .12 : 1)
-                : Colors.white,
+            color:
+                isSelected
+                    ? activeColor.withOpacity(accent ? .12 : 1)
+                    : Colors.white,
             borderRadius: BorderRadius.circular(999),
             child: InkWell(
               onTap: () => onChanged(value),
@@ -4556,17 +4492,19 @@ class _OperatorFilterStrip extends StatelessWidget {
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(999),
                   border: Border.all(
-                    color: isSelected
-                        ? activeColor.withOpacity(accent ? .28 : 1)
-                        : const Color(0xFF165B5D).withOpacity(.08),
+                    color:
+                        isSelected
+                            ? activeColor.withOpacity(accent ? .28 : 1)
+                            : const Color(0xFF165B5D).withOpacity(.08),
                   ),
                 ),
                 child: Text(
                   value,
                   style: TextStyle(
-                    color: isSelected
-                        ? (accent ? activeColor : Colors.white)
-                        : const Color(0xFF3D4845),
+                    color:
+                        isSelected
+                            ? (accent ? activeColor : Colors.white)
+                            : const Color(0xFF3D4845),
                     fontSize: 12,
                     fontWeight: FontWeight.w800,
                   ),
@@ -4599,28 +4537,20 @@ class _OperatorSortTile extends StatelessWidget {
       title: Text(
         title,
         style: TextStyle(
-          color: selected
-              ? const Color(0xFF165B5D)
-              : const Color(0xFF27322F),
-          fontWeight:
-              selected ? FontWeight.w900 : FontWeight.w700,
+          color: selected ? const Color(0xFF165B5D) : const Color(0xFF27322F),
+          fontWeight: selected ? FontWeight.w900 : FontWeight.w700,
         ),
       ),
-      trailing: selected
-          ? const Icon(
-              Icons.check_circle_rounded,
-              color: Color(0xFF165B5D),
-            )
-          : null,
+      trailing:
+          selected
+              ? const Icon(Icons.check_circle_rounded, color: Color(0xFF165B5D))
+              : null,
     );
   }
 }
 
 class _ProviderTourCard extends StatelessWidget {
-  const _ProviderTourCard({
-    required this.tour,
-    required this.member,
-  });
+  const _ProviderTourCard({required this.tour, required this.member});
 
   final OperatorTour tour;
   final CommunityMember member;
@@ -4631,11 +4561,10 @@ class _ProviderTourCard extends StatelessWidget {
     const primary = Color(0xFF165B5D);
     const secondary = Color(0xFFF46627);
 
-    final place = tour.countryNames.isNotEmpty
-        ? tour.countryNames.join(' • ')
-        : tour.destinationNames.isNotEmpty
-            ? tour.destinationNames.first
-            : 'East Africa';
+    final place =
+        tour.countryNames.isNotEmpty
+            ? tour.countryNames.join(' • ')
+            : _safariDestinationLabel(tour);
 
     return SizedBox(
       width: 268,
@@ -4646,11 +4575,7 @@ class _ProviderTourCard extends StatelessWidget {
         elevation: 5,
         shadowColor: Colors.black.withOpacity(.11),
         child: InkWell(
-          onTap: () => _showProviderTour(
-            context,
-            tour,
-            member,
-          ),
+          onTap: () => _showProviderTour(context, tour, member),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -4659,10 +4584,7 @@ class _ProviderTourCard extends StatelessWidget {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    _ProviderTourImage(
-                      tour: tour,
-                      accent: primary,
-                    ),
+                    _ProviderTourImage(tour: tour, accent: primary),
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -4741,12 +4663,7 @@ class _ProviderTourCard extends StatelessWidget {
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    14,
-                    10,
-                    14,
-                    11,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 11),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -4777,30 +4694,32 @@ class _ProviderTourCard extends StatelessWidget {
                         Wrap(
                           spacing: 6,
                           runSpacing: 6,
-                          children: tour.activityNames
-                              .take(2)
-                              .map(
-                                (activity) => Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 9,
-                                    vertical: 6,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: primary.withOpacity(.06),
-                                    borderRadius:
-                                        BorderRadius.circular(999),
-                                  ),
-                                  child: Text(
-                                    activity,
-                                    style: theme.textTheme.labelSmall
-                                        ?.copyWith(
-                                      color: primary,
-                                      fontWeight: FontWeight.w800,
+                          children:
+                              tour.activityNames
+                                  .take(2)
+                                  .map(
+                                    (activity) => Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 9,
+                                        vertical: 6,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: primary.withOpacity(.06),
+                                        borderRadius: BorderRadius.circular(
+                                          999,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        activity,
+                                        style: theme.textTheme.labelSmall
+                                            ?.copyWith(
+                                              color: primary,
+                                              fontWeight: FontWeight.w800,
+                                            ),
+                                      ),
                                     ),
-                                  ),
-                                ),
-                              )
-                              .toList(),
+                                  )
+                                  .toList(),
                         ),
                       ],
 
@@ -5007,11 +4926,8 @@ String _tourPrice(OperatorTour tour) {
   return '${tour.currency.isEmpty ? 'USD' : tour.currency} $buffer$decimals';
 }
 
-
 class _OperatorCarHireProfileSection extends StatefulWidget {
-  const _OperatorCarHireProfileSection({
-    required this.operator,
-  });
+  const _OperatorCarHireProfileSection({required this.operator});
 
   final CommunityMember operator;
 
@@ -5034,21 +4950,21 @@ class _OperatorCarHireProfileSectionState
   }
 
   Future<List<CarHireVehicle>> _load() async {
-    final result =
-        await OperatorOfferingsService.instance.fetchVehicles(
+    final result = await OperatorOfferingsService.instance.fetchVehicles(
       page: 1,
       perPage: 20,
       query: widget.operator.name,
     );
 
-    final exact = result.vehicles.where((vehicle) {
-      if (vehicle.operatorId > 0) {
-        return vehicle.operatorId == widget.operator.id;
-      }
+    final exact =
+        result.vehicles.where((vehicle) {
+          if (vehicle.operatorId > 0) {
+            return vehicle.operatorId == widget.operator.id;
+          }
 
-      return vehicle.operatorName.trim().toLowerCase() ==
-          widget.operator.name.trim().toLowerCase();
-    }).toList();
+          return vehicle.operatorName.trim().toLowerCase() ==
+              widget.operator.name.trim().toLowerCase();
+        }).toList();
 
     return exact;
   }
@@ -5100,23 +5016,17 @@ class _OperatorCarHireProfileSectionState
                     Navigator.push<void>(
                       context,
                       MaterialPageRoute<void>(
-                        builder: (_) => CarHirePage(
-                          initialQuery:
-                              widget.operator.name,
-                        ),
+                        builder:
+                            (_) =>
+                                CarHirePage(initialQuery: widget.operator.name),
                       ),
                     );
                   },
                   iconAlignment: IconAlignment.end,
-                  icon: const Icon(
-                    Icons.chevron_right_rounded,
-                    size: 20,
-                  ),
+                  icon: const Icon(Icons.chevron_right_rounded, size: 20),
                   label: const Text(
                     'View All',
-                    style: TextStyle(
-                      fontWeight: FontWeight.w900,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.w900),
                   ),
                   style: TextButton.styleFrom(
                     foregroundColor: _primary,
@@ -5200,20 +5110,20 @@ class _OperatorCarHireProfileSectionState
                 scrollDirection: Axis.horizontal,
                 clipBehavior: Clip.none,
                 itemCount: preview.length,
-                separatorBuilder: (_, __) =>
-                    const SizedBox(width: 12),
+                separatorBuilder: (_, __) => const SizedBox(width: 12),
                 itemBuilder: (context, index) {
                   return _OperatorVehiclePreviewCard(
                     vehicle: preview[index],
                     onTap: () {
                       Navigator.push<void>(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => CarHireVehicleDetailsPage(
-                          vehicle: preview[index],
+                        context,
+                        MaterialPageRoute<void>(
+                          builder:
+                              (_) => CarHireVehicleDetailsPage(
+                                vehicle: preview[index],
+                              ),
                         ),
-                      ),
-                    );
+                      );
                     },
                   );
                 },
@@ -5255,75 +5165,63 @@ class _OperatorVehiclePreviewCard extends StatelessWidget {
               SizedBox(
                 height: 128,
                 width: double.infinity,
-                child: vehicle.imageUrl.isEmpty
-                    ? Container(
-                        color: const Color(0xFF165B5D)
-                            .withOpacity(.08),
-                        alignment: Alignment.center,
-                        child: const Icon(
-                          Icons.directions_car_filled_rounded,
-                          size: 44,
-                          color: Color(0xFF165B5D),
-                        ),
-                      )
-                    : Image.network(
-                        vehicle.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) => Container(
-                          color: const Color(0xFF165B5D)
-                              .withOpacity(.08),
+                child:
+                    vehicle.imageUrl.isEmpty
+                        ? Container(
+                          color: const Color(0xFF165B5D).withOpacity(.08),
                           alignment: Alignment.center,
                           child: const Icon(
                             Icons.directions_car_filled_rounded,
                             size: 44,
                             color: Color(0xFF165B5D),
                           ),
+                        )
+                        : Image.network(
+                          vehicle.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder:
+                              (_, __, ___) => Container(
+                                color: const Color(0xFF165B5D).withOpacity(.08),
+                                alignment: Alignment.center,
+                                child: const Icon(
+                                  Icons.directions_car_filled_rounded,
+                                  size: 44,
+                                  color: Color(0xFF165B5D),
+                                ),
+                              ),
                         ),
-                      ),
               ),
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    13,
-                    11,
-                    13,
-                    12,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(13, 11, 13, 12),
                   child: Column(
-                    crossAxisAlignment:
-                        CrossAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
                         vehicle.name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(
+                        style: theme.textTheme.titleSmall?.copyWith(
                           fontWeight: FontWeight.w900,
                         ),
                       ),
                       const SizedBox(height: 5),
                       Text(
                         <String>[
-                          if ((vehicle.transmission ?? '')
-                              .trim()
-                              .isNotEmpty)
+                          if ((vehicle.transmission ?? '').trim().isNotEmpty)
                             vehicle.transmission!.trim(),
-                          if (vehicle.seats != null)
-                            '${vehicle.seats} seats',
+                          if (vehicle.seats != null) '${vehicle.seats} seats',
                         ].join(' • '),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.bodySmall
-                            ?.copyWith(
+                        style: theme.textTheme.bodySmall?.copyWith(
                           color: const Color(0xFF66716E),
                         ),
                       ),
                       const Spacer(),
                       Text(
                         _vehiclePrice(vehicle),
-                        style: theme.textTheme.titleSmall
-                            ?.copyWith(
+                        style: theme.textTheme.titleSmall?.copyWith(
                           color: const Color(0xFF165B5D),
                           fontWeight: FontWeight.w900,
                         ),
@@ -5341,15 +5239,11 @@ class _OperatorVehiclePreviewCard extends StatelessWidget {
 }
 
 String _vehiclePrice(CarHireVehicle vehicle) {
-  final currency = vehicle.currency.trim().isEmpty
-      ? 'USD'
-      : vehicle.currency.toUpperCase();
+  final currency =
+      vehicle.currency.trim().isEmpty ? 'USD' : vehicle.currency.toUpperCase();
 
   final amount = vehicle.pricePerDay.toStringAsFixed(
-    vehicle.pricePerDay ==
-            vehicle.pricePerDay.roundToDouble()
-        ? 0
-        : 2,
+    vehicle.pricePerDay == vehicle.pricePerDay.roundToDouble() ? 0 : 2,
   );
 
   return '$currency $amount / day';
@@ -5968,10 +5862,7 @@ IconData _socialIcon(String key) {
 }
 
 class _ProviderSectionHeading extends StatelessWidget {
-  const _ProviderSectionHeading({
-    required this.title,
-    required this.subtitle,
-  });
+  const _ProviderSectionHeading({required this.title, required this.subtitle});
 
   final String title;
   final String subtitle;
@@ -7394,4 +7285,17 @@ class _ProviderLoadError extends StatelessWidget {
       onRetry: onRetry,
     );
   }
+}
+
+String _safariDestinationLabel(OperatorTour tour) {
+  final ids = tour.destinationIds.where((id) => id > 0).toSet();
+  final count =
+      ids.isNotEmpty
+          ? ids.length
+          : tour.destinationNames
+              .map((name) => name.trim().toLowerCase())
+              .where((name) => name.isNotEmpty)
+              .toSet()
+              .length;
+  return '$count ${count == 1 ? 'Destination' : 'Destinations'}';
 }

@@ -521,7 +521,11 @@ class _OnboardingSlideEditorState extends State<_OnboardingSlideEditor> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Could not read the selected image. Please try another image.')),
+        const SnackBar(
+          content: Text(
+            'Could not read the selected image. Please try another image.',
+          ),
+        ),
       );
     }
   }
@@ -603,8 +607,12 @@ class _OnboardingSlideEditorState extends State<_OnboardingSlideEditor> {
                 ),
                 child:
                     _imagePreviewBytes != null
-                        ? Image.memory(_imagePreviewBytes!, fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const _ImagePlaceholder())
+                        ? Image.memory(
+                          _imagePreviewBytes!,
+                          fit: BoxFit.cover,
+                          errorBuilder:
+                              (_, __, ___) => const _ImagePlaceholder(),
+                        )
                         : _ExistingOrPlaceholder(slide: widget.slide),
               ),
             ),

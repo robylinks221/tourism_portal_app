@@ -8,10 +8,7 @@ import '../services/car_hire_booking_service.dart';
 import 'operator_booking_details_page.dart';
 
 class ProviderBookingsHubPage extends StatefulWidget {
-  const ProviderBookingsHubPage({
-    super.key,
-    this.initialSection = 0,
-  });
+  const ProviderBookingsHubPage({super.key, this.initialSection = 0});
 
   /// 0 = Safari bookings
   /// 1 = Car Hire
@@ -22,8 +19,7 @@ class ProviderBookingsHubPage extends StatefulWidget {
       _ProviderBookingsHubPageState();
 }
 
-class _ProviderBookingsHubPageState
-    extends State<ProviderBookingsHubPage> {
+class _ProviderBookingsHubPageState extends State<ProviderBookingsHubPage> {
   static const _primary = Color(0xFF165B5D);
   static const _secondary = Color(0xFFF46627);
   static const _background = Color(0xFFF4EEE1);
@@ -84,14 +80,10 @@ class _ProviderBookingsHubPageState
         if (!mounted) return;
 
         setState(() {
-          _incomingSafariBookings =
-              results[0] as List<BookingItem>;
-          _outgoingSafariBookings =
-              results[1] as List<BookingItem>;
-          _incomingCarHire =
-              results[2] as List<CarHireBooking>;
-          _outgoingCarHire =
-              results[3] as List<CarHireBooking>;
+          _incomingSafariBookings = results[0] as List<BookingItem>;
+          _outgoingSafariBookings = results[1] as List<BookingItem>;
+          _incomingCarHire = results[2] as List<CarHireBooking>;
+          _outgoingCarHire = results[3] as List<CarHireBooking>;
           _loading = false;
         });
         return;
@@ -105,11 +97,9 @@ class _ProviderBookingsHubPageState
       if (!mounted) return;
 
       setState(() {
-        _incomingSafariBookings =
-            results[0] as List<BookingItem>;
+        _incomingSafariBookings = results[0] as List<BookingItem>;
         _outgoingSafariBookings = const [];
-        _incomingCarHire =
-            results[1] as List<CarHireBooking>;
+        _incomingCarHire = results[1] as List<CarHireBooking>;
         _outgoingCarHire = const [];
         _loading = false;
       });
@@ -173,9 +163,7 @@ class _ProviderBookingsHubPageState
 
     if (_status == 'all') return source;
 
-    return source
-        .where((booking) => booking.status == _status)
-        .toList();
+    return source.where((booking) => booking.status == _status).toList();
   }
 
   List<CarHireBooking> get _activeCarHireSource {
@@ -188,165 +176,132 @@ class _ProviderBookingsHubPageState
   List<CarHireBooking> get _filteredCarHire {
     final source = _activeCarHireSource;
     if (_status == 'all') return source;
-    return source
-        .where((booking) => booking.status == _status)
-        .toList();
+    return source.where((booking) => booking.status == _status).toList();
   }
 
-  Future<void> _openSafariBooking(
-    BookingItem booking,
-  ) async {
+  Future<void> _openSafariBooking(BookingItem booking) async {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) =>
-            OperatorBookingDetailsPage(booking: booking),
+        builder: (_) => OperatorBookingDetailsPage(booking: booking),
       ),
     );
 
     await _load();
   }
 
-  Future<void> _confirmVehicle(
-    CarHireBooking booking,
-  ) async {
+  Future<void> _confirmVehicle(CarHireBooking booking) async {
     final notes = await Navigator.push<String>(
       context,
       MaterialPageRoute<String>(
-        builder: (_) => _CarHireDecisionPage(
-          booking: booking,
-          confirm: true,
-        ),
+        builder: (_) => _CarHireDecisionPage(booking: booking, confirm: true),
       ),
     );
 
     if (notes == null) return;
 
     await _runVehicleAction(
-      () => CarHireBookingService.instance.confirm(
-        booking,
-        operatorNotes: notes,
-      ),
+      () =>
+          CarHireBookingService.instance.confirm(booking, operatorNotes: notes),
       'Car hire booking confirmed.',
     );
   }
 
-  Future<void> _declineVehicle(
-    CarHireBooking booking,
-  ) async {
+  Future<void> _declineVehicle(CarHireBooking booking) async {
     final notes = await Navigator.push<String>(
       context,
       MaterialPageRoute<String>(
-        builder: (_) => _CarHireDecisionPage(
-          booking: booking,
-          confirm: false,
-        ),
+        builder: (_) => _CarHireDecisionPage(booking: booking, confirm: false),
       ),
     );
 
     if (notes == null) return;
 
     await _runVehicleAction(
-      () => CarHireBookingService.instance.decline(
-        booking,
-        operatorNotes: notes,
-      ),
+      () =>
+          CarHireBookingService.instance.decline(booking, operatorNotes: notes),
       'Car hire request declined.',
     );
   }
 
-  Future<void> _completeVehicle(
-    CarHireBooking booking,
-  ) async {
+  Future<void> _completeVehicle(CarHireBooking booking) async {
     final yes = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(25),
-        ),
-        title: const Text(
-          'Complete Car Hire?',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        content: const Text(
-          'Mark this booking completed only after the vehicle hire has finished.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
-            child: const Text('Not Yet'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: _primary,
-              shape: const StadiumBorder(),
+      builder:
+          (dialogContext) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(25),
             ),
-            child: const Text('Complete'),
+            title: const Text(
+              'Complete Car Hire?',
+              style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
+            ),
+            content: const Text(
+              'Mark this booking completed only after the vehicle hire has finished.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('Not Yet'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _primary,
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text('Complete'),
+              ),
+            ],
           ),
-        ],
-      ),
     );
 
     if (yes != true) return;
 
     await _runVehicleAction(
-      () =>
-          CarHireBookingService.instance.complete(booking),
+      () => CarHireBookingService.instance.complete(booking),
       'Car hire booking completed.',
     );
   }
 
-  Future<void> _cancelMySafariBooking(
-    BookingItem booking,
-  ) async {
+  Future<void> _cancelMySafariBooking(BookingItem booking) async {
     final yes = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(25),
-        ),
-        title: const Text(
-          'Cancel Safari Booking?',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        content: Text(
-          booking.title.trim().isEmpty
-              ? 'This will cancel your personal safari booking.'
-              : 'This will cancel your booking for ${booking.title}.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
-            child: const Text('Keep Booking'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: _secondary,
-              shape: const StadiumBorder(),
+      builder:
+          (dialogContext) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(25),
             ),
-            child: const Text('Cancel Booking'),
+            title: const Text(
+              'Cancel Safari Booking?',
+              style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
+            ),
+            content: Text(
+              booking.title.trim().isEmpty
+                  ? 'This will cancel your personal safari booking.'
+                  : 'This will cancel your booking for ${booking.title}.',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('Keep Booking'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _secondary,
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text('Cancel Booking'),
+              ),
+            ],
           ),
-        ],
-      ),
     );
 
     if (yes != true) return;
 
     try {
-      await BookingService.instance
-          .cancelTouristBooking(booking.id);
+      await BookingService.instance.cancelTouristBooking(booking.id);
 
       if (!mounted) return;
 
@@ -370,49 +325,40 @@ class _ProviderBookingsHubPageState
     }
   }
 
-  Future<void> _cancelMyVehicleHire(
-    CarHireBooking booking,
-  ) async {
+  Future<void> _cancelMyVehicleHire(CarHireBooking booking) async {
     final yes = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(25),
-        ),
-        title: const Text(
-          'Cancel Car Hire?',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        content: const Text(
-          'This will cancel your vehicle hire request.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, false),
-            child: const Text('Keep Booking'),
-          ),
-          FilledButton(
-            onPressed: () =>
-                Navigator.pop(dialogContext, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: _secondary,
-              shape: const StadiumBorder(),
+      builder:
+          (dialogContext) => AlertDialog(
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(25),
             ),
-            child: const Text('Cancel Booking'),
+            title: const Text(
+              'Cancel Car Hire?',
+              style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
+            ),
+            content: const Text('This will cancel your vehicle hire request.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(dialogContext, false),
+                child: const Text('Keep Booking'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(dialogContext, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _secondary,
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text('Cancel Booking'),
+              ),
+            ],
           ),
-        ],
-      ),
     );
 
     if (yes != true) return;
 
     await _runVehicleAction(
-      () => CarHireBookingService.instance
-          .cancelTouristBooking(booking),
+      () => CarHireBookingService.instance.cancelTouristBooking(booking),
       'Car hire booking cancelled.',
     );
   }
@@ -427,10 +373,7 @@ class _ProviderBookingsHubPageState
       if (!mounted) return;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(success),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(success), behavior: SnackBarBehavior.floating),
       );
 
       await _load();
@@ -453,8 +396,7 @@ class _ProviderBookingsHubPageState
         (_isGuide ? _outgoingSafariBookings.length : 0);
 
     final carHireCount =
-        _incomingCarHire.length +
-        (_isGuide ? _outgoingCarHire.length : 0);
+        _incomingCarHire.length + (_isGuide ? _outgoingCarHire.length : 0);
 
     return Scaffold(
       backgroundColor: _background,
@@ -462,8 +404,7 @@ class _ProviderBookingsHubPageState
         child: Column(
           children: [
             Padding(
-              padding:
-                  const EdgeInsets.fromLTRB(18, 14, 18, 0),
+              padding: const EdgeInsets.fromLTRB(18, 14, 18, 0),
               child: _Header(
                 isGuide: _isGuide,
                 safariCount: safariCount,
@@ -474,8 +415,7 @@ class _ProviderBookingsHubPageState
             const SizedBox(height: 14),
 
             Padding(
-              padding:
-                  const EdgeInsets.symmetric(horizontal: 18),
+              padding: const EdgeInsets.symmetric(horizontal: 18),
               child: _MainTabs(
                 selected: _section,
                 safariCount: safariCount,
@@ -487,15 +427,11 @@ class _ProviderBookingsHubPageState
             if (_section == 0 && _isGuide) ...[
               const SizedBox(height: 10),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: _GuideSafariTabs(
                   selected: _guideSafariMode,
-                  receivedCount:
-                      _incomingSafariBookings.length,
-                  bookedCount:
-                      _outgoingSafariBookings.length,
+                  receivedCount: _incomingSafariBookings.length,
+                  bookedCount: _outgoingSafariBookings.length,
                   onChanged: _switchGuideSafariMode,
                 ),
               ),
@@ -504,9 +440,7 @@ class _ProviderBookingsHubPageState
             if (_section == 1 && _isGuide) ...[
               const SizedBox(height: 10),
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 18),
                 child: _GuideCarHireTabs(
                   selected: _guideCarHireMode,
                   requestCount: _incomingCarHire.length,
@@ -537,36 +471,27 @@ class _ProviderBookingsHubPageState
 
   Widget _body() {
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(
-          color: _primary,
-        ),
-      );
+      return const Center(child: CircularProgressIndicator(color: _primary));
     }
 
     if (_error != null) {
-      return _ErrorState(
-        message: _error!,
-        onRetry: _load,
-      );
+      return _ErrorState(message: _error!, onRetry: _load);
     }
 
     if (_section == 0) {
       final bookings = _filteredSafaris;
-      final personalSafari =
-          _isGuide && _guideSafariMode == 1;
+      final personalSafari = _isGuide && _guideSafariMode == 1;
 
       if (bookings.isEmpty) {
         return _EmptyState(
           icon: Icons.landscape_outlined,
-          title: personalSafari
-              ? 'No Safaris Booked'
-              : 'No Safari Bookings',
-          message: personalSafari
-              ? 'Safaris you personally book from another provider will appear here.'
-              : (_status == 'all'
-                  ? 'Traveller safari bookings will appear here.'
-                  : 'There are no $_status safari bookings.'),
+          title: personalSafari ? 'No Safaris Booked' : 'No Safari Bookings',
+          message:
+              personalSafari
+                  ? 'Safaris you personally book from another provider will appear here.'
+                  : (_status == 'all'
+                      ? 'Traveller safari bookings will appear here.'
+                      : 'There are no $_status safari bookings.'),
         );
       }
 
@@ -574,29 +499,23 @@ class _ProviderBookingsHubPageState
         onRefresh: _load,
         color: _primary,
         child: ListView.separated(
-          physics:
-              const AlwaysScrollableScrollPhysics(
+          physics: const AlwaysScrollableScrollPhysics(
             parent: BouncingScrollPhysics(),
           ),
-          padding:
-              const EdgeInsets.fromLTRB(18, 8, 18, 34),
+          padding: const EdgeInsets.fromLTRB(18, 8, 18, 34),
           itemCount: bookings.length,
-          separatorBuilder: (_, __) =>
-              const SizedBox(height: 12),
+          separatorBuilder: (_, __) => const SizedBox(height: 12),
           itemBuilder: (_, index) {
             final booking = bookings[index];
 
             return _SafariBookingCard(
               booking: booking,
               personal: personalSafari,
-              onTap: personalSafari
-                  ? null
-                  : () => _openSafariBooking(booking),
-              onCancel: personalSafari &&
-                      (booking.isPending ||
-                          booking.isConfirmed)
-                  ? () => _cancelMySafariBooking(booking)
-                  : null,
+              onTap: personalSafari ? null : () => _openSafariBooking(booking),
+              onCancel:
+                  personalSafari && (booking.isPending || booking.isConfirmed)
+                      ? () => _cancelMySafariBooking(booking)
+                      : null,
             );
           },
         ),
@@ -604,18 +523,16 @@ class _ProviderBookingsHubPageState
     }
 
     final bookings = _filteredCarHire;
-    final outgoing =
-        _isGuide && _guideCarHireMode == 1;
+    final outgoing = _isGuide && _guideCarHireMode == 1;
 
     if (bookings.isEmpty) {
       return _EmptyState(
         icon: Icons.directions_car_outlined,
-        title: outgoing
-            ? 'No Vehicles Hired'
-            : 'No Car Hire Requests',
-        message: outgoing
-            ? 'Vehicles you hire from another provider will appear here.'
-            : 'Traveller requests for your vehicles will appear here.',
+        title: outgoing ? 'No Vehicles Hired' : 'No Car Hire Requests',
+        message:
+            outgoing
+                ? 'Vehicles you hire from another provider will appear here.'
+                : 'Traveller requests for your vehicles will appear here.',
       );
     }
 
@@ -623,15 +540,12 @@ class _ProviderBookingsHubPageState
       onRefresh: _load,
       color: _primary,
       child: ListView.separated(
-        physics:
-            const AlwaysScrollableScrollPhysics(
+        physics: const AlwaysScrollableScrollPhysics(
           parent: BouncingScrollPhysics(),
         ),
-        padding:
-            const EdgeInsets.fromLTRB(18, 8, 18, 34),
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 34),
         itemCount: bookings.length,
-        separatorBuilder: (_, __) =>
-            const SizedBox(height: 12),
+        separatorBuilder: (_, __) => const SizedBox(height: 12),
         itemBuilder: (_, index) {
           final booking = bookings[index];
 
@@ -651,12 +565,8 @@ class _ProviderBookingsHubPageState
                     ? () => _completeVehicle(booking)
                     : null,
             onCancel:
-                outgoing &&
-                        (booking.isPending ||
-                            booking.isConfirmed)
-                    ? () => _cancelMyVehicleHire(
-                          booking,
-                        )
+                outgoing && (booking.isPending || booking.isConfirmed)
+                    ? () => _cancelMyVehicleHire(booking)
                     : null,
           );
         },
@@ -682,15 +592,12 @@ class _Header extends StatelessWidget {
 
     return Container(
       width: double.infinity,
-      padding:
-          const EdgeInsets.fromLTRB(17, 17, 17, 18),
+      padding: const EdgeInsets.fromLTRB(17, 17, 17, 18),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28),
         border: Border.all(
-          color:
-              _ProviderBookingsHubPageState._primary
-                  .withOpacity(.06),
+          color: _ProviderBookingsHubPageState._primary.withOpacity(.06),
         ),
         boxShadow: [
           BoxShadow(
@@ -706,31 +613,23 @@ class _Header extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color:
-                  _ProviderBookingsHubPageState
-                      ._primary
-                      .withOpacity(.08),
+              color: _ProviderBookingsHubPageState._primary.withOpacity(.08),
               borderRadius: BorderRadius.circular(15),
             ),
             child: const Icon(
               Icons.receipt_long_rounded,
-              color:
-                  _ProviderBookingsHubPageState
-                      ._primary,
+              color: _ProviderBookingsHubPageState._primary,
             ),
           ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
                   'Bookings',
-                  style:
-                      theme.textTheme.titleLarge?.copyWith(
-                    color:
-                        _ProviderBookingsHubPageState._ink,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: _ProviderBookingsHubPageState._ink,
                     fontWeight: FontWeight.w900,
                     letterSpacing: -.3,
                   ),
@@ -740,11 +639,8 @@ class _Header extends StatelessWidget {
                   isGuide
                       ? 'Safari work and all your car hire activity'
                       : 'Safari and car hire reservations',
-                  style:
-                      theme.textTheme.bodySmall?.copyWith(
-                    color:
-                        _ProviderBookingsHubPageState
-                            ._muted,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: _ProviderBookingsHubPageState._muted,
                     height: 1.35,
                   ),
                 ),
@@ -818,8 +714,7 @@ class _GuideSafariTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary =
-        _ProviderBookingsHubPageState._primary;
+    const primary = _ProviderBookingsHubPageState._primary;
 
     return Container(
       padding: const EdgeInsets.all(4),
@@ -867,8 +762,7 @@ class _GuideCarHireTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary =
-        _ProviderBookingsHubPageState._primary;
+    const primary = _ProviderBookingsHubPageState._primary;
 
     return Container(
       padding: const EdgeInsets.all(4),
@@ -916,8 +810,7 @@ class _TabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary =
-        _ProviderBookingsHubPageState._primary;
+    const primary = _ProviderBookingsHubPageState._primary;
 
     return Material(
       color: selected ? primary : Colors.transparent,
@@ -928,23 +821,18 @@ class _TabButton extends StatelessWidget {
         child: SizedBox(
           height: 45,
           child: Row(
-            mainAxisAlignment:
-                MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
                 label,
                 style: TextStyle(
-                  color:
-                      selected ? Colors.white : primary,
+                  color: selected ? Colors.white : primary,
                   fontWeight: FontWeight.w900,
                   fontSize: 13,
                 ),
               ),
               const SizedBox(width: 7),
-              _CountPill(
-                count: count,
-                selected: selected,
-              ),
+              _CountPill(count: count, selected: selected),
             ],
           ),
         ),
@@ -968,8 +856,7 @@ class _SubTabButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const primary =
-        _ProviderBookingsHubPageState._primary;
+    const primary = _ProviderBookingsHubPageState._primary;
 
     return Material(
       color: selected ? Colors.white : Colors.transparent,
@@ -978,13 +865,9 @@ class _SubTabButton extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(15),
         child: Padding(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 9,
-            vertical: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 10),
           child: Row(
-            mainAxisAlignment:
-                MainAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Flexible(
                 child: Text(
@@ -993,23 +876,17 @@ class _SubTabButton extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     color: primary,
-                    fontWeight: selected
-                        ? FontWeight.w900
-                        : FontWeight.w700,
+                    fontWeight: selected ? FontWeight.w900 : FontWeight.w700,
                     fontSize: 11.5,
                   ),
                 ),
               ),
               const SizedBox(width: 5),
               Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 2,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                 decoration: BoxDecoration(
                   color: primary.withOpacity(.08),
-                  borderRadius:
-                      BorderRadius.circular(999),
+                  borderRadius: BorderRadius.circular(999),
                 ),
                 child: Text(
                   '$count',
@@ -1029,28 +906,20 @@ class _SubTabButton extends StatelessWidget {
 }
 
 class _CountPill extends StatelessWidget {
-  const _CountPill({
-    required this.count,
-    required this.selected,
-  });
+  const _CountPill({required this.count, required this.selected});
 
   final int count;
   final bool selected;
 
   @override
   Widget build(BuildContext context) {
-    const primary =
-        _ProviderBookingsHubPageState._primary;
+    const primary = _ProviderBookingsHubPageState._primary;
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 7,
-        vertical: 3,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
       decoration: BoxDecoration(
-        color: selected
-            ? Colors.white.withOpacity(.17)
-            : primary.withOpacity(.07),
+        color:
+            selected ? Colors.white.withOpacity(.17) : primary.withOpacity(.07),
         borderRadius: BorderRadius.circular(999),
       ),
       child: Text(
@@ -1082,8 +951,7 @@ class _StatusFilters extends StatelessWidget {
       ('all', 'All'),
       ('pending', 'Pending'),
       ('confirmed', 'Confirmed'),
-      if (includeDeclined)
-        ('declined', 'Declined'),
+      if (includeDeclined) ('declined', 'Declined'),
       ('completed', 'Completed'),
       ('cancelled', 'Cancelled'),
     ];
@@ -1092,11 +960,9 @@ class _StatusFilters extends StatelessWidget {
       height: 39,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
-        padding:
-            const EdgeInsets.symmetric(horizontal: 18),
+        padding: const EdgeInsets.symmetric(horizontal: 18),
         itemCount: values.length,
-        separatorBuilder: (_, __) =>
-            const SizedBox(width: 7),
+        separatorBuilder: (_, __) => const SizedBox(width: 7),
         itemBuilder: (_, index) {
           final item = values[index];
           final active = selected == item.$1;
@@ -1105,25 +971,21 @@ class _StatusFilters extends StatelessWidget {
             selected: active,
             showCheckmark: false,
             label: Text(item.$2),
-            onSelected: (_) =>
-                onChanged(item.$1),
-            selectedColor:
-                _ProviderBookingsHubPageState._primary,
+            onSelected: (_) => onChanged(item.$1),
+            selectedColor: _ProviderBookingsHubPageState._primary,
             backgroundColor: Colors.white,
             side: BorderSide(
-              color: active
-                  ? _ProviderBookingsHubPageState
-                      ._primary
-                  : _ProviderBookingsHubPageState
-                      ._primary
-                      .withOpacity(.07),
+              color:
+                  active
+                      ? _ProviderBookingsHubPageState._primary
+                      : _ProviderBookingsHubPageState._primary.withOpacity(.07),
             ),
             shape: const StadiumBorder(),
             labelStyle: TextStyle(
-              color: active
-                  ? Colors.white
-                  : _ProviderBookingsHubPageState
-                      ._primary,
+              color:
+                  active
+                      ? Colors.white
+                      : _ProviderBookingsHubPageState._primary,
               fontWeight: FontWeight.w800,
               fontSize: 11.5,
             ),
@@ -1157,15 +1019,11 @@ class _SafariBookingCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color:
-              _ProviderBookingsHubPageState
-                  ._primary
-                  .withOpacity(.06),
+          color: _ProviderBookingsHubPageState._primary.withOpacity(.06),
         ),
       ),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -1173,27 +1031,20 @@ class _SafariBookingCard extends StatelessWidget {
                 width: 44,
                 height: 44,
                 decoration: BoxDecoration(
-                  color:
-                      _ProviderBookingsHubPageState
-                          ._primary
-                          .withOpacity(.07),
-                  borderRadius:
-                      BorderRadius.circular(14),
+                  color: _ProviderBookingsHubPageState._primary.withOpacity(
+                    .07,
+                  ),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Icon(
-                  personal
-                      ? Icons.explore_outlined
-                      : Icons.landscape_outlined,
-                  color:
-                      _ProviderBookingsHubPageState
-                          ._primary,
+                  personal ? Icons.explore_outlined : Icons.landscape_outlined,
+                  color: _ProviderBookingsHubPageState._primary,
                 ),
               ),
               const SizedBox(width: 11),
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
                       personal
@@ -1206,39 +1057,29 @@ class _SafariBookingCard extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
-                        color:
-                            _ProviderBookingsHubPageState
-                                ._ink,
+                        color: _ProviderBookingsHubPageState._ink,
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 2),
                     Text(
                       booking.reference,
-                      style: theme.textTheme.labelSmall
-                          ?.copyWith(
-                        color:
-                            _ProviderBookingsHubPageState
-                                ._muted,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: _ProviderBookingsHubPageState._muted,
                       ),
                     ),
                   ],
                 ),
               ),
-              _StatusPill(
-                status: booking.status,
-              ),
+              _StatusPill(status: booking.status),
             ],
           ),
           const SizedBox(height: 12),
           Text(
-            booking.title.trim().isEmpty
-                ? 'Safari Booking'
-                : booking.title,
+            booking.title.trim().isEmpty ? 'Safari Booking' : booking.title,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style:
-                theme.textTheme.titleMedium?.copyWith(
+            style: theme.textTheme.titleMedium?.copyWith(
               fontWeight: FontWeight.w900,
             ),
           ),
@@ -1247,21 +1088,15 @@ class _SafariBookingCard extends StatelessWidget {
             children: [
               Text(
                 '${booking.travellers} traveller${booking.travellers == 1 ? '' : 's'}',
-                style:
-                    theme.textTheme.bodySmall?.copyWith(
-                  color:
-                      _ProviderBookingsHubPageState
-                          ._muted,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: _ProviderBookingsHubPageState._muted,
                 ),
               ),
               const Spacer(),
               Text(
                 '${booking.currency} ${booking.totalAmount.toStringAsFixed(0)}',
-                style:
-                    theme.textTheme.titleSmall?.copyWith(
-                  color:
-                      _ProviderBookingsHubPageState
-                          ._primary,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  color: _ProviderBookingsHubPageState._primary,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -1271,10 +1106,7 @@ class _SafariBookingCard extends StatelessWidget {
             const SizedBox(height: 10),
             Divider(
               height: 1,
-              color:
-                  _ProviderBookingsHubPageState
-                      ._primary
-                      .withOpacity(.06),
+              color: _ProviderBookingsHubPageState._primary.withOpacity(.06),
             ),
             const SizedBox(height: 6),
             Align(
@@ -1284,9 +1116,7 @@ class _SafariBookingCard extends StatelessWidget {
                 child: const Text(
                   'Cancel Booking',
                   style: TextStyle(
-                    color:
-                        _ProviderBookingsHubPageState
-                            ._secondary,
+                    color: _ProviderBookingsHubPageState._secondary,
                     fontWeight: FontWeight.w900,
                   ),
                 ),
@@ -1340,14 +1170,11 @@ class _CarHireBookingCard extends StatelessWidget {
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
         border: Border.all(
-          color:
-              _ProviderBookingsHubPageState._primary
-                  .withOpacity(.06),
+          color: _ProviderBookingsHubPageState._primary.withOpacity(.06),
         ),
       ),
       child: Column(
-        crossAxisAlignment:
-            CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
@@ -1359,57 +1186,43 @@ class _CarHireBookingCard extends StatelessWidget {
                   child:
                       vehicle?.imageUrl.isNotEmpty == true
                           ? Image.network(
-                              vehicle!.imageUrl,
-                              fit: BoxFit.cover,
-                              errorBuilder:
-                                  (_, __, ___) =>
-                                      _fallback(),
-                            )
+                            vehicle!.imageUrl,
+                            fit: BoxFit.cover,
+                            errorBuilder: (_, __, ___) => _fallback(),
+                          )
                           : _fallback(),
                 ),
               ),
               const SizedBox(width: 11),
               Expanded(
                 child: Column(
-                  crossAxisAlignment:
-                      CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      vehicle?.name ??
-                          'Safari Vehicle',
+                      vehicle?.name ?? 'Safari Vehicle',
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: theme
-                          .textTheme.titleMedium
-                          ?.copyWith(
+                      style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.w900,
                       ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       outgoing
-                          ? (booking.operator?.name ??
-                              'Safari Provider')
-                          : (booking.tourist?.name ??
-                              'Traveller'),
+                          ? (booking.operator?.name ?? 'Safari Provider')
+                          : (booking.tourist?.name ?? 'Traveller'),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall
-                          ?.copyWith(
-                        color:
-                            _ProviderBookingsHubPageState
-                                ._primary,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: _ProviderBookingsHubPageState._primary,
                         fontWeight: FontWeight.w800,
                       ),
                     ),
                     const SizedBox(height: 3),
                     Text(
                       booking.reference,
-                      style: theme.textTheme.labelSmall
-                          ?.copyWith(
-                        color:
-                            _ProviderBookingsHubPageState
-                                ._muted,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: _ProviderBookingsHubPageState._muted,
                       ),
                     ),
                   ],
@@ -1421,16 +1234,13 @@ class _CarHireBookingCard extends StatelessWidget {
           const SizedBox(height: 12),
           Divider(
             height: 1,
-            color:
-                _ProviderBookingsHubPageState._primary
-                    .withOpacity(.06),
+            color: _ProviderBookingsHubPageState._primary.withOpacity(.06),
           ),
           const SizedBox(height: 10),
           Text(
             '${_date(booking.pickupDate)} → ${_date(booking.returnDate)}',
             style: const TextStyle(
-              color:
-                  _ProviderBookingsHubPageState._ink,
+              color: _ProviderBookingsHubPageState._ink,
               fontWeight: FontWeight.w800,
             ),
           ),
@@ -1440,8 +1250,7 @@ class _CarHireBookingCard extends StatelessWidget {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: theme.textTheme.bodySmall?.copyWith(
-              color:
-                  _ProviderBookingsHubPageState._muted,
+              color: _ProviderBookingsHubPageState._muted,
             ),
           ),
           const SizedBox(height: 10),
@@ -1449,11 +1258,8 @@ class _CarHireBookingCard extends StatelessWidget {
             children: [
               Text(
                 '${booking.currency} ${booking.estimatedTotal.toStringAsFixed(0)}',
-                style:
-                    theme.textTheme.titleMedium?.copyWith(
-                  color:
-                      _ProviderBookingsHubPageState
-                          ._primary,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: _ProviderBookingsHubPageState._primary,
                   fontWeight: FontWeight.w900,
                 ),
               ),
@@ -1464,9 +1270,7 @@ class _CarHireBookingCard extends StatelessWidget {
                   child: const Text(
                     'Cancel',
                     style: TextStyle(
-                      color:
-                          _ProviderBookingsHubPageState
-                              ._secondary,
+                      color: _ProviderBookingsHubPageState._secondary,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -1477,9 +1281,7 @@ class _CarHireBookingCard extends StatelessWidget {
                   child: const Text(
                     'Decline',
                     style: TextStyle(
-                      color:
-                          _ProviderBookingsHubPageState
-                              ._secondary,
+                      color: _ProviderBookingsHubPageState._secondary,
                       fontWeight: FontWeight.w900,
                     ),
                   ),
@@ -1488,9 +1290,7 @@ class _CarHireBookingCard extends StatelessWidget {
                 FilledButton(
                   onPressed: onConfirm,
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        _ProviderBookingsHubPageState
-                            ._primary,
+                    backgroundColor: _ProviderBookingsHubPageState._primary,
                     shape: const StadiumBorder(),
                   ),
                   child: const Text('Confirm'),
@@ -1499,9 +1299,7 @@ class _CarHireBookingCard extends StatelessWidget {
                 FilledButton(
                   onPressed: onComplete,
                   style: FilledButton.styleFrom(
-                    backgroundColor:
-                        _ProviderBookingsHubPageState
-                            ._primary,
+                    backgroundColor: _ProviderBookingsHubPageState._primary,
                     shape: const StadiumBorder(),
                   ),
                   child: const Text('Complete'),
@@ -1515,13 +1313,10 @@ class _CarHireBookingCard extends StatelessWidget {
 
   Widget _fallback() {
     return Container(
-      color:
-          _ProviderBookingsHubPageState._primary
-              .withOpacity(.07),
+      color: _ProviderBookingsHubPageState._primary.withOpacity(.07),
       child: const Icon(
         Icons.directions_car_filled_rounded,
-        color:
-            _ProviderBookingsHubPageState._primary,
+        color: _ProviderBookingsHubPageState._primary,
       ),
     );
   }
@@ -1534,19 +1329,15 @@ class _CarHireBookingCard extends StatelessWidget {
 }
 
 class _StatusPill extends StatelessWidget {
-  const _StatusPill({
-    required this.status,
-  });
+  const _StatusPill({required this.status});
 
   final String status;
 
   @override
   Widget build(BuildContext context) {
     final color = switch (status) {
-      'confirmed' =>
-        _ProviderBookingsHubPageState._primary,
-      'pending' =>
-        _ProviderBookingsHubPageState._secondary,
+      'confirmed' => _ProviderBookingsHubPageState._primary,
+      'pending' => _ProviderBookingsHubPageState._secondary,
       'completed' => const Color(0xFF2B7A61),
       'declined' => const Color(0xFF9B4C39),
       'cancelled' => const Color(0xFF777777),
@@ -1554,10 +1345,7 @@ class _StatusPill extends StatelessWidget {
     };
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: color.withOpacity(.09),
         borderRadius: BorderRadius.circular(999),
@@ -1598,17 +1386,12 @@ class _EmptyState extends StatelessWidget {
               width: 64,
               height: 64,
               decoration: BoxDecoration(
-                color:
-                    _ProviderBookingsHubPageState
-                        ._primary
-                        .withOpacity(.07),
+                color: _ProviderBookingsHubPageState._primary.withOpacity(.07),
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 icon,
-                color:
-                    _ProviderBookingsHubPageState
-                        ._primary,
+                color: _ProviderBookingsHubPageState._primary,
                 size: 30,
               ),
             ),
@@ -1616,23 +1399,16 @@ class _EmptyState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleMedium
-                  ?.copyWith(
-                fontWeight: FontWeight.w900,
-              ),
+              style: Theme.of(
+                context,
+              ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w900),
             ),
             const SizedBox(height: 5),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .bodySmall
-                  ?.copyWith(
-                color:
-                    _ProviderBookingsHubPageState._muted,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: _ProviderBookingsHubPageState._muted,
                 height: 1.45,
               ),
             ),
@@ -1644,10 +1420,7 @@ class _EmptyState extends StatelessWidget {
 }
 
 class _ErrorState extends StatelessWidget {
-  const _ErrorState({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorState({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -1660,17 +1433,12 @@ class _ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              message,
-              textAlign: TextAlign.center,
-            ),
+            Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 12),
             FilledButton(
               onPressed: onRetry,
               style: FilledButton.styleFrom(
-                backgroundColor:
-                    _ProviderBookingsHubPageState
-                        ._primary,
+                backgroundColor: _ProviderBookingsHubPageState._primary,
                 shape: const StadiumBorder(),
               ),
               child: const Text('Try Again'),
@@ -1683,21 +1451,16 @@ class _ErrorState extends StatelessWidget {
 }
 
 class _CarHireDecisionPage extends StatefulWidget {
-  const _CarHireDecisionPage({
-    required this.booking,
-    required this.confirm,
-  });
+  const _CarHireDecisionPage({required this.booking, required this.confirm});
 
   final CarHireBooking booking;
   final bool confirm;
 
   @override
-  State<_CarHireDecisionPage> createState() =>
-      _CarHireDecisionPageState();
+  State<_CarHireDecisionPage> createState() => _CarHireDecisionPageState();
 }
 
-class _CarHireDecisionPageState
-    extends State<_CarHireDecisionPage> {
+class _CarHireDecisionPageState extends State<_CarHireDecisionPage> {
   late final TextEditingController _notes;
 
   @override
@@ -1715,24 +1478,17 @@ class _CarHireDecisionPageState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor:
-          _ProviderBookingsHubPageState._background,
+      backgroundColor: _ProviderBookingsHubPageState._background,
       appBar: AppBar(
-        backgroundColor:
-            _ProviderBookingsHubPageState._background,
+        backgroundColor: _ProviderBookingsHubPageState._background,
         surfaceTintColor: Colors.transparent,
         title: Text(
-          widget.confirm
-              ? 'Confirm Car Hire'
-              : 'Decline Request',
-          style: const TextStyle(
-            fontWeight: FontWeight.w900,
-          ),
+          widget.confirm ? 'Confirm Car Hire' : 'Decline Request',
+          style: const TextStyle(fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
-        padding:
-            const EdgeInsets.fromLTRB(18, 8, 18, 110),
+        padding: const EdgeInsets.fromLTRB(18, 8, 18, 110),
         children: [
           Container(
             padding: const EdgeInsets.all(17),
@@ -1741,16 +1497,12 @@ class _CarHireDecisionPageState
               borderRadius: BorderRadius.circular(24),
             ),
             child: Column(
-              crossAxisAlignment:
-                  CrossAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  widget.booking.vehicle?.name ??
-                      'Safari Vehicle',
+                  widget.booking.vehicle?.name ?? 'Safari Vehicle',
                   style: const TextStyle(
-                    color:
-                        _ProviderBookingsHubPageState
-                            ._primary,
+                    color: _ProviderBookingsHubPageState._primary,
                     fontWeight: FontWeight.w900,
                     fontSize: 18,
                   ),
@@ -1759,9 +1511,7 @@ class _CarHireDecisionPageState
                 Text(
                   widget.booking.reference,
                   style: const TextStyle(
-                    color:
-                        _ProviderBookingsHubPageState
-                            ._muted,
+                    color: _ProviderBookingsHubPageState._muted,
                   ),
                 ),
               ],
@@ -1769,12 +1519,9 @@ class _CarHireDecisionPageState
           ),
           const SizedBox(height: 18),
           Text(
-            widget.confirm
-                ? 'Message to Traveller'
-                : 'Reason for Declining',
+            widget.confirm ? 'Message to Traveller' : 'Reason for Declining',
             style: const TextStyle(
-              color:
-                  _ProviderBookingsHubPageState._primary,
+              color: _ProviderBookingsHubPageState._primary,
               fontWeight: FontWeight.w900,
               fontSize: 17,
             ),
@@ -1785,9 +1532,10 @@ class _CarHireDecisionPageState
             minLines: 4,
             maxLines: 7,
             decoration: InputDecoration(
-              hintText: widget.confirm
-                  ? 'Optional pickup instructions or notes...'
-                  : 'Optional reason...',
+              hintText:
+                  widget.confirm
+                      ? 'Optional pickup instructions or notes...'
+                      : 'Optional reason...',
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -1800,30 +1548,21 @@ class _CarHireDecisionPageState
       ),
       bottomNavigationBar: SafeArea(
         top: false,
-        minimum:
-            const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        minimum: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: SizedBox(
           height: 54,
           child: FilledButton(
-            onPressed: () => Navigator.pop(
-              context,
-              _notes.text.trim(),
-            ),
+            onPressed: () => Navigator.pop(context, _notes.text.trim()),
             style: FilledButton.styleFrom(
-              backgroundColor: widget.confirm
-                  ? _ProviderBookingsHubPageState
-                      ._primary
-                  : _ProviderBookingsHubPageState
-                      ._secondary,
+              backgroundColor:
+                  widget.confirm
+                      ? _ProviderBookingsHubPageState._primary
+                      : _ProviderBookingsHubPageState._secondary,
               shape: const StadiumBorder(),
             ),
             child: Text(
-              widget.confirm
-                  ? 'Confirm Booking'
-                  : 'Decline Request',
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-              ),
+              widget.confirm ? 'Confirm Booking' : 'Decline Request',
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
         ),

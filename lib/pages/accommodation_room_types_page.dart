@@ -21,7 +21,8 @@ class AccommodationRoomTypesPage extends StatefulWidget {
       _AccommodationRoomTypesPageState();
 }
 
-class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage> {
+class _AccommodationRoomTypesPageState
+    extends State<AccommodationRoomTypesPage> {
   static const green = Color(0xFF165B5D);
   static const orange = Color(0xFFF46627);
   static const cream = Color(0xFFF4EEE1);
@@ -78,8 +79,12 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
     final price = double.tryParse(_price.text.trim());
     final occupancy = int.tryParse(_occupancy.text.trim());
     final quantity = int.tryParse(_quantity.text.trim());
-    if (price == null || price < 0 || occupancy == null || occupancy < 1 ||
-        quantity == null || quantity < 0) {
+    if (price == null ||
+        price < 0 ||
+        occupancy == null ||
+        occupancy < 1 ||
+        quantity == null ||
+        quantity < 0) {
       _message('Please enter valid price, occupancy and room quantity.');
       return;
     }
@@ -109,7 +114,11 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
         _editingRoom = null;
         _reload();
       });
-      _message(room == null ? 'Room type added successfully.' : 'Room type updated successfully.');
+      _message(
+        room == null
+            ? 'Room type added successfully.'
+            : 'Room type updated successfully.',
+      );
     } catch (error) {
       if (!mounted) return;
       setState(() => _saving = false);
@@ -148,9 +157,10 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
         controller: controller,
         enabled: !_saving,
         maxLines: lines,
-        keyboardType: number
-            ? TextInputType.numberWithOptions(decimal: !integer)
-            : TextInputType.text,
+        keyboardType:
+            number
+                ? TextInputType.numberWithOptions(decimal: !integer)
+                : TextInputType.text,
         decoration: InputDecoration(
           labelText: label,
           filled: true,
@@ -161,8 +171,10 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
           final text = (value ?? '').trim();
           if (required && text.isEmpty) return 'Required';
           if (number && text.isNotEmpty) {
-            if (integer && int.tryParse(text) == null) return 'Enter a whole number';
-            if (!integer && double.tryParse(text) == null) return 'Enter a valid number';
+            if (integer && int.tryParse(text) == null)
+              return 'Enter a whole number';
+            if (!integer && double.tryParse(text) == null)
+              return 'Enter a valid number';
           }
           return null;
         },
@@ -179,7 +191,9 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
           Text(
             _editingRoom == null ? 'Add Room Type' : 'Edit Room Type',
             style: const TextStyle(
-              fontSize: 22, fontWeight: FontWeight.bold, color: green,
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+              color: green,
             ),
           ),
           const SizedBox(height: 16),
@@ -187,8 +201,13 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
           _field(_description, 'Description', lines: 3),
           _field(_price, 'Price per night', required: true, number: true),
           _field(_currency, 'Currency (USD)', required: true),
-          _field(_occupancy, 'Maximum occupancy',
-              required: true, number: true, integer: true),
+          _field(
+            _occupancy,
+            'Maximum occupancy',
+            required: true,
+            number: true,
+            integer: true,
+          ),
           _field(_beds, 'Bed type'),
           _field(_quantity, 'Number of rooms', number: true, integer: true),
           const SizedBox(height: 8),
@@ -239,11 +258,14 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
             ),
           );
         }
-        final rooms = (snapshot.data ?? [])
-            .where((room) => widget.admin || room.isActive)
-            .toList();
+        final rooms =
+            (snapshot.data ?? [])
+                .where((room) => widget.admin || room.isActive)
+                .toList();
         if (rooms.isEmpty) {
-          return const Center(child: Text('No room types have been added yet.'));
+          return const Center(
+            child: Text('No room types have been added yet.'),
+          );
         }
         return RefreshIndicator(
           onRefresh: () async {
@@ -276,7 +298,11 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
                             ),
                           ),
                           if (widget.admin)
-                            Chip(label: Text(room.isActive ? 'Active' : 'Inactive')),
+                            Chip(
+                              label: Text(
+                                room.isActive ? 'Active' : 'Inactive',
+                              ),
+                            ),
                         ],
                       ),
                       if (room.description?.isNotEmpty == true)
@@ -288,7 +314,9 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
                       Text(
                         '${room.currency} ${room.pricePerNight.toStringAsFixed(2)} / night',
                         style: const TextStyle(
-                          fontSize: 17, fontWeight: FontWeight.w700, color: green,
+                          fontSize: 17,
+                          fontWeight: FontWeight.w700,
+                          color: green,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -312,7 +340,9 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
                                     ? Icons.visibility_off_outlined
                                     : Icons.visibility_outlined,
                               ),
-                              label: Text(room.isActive ? 'Deactivate' : 'Activate'),
+                              label: Text(
+                                room.isActive ? 'Deactivate' : 'Activate',
+                              ),
                             ),
                           ],
                         ),
@@ -334,21 +364,23 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
       appBar: AppBar(
         backgroundColor: cream,
         title: Text(_showEditor ? 'Room Type Details' : 'Room Types'),
-        leading: _showEditor
-            ? IconButton(
-                icon: const Icon(Icons.arrow_back),
-                onPressed: _saving ? null : _closeEditor,
-              )
-            : null,
+        leading:
+            _showEditor
+                ? IconButton(
+                  icon: const Icon(Icons.arrow_back),
+                  onPressed: _saving ? null : _closeEditor,
+                )
+                : null,
       ),
-      floatingActionButton: widget.admin && !_showEditor
-          ? FloatingActionButton.extended(
-              backgroundColor: orange,
-              onPressed: () => _openEditor(),
-              icon: const Icon(Icons.add),
-              label: const Text('Add room'),
-            )
-          : null,
+      floatingActionButton:
+          widget.admin && !_showEditor
+              ? FloatingActionButton.extended(
+                backgroundColor: orange,
+                onPressed: () => _openEditor(),
+                icon: const Icon(Icons.add),
+                label: const Text('Add room'),
+              )
+              : null,
       body: _showEditor ? _editor() : _roomList(),
     );
   }
@@ -356,7 +388,13 @@ class _AccommodationRoomTypesPageState extends State<AccommodationRoomTypesPage>
   @override
   void dispose() {
     for (final controller in [
-      _name, _description, _price, _currency, _occupancy, _beds, _quantity,
+      _name,
+      _description,
+      _price,
+      _currency,
+      _occupancy,
+      _beds,
+      _quantity,
     ]) {
       controller.dispose();
     }

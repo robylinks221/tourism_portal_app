@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/premium_sign_out_button.dart';
 
 import '../services/auth_service.dart';
 import '../services/account_management.dart';
@@ -484,11 +485,11 @@ class _GuideDashboard extends StatelessWidget {
                       ),
                       const SizedBox(height: 2),
                       Text(
-                            'Tourist Guide',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: mutedText,
-                            ),
-                          ),
+                        'Tourist Guide',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: mutedText,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -510,8 +511,8 @@ class _GuideDashboard extends StatelessWidget {
             const CountryDiscoverySection(),
             const SizedBox(height: 30),
             const CatalogHomeSections(),
-              const SizedBox(height: 30),
-              const LuxuryCarHireHomeSection(),
+            const SizedBox(height: 30),
+            const LuxuryCarHireHomeSection(),
             const SizedBox(height: 30),
             const ProviderDiscoverySections(),
             const SizedBox(height: 30),
@@ -1054,18 +1055,7 @@ class _GuideProfilePage extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 22),
-            SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: OutlinedButton.icon(
-                onPressed: onLogout,
-                icon: const Icon(Icons.logout_rounded),
-                label: const Text(
-                  'Sign Out',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-              ),
-            ),
+            PremiumSignOutButton(onPressed: onLogout),
           ],
         ),
       ),

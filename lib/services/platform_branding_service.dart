@@ -15,8 +15,12 @@ class PlatformBrandingService {
   Future<String> _fetchLogo() async {
     try {
       final base = Uri.parse(await AuthService.instance.resolveBaseUrl());
-      final endpoint = Uri.parse('${base.toString().replaceAll(RegExp(r"/+$"), "")}/branding');
-      final response = await http.get(endpoint, headers: {'Accept': 'application/json'}).timeout(const Duration(seconds: 9));
+      final endpoint = Uri.parse(
+        '${base.toString().replaceAll(RegExp(r"/+$"), "")}/branding',
+      );
+      final response = await http
+          .get(endpoint, headers: {'Accept': 'application/json'})
+          .timeout(const Duration(seconds: 9));
       if (response.statusCode != 200) return '';
       final body = jsonDecode(response.body);
       if (body is! Map) return '';
@@ -26,7 +30,9 @@ class PlatformBrandingService {
       if (uri == null) return '';
       if (uri.path.startsWith('/storage/')) {
         // Uploaded logos may contain an old APP_URL host. Use the live API host.
-        return base.replace(path: uri.path, query: uri.query, fragment: '').toString();
+        return base
+            .replace(path: uri.path, query: uri.query, fragment: '')
+            .toString();
       }
       return base.resolve(raw).toString();
     } catch (_) {

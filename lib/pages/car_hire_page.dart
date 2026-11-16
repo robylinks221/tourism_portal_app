@@ -10,11 +10,7 @@ import '../services/operator_offerings_service.dart';
 import '../widgets/provider_discovery_sections.dart';
 import 'car_hire_booking_page.dart';
 
-enum _CarHireSort {
-  latest,
-  priceLowHigh,
-  priceHighLow,
-}
+enum _CarHireSort { latest, priceLowHigh, priceHighLow }
 
 class CarHirePage extends StatefulWidget {
   const CarHirePage({
@@ -60,9 +56,7 @@ class _CarHirePageState extends State<CarHirePage> {
   void initState() {
     super.initState();
     _query = widget.initialQuery.trim();
-    _searchController = TextEditingController(
-      text: widget.initialQuery.trim(),
-    );
+    _searchController = TextEditingController(text: widget.initialQuery.trim());
     _scrollController.addListener(_handleScroll);
     _loadProviders();
     _load(reset: true);
@@ -239,12 +233,7 @@ class _CarHirePageState extends State<CarHirePage> {
         return SafeArea(
           child: Container(
             margin: const EdgeInsets.all(12),
-            padding: const EdgeInsets.fromLTRB(
-              18,
-              10,
-              18,
-              18,
-            ),
+            padding: const EdgeInsets.fromLTRB(18, 10, 18, 18),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(28),
@@ -257,8 +246,7 @@ class _CarHirePageState extends State<CarHirePage> {
                   height: 4,
                   decoration: BoxDecoration(
                     color: const Color(0xFFD6DCD8),
-                    borderRadius:
-                        BorderRadius.circular(999),
+                    borderRadius: BorderRadius.circular(999),
                   ),
                 ),
                 const SizedBox(height: 16),
@@ -277,28 +265,19 @@ class _CarHirePageState extends State<CarHirePage> {
                 _CarSortOption(
                   title: 'Latest',
                   selected: _sort == _CarHireSort.latest,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _CarHireSort.latest,
-                  ),
+                  onTap: () => Navigator.pop(context, _CarHireSort.latest),
                 ),
                 _CarSortOption(
                   title: 'Price: Low to High',
-                  selected:
-                      _sort == _CarHireSort.priceLowHigh,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _CarHireSort.priceLowHigh,
-                  ),
+                  selected: _sort == _CarHireSort.priceLowHigh,
+                  onTap:
+                      () => Navigator.pop(context, _CarHireSort.priceLowHigh),
                 ),
                 _CarSortOption(
                   title: 'Price: High to Low',
-                  selected:
-                      _sort == _CarHireSort.priceHighLow,
-                  onTap: () => Navigator.pop(
-                    context,
-                    _CarHireSort.priceHighLow,
-                  ),
+                  selected: _sort == _CarHireSort.priceHighLow,
+                  onTap:
+                      () => Navigator.pop(context, _CarHireSort.priceHighLow),
                 ),
               ],
             ),
@@ -326,7 +305,8 @@ class _CarHirePageState extends State<CarHirePage> {
     var minimumSeats = _minimumSeats;
 
     final result = await showModalBottomSheet<
-        ({String transmission, String fuelType, int minimumSeats})>(
+      ({String transmission, String fuelType, int minimumSeats})
+    >(
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
@@ -400,10 +380,7 @@ class _CarHirePageState extends State<CarHirePage> {
                     const SizedBox(height: 4),
                     const Text(
                       'Choose only what matters for your trip.',
-                      style: TextStyle(
-                        color: Color(0xFF6B7572),
-                        height: 1.4,
-                      ),
+                      style: TextStyle(color: Color(0xFF6B7572), height: 1.4),
                     ),
 
                     const SizedBox(height: 22),
@@ -417,25 +394,23 @@ class _CarHirePageState extends State<CarHirePage> {
                         _SheetChoice(
                           label: 'Any',
                           selected: transmission == 'All',
-                          onTap: () => setSheetState(
-                            () => transmission = 'All',
-                          ),
+                          onTap:
+                              () => setSheetState(() => transmission = 'All'),
                         ),
                         _SheetChoice(
                           label: 'Automatic',
-                          selected:
-                              transmission.toLowerCase() == 'automatic',
-                          onTap: () => setSheetState(
-                            () => transmission = 'Automatic',
-                          ),
+                          selected: transmission.toLowerCase() == 'automatic',
+                          onTap:
+                              () => setSheetState(
+                                () => transmission = 'Automatic',
+                              ),
                         ),
                         _SheetChoice(
                           label: 'Manual',
-                          selected:
-                              transmission.toLowerCase() == 'manual',
-                          onTap: () => setSheetState(
-                            () => transmission = 'Manual',
-                          ),
+                          selected: transmission.toLowerCase() == 'manual',
+                          onTap:
+                              () =>
+                                  setSheetState(() => transmission = 'Manual'),
                         ),
                       ],
                     ),
@@ -451,33 +426,25 @@ class _CarHirePageState extends State<CarHirePage> {
                         _SheetChoice(
                           label: 'Any',
                           selected: minimumSeats == 0,
-                          onTap: () => setSheetState(
-                            () => minimumSeats = 0,
-                          ),
+                          onTap: () => setSheetState(() => minimumSeats = 0),
                           accent: true,
                         ),
                         _SheetChoice(
                           label: '5+ Seats',
                           selected: minimumSeats == 5,
-                          onTap: () => setSheetState(
-                            () => minimumSeats = 5,
-                          ),
+                          onTap: () => setSheetState(() => minimumSeats = 5),
                           accent: true,
                         ),
                         _SheetChoice(
                           label: '7+ Seats',
                           selected: minimumSeats == 7,
-                          onTap: () => setSheetState(
-                            () => minimumSeats = 7,
-                          ),
+                          onTap: () => setSheetState(() => minimumSeats = 7),
                           accent: true,
                         ),
                         _SheetChoice(
                           label: '9+ Seats',
                           selected: minimumSeats == 9,
-                          onTap: () => setSheetState(
-                            () => minimumSeats = 9,
-                          ),
+                          onTap: () => setSheetState(() => minimumSeats = 9),
                           accent: true,
                         ),
                       ],
@@ -494,30 +461,22 @@ class _CarHirePageState extends State<CarHirePage> {
                         _SheetChoice(
                           label: 'Any',
                           selected: fuelType == 'All',
-                          onTap: () => setSheetState(
-                            () => fuelType = 'All',
-                          ),
+                          onTap: () => setSheetState(() => fuelType = 'All'),
                         ),
                         _SheetChoice(
                           label: 'Diesel',
                           selected: fuelType.toLowerCase() == 'diesel',
-                          onTap: () => setSheetState(
-                            () => fuelType = 'Diesel',
-                          ),
+                          onTap: () => setSheetState(() => fuelType = 'Diesel'),
                         ),
                         _SheetChoice(
                           label: 'Petrol',
                           selected: fuelType.toLowerCase() == 'petrol',
-                          onTap: () => setSheetState(
-                            () => fuelType = 'Petrol',
-                          ),
+                          onTap: () => setSheetState(() => fuelType = 'Petrol'),
                         ),
                         _SheetChoice(
                           label: 'Hybrid',
                           selected: fuelType.toLowerCase() == 'hybrid',
-                          onTap: () => setSheetState(
-                            () => fuelType = 'Hybrid',
-                          ),
+                          onTap: () => setSheetState(() => fuelType = 'Hybrid'),
                         ),
                       ],
                     ),
@@ -529,14 +488,11 @@ class _CarHirePageState extends State<CarHirePage> {
                       height: 54,
                       child: FilledButton(
                         onPressed: () {
-                          Navigator.pop(
-                            context,
-                            (
-                              transmission: transmission,
-                              fuelType: fuelType,
-                              minimumSeats: minimumSeats,
-                            ),
-                          );
+                          Navigator.pop(context, (
+                            transmission: transmission,
+                            fuelType: fuelType,
+                            minimumSeats: minimumSeats,
+                          ));
                         },
                         style: FilledButton.styleFrom(
                           backgroundColor: _primary,
@@ -545,9 +501,7 @@ class _CarHirePageState extends State<CarHirePage> {
                         ),
                         child: const Text(
                           'Apply Filters',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w900,
-                          ),
+                          style: TextStyle(fontWeight: FontWeight.w900),
                         ),
                       ),
                     ),
@@ -614,10 +568,11 @@ class _CarHirePageState extends State<CarHirePage> {
     return Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => CarHireVehicleDetailsPage(
-          vehicle: vehicle,
-          provider: _providerFor(vehicle),
-        ),
+        builder:
+            (_) => CarHireVehicleDetailsPage(
+              vehicle: vehicle,
+              provider: _providerFor(vehicle),
+            ),
       ),
     );
   }
@@ -661,9 +616,7 @@ class _CarHirePageState extends State<CarHirePage> {
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(999),
-                        border: Border.all(
-                          color: _primary.withOpacity(.08),
-                        ),
+                        border: Border.all(color: _primary.withOpacity(.08)),
                         boxShadow: [
                           BoxShadow(
                             color: Colors.black.withOpacity(.045),
@@ -682,17 +635,18 @@ class _CarHirePageState extends State<CarHirePage> {
                             Icons.search_rounded,
                             color: _primary,
                           ),
-                          suffixIcon: _searchController.text.isEmpty
-                              ? null
-                              : IconButton(
-                                  onPressed: () {
-                                    _searchController.clear();
-                                    _query = '';
-                                    setState(() {});
-                                    _load(reset: true);
-                                  },
-                                  icon: const Icon(Icons.close_rounded),
-                                ),
+                          suffixIcon:
+                              _searchController.text.isEmpty
+                                  ? null
+                                  : IconButton(
+                                    onPressed: () {
+                                      _searchController.clear();
+                                      _query = '';
+                                      setState(() {});
+                                      _load(reset: true);
+                                    },
+                                    icon: const Icon(Icons.close_rounded),
+                                  ),
                           border: InputBorder.none,
                           contentPadding: const EdgeInsets.symmetric(
                             vertical: 16,
@@ -707,9 +661,10 @@ class _CarHirePageState extends State<CarHirePage> {
                       children: [
                         Expanded(
                           child: _ActionFilterButton(
-                            label: _activeFilterCount == 0
-                                ? 'Filters'
-                                : 'Filters ($_activeFilterCount)',
+                            label:
+                                _activeFilterCount == 0
+                                    ? 'Filters'
+                                    : 'Filters ($_activeFilterCount)',
                             icon: Icons.tune_rounded,
                             active: _activeFilterCount > 0,
                             onTap: _showFilterSheet,
@@ -757,8 +712,7 @@ class _CarHirePageState extends State<CarHirePage> {
                                   _load(reset: true);
                                 },
                               ),
-                            if (_minimumSeats > 0)
-                              const SizedBox(width: 7),
+                            if (_minimumSeats > 0) const SizedBox(width: 7),
 
                             if (_fuelType != 'All')
                               _ActiveFilterPill(
@@ -781,8 +735,7 @@ class _CarHirePageState extends State<CarHirePage> {
 
             SliverToBoxAdapter(
               child: Padding(
-                padding:
-                    const EdgeInsets.fromLTRB(20, 4, 18, 14),
+                padding: const EdgeInsets.fromLTRB(20, 4, 18, 14),
                 child: Row(
                   children: [
                     Expanded(
@@ -790,8 +743,7 @@ class _CarHirePageState extends State<CarHirePage> {
                         _loading
                             ? 'Finding vehicles...'
                             : '$_total ${_total == 1 ? 'vehicle' : 'vehicles'}',
-                        style:
-                            theme.textTheme.titleMedium?.copyWith(
+                        style: theme.textTheme.titleMedium?.copyWith(
                           color: _primary,
                           fontWeight: FontWeight.w900,
                         ),
@@ -799,22 +751,16 @@ class _CarHirePageState extends State<CarHirePage> {
                     ),
                     InkWell(
                       onTap: _showSortSheet,
-                      borderRadius:
-                          BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(999),
                       child: Container(
-                        padding:
-                            const EdgeInsets.symmetric(
+                        padding: const EdgeInsets.symmetric(
                           horizontal: 11,
                           vertical: 8,
                         ),
                         decoration: BoxDecoration(
                           color: Colors.white,
-                          borderRadius:
-                              BorderRadius.circular(999),
-                          border: Border.all(
-                            color:
-                                _primary.withOpacity(.09),
-                          ),
+                          borderRadius: BorderRadius.circular(999),
+                          border: Border.all(color: _primary.withOpacity(.09)),
                         ),
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -827,19 +773,15 @@ class _CarHirePageState extends State<CarHirePage> {
                             const SizedBox(width: 5),
                             Text(
                               _sortLabel,
-                              style: theme
-                                  .textTheme.labelSmall
-                                  ?.copyWith(
+                              style: theme.textTheme.labelSmall?.copyWith(
                                 color: _primary,
-                                fontWeight:
-                                    FontWeight.w900,
+                                fontWeight: FontWeight.w900,
                               ),
                             ),
                           ],
                         ),
                       ),
                     ),
-
                   ],
                 ),
               ),
@@ -911,9 +853,7 @@ class _CarHirePageState extends State<CarHirePage> {
       ),
     );
   }
-
 }
-
 
 class _ActionFilterButton extends StatelessWidget {
   const _ActionFilterButton({
@@ -933,9 +873,7 @@ class _ActionFilterButton extends StatelessWidget {
     const primary = Color(0xFF165B5D);
 
     return Material(
-      color: active
-          ? primary.withOpacity(.075)
-          : Colors.white,
+      color: active ? primary.withOpacity(.075) : Colors.white,
       borderRadius: BorderRadius.circular(18),
       child: InkWell(
         onTap: onTap,
@@ -946,19 +884,14 @@ class _ActionFilterButton extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: active
-                  ? primary.withOpacity(.24)
-                  : primary.withOpacity(.08),
+              color:
+                  active ? primary.withOpacity(.24) : primary.withOpacity(.08),
             ),
           ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Icon(
-                icon,
-                color: primary,
-                size: 18,
-              ),
+              Icon(icon, color: primary, size: 18),
               const SizedBox(width: 7),
               Flexible(
                 child: Text(
@@ -993,9 +926,7 @@ class _ActiveFilterPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = accent
-        ? const Color(0xFFF46627)
-        : const Color(0xFF165B5D);
+    final color = accent ? const Color(0xFFF46627) : const Color(0xFF165B5D);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(11, 7, 7, 7),
@@ -1018,11 +949,7 @@ class _ActiveFilterPill extends StatelessWidget {
           InkWell(
             onTap: onRemove,
             customBorder: const CircleBorder(),
-            child: Icon(
-              Icons.close_rounded,
-              size: 16,
-              color: color,
-            ),
+            child: Icon(Icons.close_rounded, size: 16, color: color),
           ),
         ],
       ),
@@ -1040,9 +967,9 @@ class _FilterSectionTitle extends StatelessWidget {
     return Text(
       title,
       style: Theme.of(context).textTheme.titleSmall?.copyWith(
-            color: const Color(0xFF17211F),
-            fontWeight: FontWeight.w900,
-          ),
+        color: const Color(0xFF17211F),
+        fontWeight: FontWeight.w900,
+      ),
     );
   }
 }
@@ -1062,37 +989,32 @@ class _SheetChoice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = accent
-        ? const Color(0xFFF46627)
-        : const Color(0xFF165B5D);
+    final color = accent ? const Color(0xFFF46627) : const Color(0xFF165B5D);
 
     return Material(
-      color: selected
-          ? color.withOpacity(accent ? .12 : .09)
-          : const Color(0xFFF7F5F0),
+      color:
+          selected
+              ? color.withOpacity(accent ? .12 : .09)
+              : const Color(0xFFF7F5F0),
       borderRadius: BorderRadius.circular(999),
       child: InkWell(
         onTap: onTap,
         borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 15,
-            vertical: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected
-                  ? color.withOpacity(.30)
-                  : const Color(0xFF165B5D).withOpacity(.06),
+              color:
+                  selected
+                      ? color.withOpacity(.30)
+                      : const Color(0xFF165B5D).withOpacity(.06),
             ),
           ),
           child: Text(
             label,
             style: TextStyle(
-              color: selected
-                  ? color
-                  : const Color(0xFF46514E),
+              color: selected ? color : const Color(0xFF46514E),
               fontSize: 12,
               fontWeight: FontWeight.w800,
             ),
@@ -1122,19 +1044,14 @@ class _CarSortOption extends StatelessWidget {
       title: Text(
         title,
         style: TextStyle(
-          color: selected
-              ? const Color(0xFF165B5D)
-              : const Color(0xFF27322F),
-          fontWeight:
-              selected ? FontWeight.w900 : FontWeight.w700,
+          color: selected ? const Color(0xFF165B5D) : const Color(0xFF27322F),
+          fontWeight: selected ? FontWeight.w900 : FontWeight.w700,
         ),
       ),
-      trailing: selected
-          ? const Icon(
-              Icons.check_circle_rounded,
-              color: Color(0xFF165B5D),
-            )
-          : null,
+      trailing:
+          selected
+              ? const Icon(Icons.check_circle_rounded, color: Color(0xFF165B5D))
+              : null,
     );
   }
 }
@@ -1214,9 +1131,9 @@ class _VehicleListCard extends StatelessWidget {
                                           overflow: TextOverflow.ellipsis,
                                           style: theme.textTheme.bodyMedium
                                               ?.copyWith(
-                                            color: const Color(0xFF165B5D),
-                                            fontWeight: FontWeight.w900,
-                                          ),
+                                                color: const Color(0xFF165B5D),
+                                                fontWeight: FontWeight.w900,
+                                              ),
                                         ),
                                       ),
                                       if (vehicle.operatorIsVerified) ...[
@@ -1324,27 +1241,29 @@ class _ProviderLogo extends StatelessWidget {
         border: Border.all(color: Colors.white, width: 2),
       ),
       clipBehavior: Clip.antiAlias,
-      child: url.isEmpty
-          ? Center(
-              child: Text(
-                vehicle.operatorName.trim().isEmpty
-                    ? 'T'
-                    : vehicle.operatorName.trim()[0].toUpperCase(),
-                style: const TextStyle(
-                  color: Color(0xFF165B5D),
-                  fontWeight: FontWeight.w900,
+      child:
+          url.isEmpty
+              ? Center(
+                child: Text(
+                  vehicle.operatorName.trim().isEmpty
+                      ? 'T'
+                      : vehicle.operatorName.trim()[0].toUpperCase(),
+                  style: const TextStyle(
+                    color: Color(0xFF165B5D),
+                    fontWeight: FontWeight.w900,
+                  ),
                 ),
+              )
+              : Image.network(
+                url,
+                fit: BoxFit.contain,
+                errorBuilder:
+                    (_, __, ___) => const Icon(
+                      Icons.business_rounded,
+                      color: Color(0xFF165B5D),
+                      size: 17,
+                    ),
               ),
-            )
-          : Image.network(
-              url,
-              fit: BoxFit.contain,
-              errorBuilder: (_, __, ___) => const Icon(
-                Icons.business_rounded,
-                color: Color(0xFF165B5D),
-                size: 17,
-              ),
-            ),
     );
   }
 }
@@ -1385,10 +1304,7 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
           label: '${vehicle.seats} seats',
         ),
       if ((vehicle.transmission ?? '').trim().isNotEmpty)
-        (
-          icon: Icons.settings_outlined,
-          label: vehicle.transmission!.trim(),
-        ),
+        (icon: Icons.settings_outlined, label: vehicle.transmission!.trim()),
       if ((vehicle.fuelType ?? '').trim().isNotEmpty)
         (
           icon: Icons.local_gas_station_outlined,
@@ -1410,21 +1326,15 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
             surfaceTintColor: Colors.transparent,
             title: const Text(
               'Vehicle Details',
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-              ),
+              style: TextStyle(fontWeight: FontWeight.w900),
             ),
             flexibleSpace: FlexibleSpaceBar(
               collapseMode: CollapseMode.parallax,
-              stretchModes: const [
-                StretchMode.zoomBackground,
-              ],
+              stretchModes: const [StretchMode.zoomBackground],
               background: Stack(
                 fit: StackFit.expand,
                 children: [
-                  _VehicleImage(
-                    imageUrl: vehicle.imageUrl,
-                  ),
+                  _VehicleImage(imageUrl: vehicle.imageUrl),
 
                   // Strong black gradient at the bottom so the vehicle
                   // name and price always stay readable.
@@ -1514,193 +1424,178 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
           ),
 
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(
-              18,
-              18,
-              18,
-              122,
-            ),
+            padding: const EdgeInsets.fromLTRB(18, 18, 18, 122),
             sliver: SliverList(
-              delegate: SliverChildListDelegate(
-                [
-                  if (specItems.isNotEmpty)
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: specItems
-                          .map(
-                            (item) => _VehicleSpecChip(
-                              icon: item.icon,
-                              label: item.label,
-                            ),
-                          )
-                          .toList(),
-                    ),
-
-                  if (specItems.isNotEmpty)
-                    const SizedBox(height: 18),
-
-                  // Provider card
-                  Material(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(25),
-                    clipBehavior: Clip.antiAlias,
-                    elevation: 3,
-                    shadowColor: Colors.black.withOpacity(.08),
-                    child: InkWell(
-                      onTap: provider == null
-                          ? null
-                          : () => Navigator.push<void>(
-                                context,
-                                MaterialPageRoute<void>(
-                                  builder: (_) => ProviderProfilePage(
-                                    member: provider!,
-                                  ),
-                                ),
-                              ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(15),
-                        child: Row(
-                          children: [
-                            _ProviderLogo(vehicle: vehicle),
-                            const SizedBox(width: 11),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment:
-                                    CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    vehicle.operatorName.isEmpty
-                                        ? 'Tour Operator'
-                                        : vehicle.operatorName,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: theme.textTheme.titleMedium
-                                        ?.copyWith(
-                                      color: _primary,
-                                      fontWeight: FontWeight.w900,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 2),
-                                  Text(
-                                    _joinedAgo(
-                                      vehicle.operatorJoinedAt,
-                                    ),
-                                    style:
-                                        theme.textTheme.bodySmall?.copyWith(
-                                      color: const Color(0xFF737D79),
-                                      fontWeight: FontWeight.w700,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            if (vehicle.operatorIsVerified)
-                              const Padding(
-                                padding: EdgeInsets.only(right: 7),
-                                child: Icon(
-                                  Icons.verified_rounded,
-                                  color: _primary,
-                                  size: 18,
-                                ),
-                              ),
-                            if (provider != null)
-                              const Icon(
-                                Icons.chevron_right_rounded,
-                                color: _primary,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  _PremiumVehicleDetailCard(
-                    icon: Icons.directions_car_outlined,
-                    title: 'Vehicle Details',
-                    child: Column(
-                      children: [
-                        if (vehicle.seats != null)
-                          _VehicleDetailRow(
-                            label: 'Seats',
-                            value: '${vehicle.seats}',
-                          ),
-                        if ((vehicle.transmission ?? '')
-                            .trim()
-                            .isNotEmpty)
-                          _VehicleDetailRow(
-                            label: 'Transmission',
-                            value: vehicle.transmission!.trim(),
-                          ),
-                        if ((vehicle.fuelType ?? '')
-                            .trim()
-                            .isNotEmpty)
-                          _VehicleDetailRow(
-                            label: 'Fuel type',
-                            value: vehicle.fuelType!.trim(),
-                          ),
-                        _VehicleDetailRow(
-                          label: 'Daily rate',
-                          value: '${_money(vehicle)} / day',
-                          last: true,
-                        ),
-                      ],
-                    ),
-                  ),
-
-                  if (vehicle.amenities.isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    _PremiumVehicleDetailCard(
-                      icon: Icons.auto_awesome_outlined,
-                      title: 'Included Features',
-                      child: Wrap(
-                        spacing: 8,
-                        runSpacing: 8,
-                        children: vehicle.amenities
+              delegate: SliverChildListDelegate([
+                if (specItems.isNotEmpty)
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children:
+                        specItems
                             .map(
-                              (amenity) => Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 11,
-                                  vertical: 8,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: _primary.withOpacity(.055),
-                                  borderRadius:
-                                      BorderRadius.circular(999),
-                                ),
-                                child: Text(
-                                  amenity,
-                                  style: theme.textTheme.labelMedium
-                                      ?.copyWith(
-                                    color: _primary,
-                                    fontWeight: FontWeight.w800,
-                                  ),
-                                ),
+                              (item) => _VehicleSpecChip(
+                                icon: item.icon,
+                                label: item.label,
                               ),
                             )
                             .toList(),
-                      ),
-                    ),
-                  ],
+                  ),
 
-                  if ((vehicle.description ?? '').trim().isNotEmpty) ...[
-                    const SizedBox(height: 14),
-                    _PremiumVehicleDetailCard(
-                      icon: Icons.notes_rounded,
-                      title: 'About This Vehicle',
-                      child: Text(
-                        vehicle.description!.trim(),
-                        style: theme.textTheme.bodyMedium?.copyWith(
-                          color: _ink.withOpacity(.76),
-                          height: 1.55,
-                        ),
+                if (specItems.isNotEmpty) const SizedBox(height: 18),
+
+                // Provider card
+                Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(25),
+                  clipBehavior: Clip.antiAlias,
+                  elevation: 3,
+                  shadowColor: Colors.black.withOpacity(.08),
+                  child: InkWell(
+                    onTap:
+                        provider == null
+                            ? null
+                            : () => Navigator.push<void>(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder:
+                                    (_) =>
+                                        ProviderProfilePage(member: provider!),
+                              ),
+                            ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(15),
+                      child: Row(
+                        children: [
+                          _ProviderLogo(vehicle: vehicle),
+                          const SizedBox(width: 11),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  vehicle.operatorName.isEmpty
+                                      ? 'Tour Operator'
+                                      : vehicle.operatorName,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: theme.textTheme.titleMedium?.copyWith(
+                                    color: _primary,
+                                    fontWeight: FontWeight.w900,
+                                  ),
+                                ),
+                                const SizedBox(height: 2),
+                                Text(
+                                  _joinedAgo(vehicle.operatorJoinedAt),
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: const Color(0xFF737D79),
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          if (vehicle.operatorIsVerified)
+                            const Padding(
+                              padding: EdgeInsets.only(right: 7),
+                              child: Icon(
+                                Icons.verified_rounded,
+                                color: _primary,
+                                size: 18,
+                              ),
+                            ),
+                          if (provider != null)
+                            const Icon(
+                              Icons.chevron_right_rounded,
+                              color: _primary,
+                            ),
+                        ],
                       ),
                     ),
-                  ],
+                  ),
+                ),
+
+                const SizedBox(height: 16),
+
+                _PremiumVehicleDetailCard(
+                  icon: Icons.directions_car_outlined,
+                  title: 'Vehicle Details',
+                  child: Column(
+                    children: [
+                      if (vehicle.seats != null)
+                        _VehicleDetailRow(
+                          label: 'Seats',
+                          value: '${vehicle.seats}',
+                        ),
+                      if ((vehicle.transmission ?? '').trim().isNotEmpty)
+                        _VehicleDetailRow(
+                          label: 'Transmission',
+                          value: vehicle.transmission!.trim(),
+                        ),
+                      if ((vehicle.fuelType ?? '').trim().isNotEmpty)
+                        _VehicleDetailRow(
+                          label: 'Fuel type',
+                          value: vehicle.fuelType!.trim(),
+                        ),
+                      _VehicleDetailRow(
+                        label: 'Daily rate',
+                        value: '${_money(vehicle)} / day',
+                        last: true,
+                      ),
+                    ],
+                  ),
+                ),
+
+                if (vehicle.amenities.isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  _PremiumVehicleDetailCard(
+                    icon: Icons.auto_awesome_outlined,
+                    title: 'Included Features',
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children:
+                          vehicle.amenities
+                              .map(
+                                (amenity) => Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 11,
+                                    vertical: 8,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    color: _primary.withOpacity(.055),
+                                    borderRadius: BorderRadius.circular(999),
+                                  ),
+                                  child: Text(
+                                    amenity,
+                                    style: theme.textTheme.labelMedium
+                                        ?.copyWith(
+                                          color: _primary,
+                                          fontWeight: FontWeight.w800,
+                                        ),
+                                  ),
+                                ),
+                              )
+                              .toList(),
+                    ),
+                  ),
                 ],
-              ),
+
+                if ((vehicle.description ?? '').trim().isNotEmpty) ...[
+                  const SizedBox(height: 14),
+                  _PremiumVehicleDetailCard(
+                    icon: Icons.notes_rounded,
+                    title: 'About This Vehicle',
+                    child: Text(
+                      vehicle.description!.trim(),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: _ink.withOpacity(.76),
+                        height: 1.55,
+                      ),
+                    ),
+                  ),
+                ],
+              ]),
             ),
           ),
         ],
@@ -1732,18 +1627,15 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
                   shape: const CircleBorder(),
                   child: IconButton(
                     tooltip: 'View provider',
-                    onPressed: () => Navigator.push<void>(
-                      context,
-                      MaterialPageRoute<void>(
-                        builder: (_) => ProviderProfilePage(
-                          member: provider!,
+                    onPressed:
+                        () => Navigator.push<void>(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder:
+                                (_) => ProviderProfilePage(member: provider!),
+                          ),
                         ),
-                      ),
-                    ),
-                    icon: const Icon(
-                      Icons.business_outlined,
-                      color: _primary,
-                    ),
+                    icon: const Icon(Icons.business_outlined, color: _primary),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -1751,70 +1643,62 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
               Expanded(
                 child: SizedBox(
                   height: 54,
-                  child: isOwner
-                      ? Container(
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            color: _primary.withOpacity(.07),
-                            borderRadius:
-                                BorderRadius.circular(999),
-                          ),
-                          child: const Text(
-                            'Your Vehicle',
-                            style: TextStyle(
-                              color: _primary,
-                              fontWeight: FontWeight.w900,
+                  child:
+                      isOwner
+                          ? Container(
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: _primary.withOpacity(.07),
+                              borderRadius: BorderRadius.circular(999),
                             ),
-                          ),
-                        )
-                      : canBook
+                            child: const Text(
+                              'Your Vehicle',
+                              style: TextStyle(
+                                color: _primary,
+                                fontWeight: FontWeight.w900,
+                              ),
+                            ),
+                          )
+                          : canBook
                           ? FilledButton.icon(
-                              onPressed: () {
-                                Navigator.push<void>(
-                                  context,
-                                  MaterialPageRoute<void>(
-                                    builder: (_) =>
-                                        CarHireBookingPage(
-                                      vehicle: vehicle,
-                                    ),
-                                  ),
-                                );
-                              },
-                              icon: const Icon(
-                                Icons.calendar_month_outlined,
-                              ),
-                              label: const Text(
-                                'Book This Vehicle',
-                                style: TextStyle(
-                                  fontWeight:
-                                      FontWeight.w900,
+                            onPressed: () {
+                              Navigator.push<void>(
+                                context,
+                                MaterialPageRoute<void>(
+                                  builder:
+                                      (_) =>
+                                          CarHireBookingPage(vehicle: vehicle),
                                 ),
-                              ),
-                              style: FilledButton.styleFrom(
-                                backgroundColor: _primary,
-                                foregroundColor: Colors.white,
-                                elevation: 0,
-                                shape: const StadiumBorder(),
-                              ),
-                            )
+                              );
+                            },
+                            icon: const Icon(Icons.calendar_month_outlined),
+                            label: const Text(
+                              'Book This Vehicle',
+                              style: TextStyle(fontWeight: FontWeight.w900),
+                            ),
+                            style: FilledButton.styleFrom(
+                              backgroundColor: _primary,
+                              foregroundColor: Colors.white,
+                              elevation: 0,
+                              shape: const StadiumBorder(),
+                            ),
+                          )
                           : Container(
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(
-                                color: _primary.withOpacity(.07),
-                                borderRadius:
-                                    BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                currentUser == null
-                                    ? 'Sign in to Book'
-                                    : 'Booking Not Available',
-                                style: const TextStyle(
-                                  color: _primary,
-                                  fontWeight:
-                                      FontWeight.w900,
-                                ),
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              color: _primary.withOpacity(.07),
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              currentUser == null
+                                  ? 'Sign in to Book'
+                                  : 'Booking Not Available',
+                              style: const TextStyle(
+                                color: _primary,
+                                fontWeight: FontWeight.w900,
                               ),
                             ),
+                          ),
                 ),
               ),
             ],
@@ -1826,10 +1710,7 @@ class CarHireVehicleDetailsPage extends StatelessWidget {
 }
 
 class _VehicleSpecChip extends StatelessWidget {
-  const _VehicleSpecChip({
-    required this.icon,
-    required this.label,
-  });
+  const _VehicleSpecChip({required this.icon, required this.label});
 
   final IconData icon;
   final String label;
@@ -1837,25 +1718,16 @@ class _VehicleSpecChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 12,
-        vertical: 9,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: const Color(0xFF165B5D).withOpacity(.08),
-        ),
+        border: Border.all(color: const Color(0xFF165B5D).withOpacity(.08)),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(
-            icon,
-            color: const Color(0xFF165B5D),
-            size: 17,
-          ),
+          Icon(icon, color: const Color(0xFF165B5D), size: 17),
           const SizedBox(width: 6),
           Text(
             label,
@@ -1890,9 +1762,7 @@ class _PremiumVehicleDetailCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: const Color(0xFF165B5D).withOpacity(.06),
-        ),
+        border: Border.all(color: const Color(0xFF165B5D).withOpacity(.06)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -1906,19 +1776,15 @@ class _PremiumVehicleDetailCard extends StatelessWidget {
                   color: const Color(0xFF165B5D).withOpacity(.07),
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Icon(
-                  icon,
-                  color: const Color(0xFF165B5D),
-                  size: 20,
-                ),
+                child: Icon(icon, color: const Color(0xFF165B5D), size: 20),
               ),
               const SizedBox(width: 10),
               Text(
                 title,
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                      color: const Color(0xFF165B5D),
-                      fontWeight: FontWeight.w900,
-                    ),
+                  color: const Color(0xFF165B5D),
+                  fontWeight: FontWeight.w900,
+                ),
               ),
             ],
           ),
@@ -2001,9 +1867,9 @@ class _DetailCard extends StatelessWidget {
           Text(
             title,
             style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                  color: const Color(0xFF165B5D),
-                  fontWeight: FontWeight.w900,
-                ),
+              color: const Color(0xFF165B5D),
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 10),
           child,
@@ -2055,8 +1921,7 @@ String _specLine(CarHireVehicle vehicle) {
     if ((vehicle.transmission ?? '').trim().isNotEmpty)
       vehicle.transmission!.trim(),
     if (vehicle.seats != null) '${vehicle.seats} seats',
-    if ((vehicle.fuelType ?? '').trim().isNotEmpty)
-      vehicle.fuelType!.trim(),
+    if ((vehicle.fuelType ?? '').trim().isNotEmpty) vehicle.fuelType!.trim(),
   ];
   return parts.isEmpty ? 'Safari vehicle' : parts.join(' • ');
 }

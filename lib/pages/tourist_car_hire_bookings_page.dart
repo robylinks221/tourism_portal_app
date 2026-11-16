@@ -35,8 +35,7 @@ class _TouristCarHireBookingsPageState
     });
 
     try {
-      final items =
-          await CarHireBookingService.instance.touristBookings();
+      final items = await CarHireBookingService.instance.touristBookings();
 
       if (!mounted) return;
       setState(() {
@@ -55,47 +54,39 @@ class _TouristCarHireBookingsPageState
   Future<void> _cancel(CarHireBooking booking) async {
     final yes = await showDialog<bool>(
       context: context,
-      builder: (context) => AlertDialog(
-        title: const Text(
-          'Cancel Car Hire?',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
-        ),
-        content: const Text(
-          'This will cancel your vehicle hire request.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep Booking'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            style: FilledButton.styleFrom(
-              backgroundColor: _secondary,
-              shape: const StadiumBorder(),
+      builder:
+          (context) => AlertDialog(
+            title: const Text(
+              'Cancel Car Hire?',
+              style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
             ),
-            child: const Text('Cancel Booking'),
+            content: const Text('This will cancel your vehicle hire request.'),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Keep Booking'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                style: FilledButton.styleFrom(
+                  backgroundColor: _secondary,
+                  shape: const StadiumBorder(),
+                ),
+                child: const Text('Cancel Booking'),
+              ),
+            ],
           ),
-        ],
-      ),
     );
 
     if (yes != true) return;
 
     try {
-      await CarHireBookingService.instance
-          .cancelTouristBooking(booking);
+      await CarHireBookingService.instance.cancelTouristBooking(booking);
       await _load();
     } on ApiException catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(e.message),
-          behavior: SnackBarBehavior.floating,
-        ),
+        SnackBar(content: Text(e.message), behavior: SnackBarBehavior.floating),
       );
     }
   }
@@ -112,60 +103,45 @@ class _TouristCarHireBookingsPageState
           style: TextStyle(fontWeight: FontWeight.w900),
         ),
       ),
-      body: _loading
-          ? const Center(
-              child: CircularProgressIndicator(color: _primary),
-            )
-          : _error != null
+      body:
+          _loading
+              ? const Center(child: CircularProgressIndicator(color: _primary))
+              : _error != null
               ? Center(
-                  child: FilledButton(
-                    onPressed: _load,
-                    child: Text(_error!),
-                  ),
-                )
+                child: FilledButton(onPressed: _load, child: Text(_error!)),
+              )
               : _items.isEmpty
-                  ? const Center(
-                      child: Text(
-                        'You have no car hire bookings yet.',
-                        style: TextStyle(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                    )
-                  : RefreshIndicator(
-                      onRefresh: _load,
-                      child: ListView.separated(
-                        padding: const EdgeInsets.fromLTRB(
-                          18,
-                          8,
-                          18,
-                          30,
-                        ),
-                        itemCount: _items.length,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(height: 12),
-                        itemBuilder: (_, index) {
-                          final booking = _items[index];
+              ? const Center(
+                child: Text(
+                  'You have no car hire bookings yet.',
+                  style: TextStyle(fontWeight: FontWeight.w700),
+                ),
+              )
+              : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView.separated(
+                  padding: const EdgeInsets.fromLTRB(18, 8, 18, 30),
+                  itemCount: _items.length,
+                  separatorBuilder: (_, __) => const SizedBox(height: 12),
+                  itemBuilder: (_, index) {
+                    final booking = _items[index];
 
-                          return _TouristBookingCard(
-                            booking: booking,
-                            onCancel: booking.isPending ||
-                                    booking.isConfirmed
-                                ? () => _cancel(booking)
-                                : null,
-                          );
-                        },
-                      ),
-                    ),
+                    return _TouristBookingCard(
+                      booking: booking,
+                      onCancel:
+                          booking.isPending || booking.isConfirmed
+                              ? () => _cancel(booking)
+                              : null,
+                    );
+                  },
+                ),
+              ),
     );
   }
 }
 
 class _TouristBookingCard extends StatelessWidget {
-  const _TouristBookingCard({
-    required this.booking,
-    this.onCancel,
-  });
+  const _TouristBookingCard({required this.booking, this.onCancel});
 
   final CarHireBooking booking;
   final VoidCallback? onCancel;
@@ -182,9 +158,7 @@ class _TouristBookingCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: _primary.withOpacity(.06),
-        ),
+        border: Border.all(color: _primary.withOpacity(.06)),
       ),
       clipBehavior: Clip.antiAlias,
       child: Column(
@@ -197,21 +171,17 @@ class _TouristBookingCard extends StatelessWidget {
               children: [
                 vehicle?.imageUrl.isNotEmpty == true
                     ? Image.network(
-                        vehicle!.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) =>
-                            _placeholder(),
-                      )
+                      vehicle!.imageUrl,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) => _placeholder(),
+                    )
                     : _placeholder(),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x00000000),
-                        Color(0xBB000000),
-                      ],
+                      colors: [Color(0x00000000), Color(0xBB000000)],
                     ),
                   ),
                 ),
@@ -252,16 +222,12 @@ class _TouristBookingCard extends StatelessWidget {
                 const SizedBox(height: 13),
                 Text(
                   '${_date(booking.pickupDate)} → ${_date(booking.returnDate)}',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
                 const SizedBox(height: 6),
                 Text(
                   booking.pickupLocation,
-                  style: const TextStyle(
-                    color: Color(0xFF66716E),
-                  ),
+                  style: const TextStyle(color: Color(0xFF66716E)),
                 ),
                 const SizedBox(height: 11),
                 Row(
@@ -288,9 +254,7 @@ class _TouristBookingCard extends StatelessWidget {
                   ],
                 ),
                 if ((booking.operatorNotes ?? '').trim().isNotEmpty) ...[
-                  Divider(
-                    color: _primary.withOpacity(.07),
-                  ),
+                  Divider(color: _primary.withOpacity(.07)),
                   Text(
                     'Operator note: ${booking.operatorNotes!.trim()}',
                     style: theme.textTheme.bodySmall?.copyWith(
@@ -334,17 +298,15 @@ class _StatusPill extends StatelessWidget {
     const primary = Color(0xFF165B5D);
     const accent = Color(0xFFF46627);
 
-    final color = status == 'confirmed'
-        ? primary
-        : status == 'pending'
+    final color =
+        status == 'confirmed'
+            ? primary
+            : status == 'pending'
             ? accent
             : const Color(0xFF6E7774);
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: color.withOpacity(.09),
         borderRadius: BorderRadius.circular(999),

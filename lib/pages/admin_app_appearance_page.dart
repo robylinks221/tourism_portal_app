@@ -26,10 +26,16 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
   String? error;
 
   @override
-  void initState() { super.initState(); _load(); }
+  void initState() {
+    super.initState();
+    _load();
+  }
 
   Future<void> _load() async {
-    setState(() { busy = true; error = null; });
+    setState(() {
+      busy = true;
+      error = null;
+    });
     try {
       final data = await AdminCustomizationService.instance.appearance();
       if (!mounted) return;
@@ -40,24 +46,36 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
         font = data['font_family']?.toString() ?? 'Nexa';
         mode = data['display_mode']?.toString() ?? 'system';
       });
-    } catch (e) { if (mounted) setState(() => error = e.toString()); }
-    finally { if (mounted) setState(() => busy = false); }
+    } catch (e) {
+      if (mounted) setState(() => error = e.toString());
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   Color _parseColor(dynamic value, Color fallback) {
     final hex = value?.toString().replaceFirst('#', '');
-    if (hex == null || !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex)) return fallback;
+    if (hex == null || !RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(hex))
+      return fallback;
     return Color(int.parse('FF$hex', radix: 16));
   }
 
-  String _hex(Color color) => '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
+  String _hex(Color color) =>
+      '#${(color.toARGB32() & 0xFFFFFF).toRadixString(16).padLeft(6, '0').toUpperCase()}';
 
   Future<void> _save() async {
-    setState(() { busy = true; error = null; });
+    setState(() {
+      busy = true;
+      error = null;
+    });
     try {
       final saved = await AdminCustomizationService.instance.saveAppearance(
-        font: font, primary: _hex(primary),
-        secondary: _hex(secondary), background: _hex(background), mode: mode);
+        font: font,
+        primary: _hex(primary),
+        secondary: _hex(secondary),
+        background: _hex(background),
+        mode: mode,
+      );
       // Apply selected values immediately, even if the save endpoint returns
       // only a success message instead of the full appearance object.
       AppAppearanceController.instance.apply({
@@ -72,25 +90,34 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
       if (saved['appearance'] is Map || saved['primary_color'] != null) {
         AppAppearanceController.instance.apply(saved);
       }
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Appearance saved on the server.')));
-    } catch (e) { if (mounted) setState(() => error = e.toString()); }
-    finally { if (mounted) setState(() => busy = false); }
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Appearance saved on the server.')),
+        );
+    } catch (e) {
+      if (mounted) setState(() => error = e.toString());
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   Future<void> _resetServer() async {
-    setState(() { busy = true; error = null; });
+    setState(() {
+      busy = true;
+      error = null;
+    });
     try {
       final data = await AdminCustomizationService.instance.resetAppearance();
       AppAppearanceController.instance.apply(
         data['appearance'] is Map || data['primary_color'] != null
             ? data
             : {
-                'primary_color': '#165B5D',
-                'secondary_color': '#F46627',
-                'background_color': '#F4EEE1',
-                'font_family': 'Nexa',
-                'display_mode': 'system',
-              },
+              'primary_color': '#165B5D',
+              'secondary_color': '#F46627',
+              'background_color': '#F4EEE1',
+              'font_family': 'Nexa',
+              'display_mode': 'system',
+            },
       );
       if (!mounted) return;
       setState(() {
@@ -100,15 +127,20 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
         font = data['font_family']?.toString() ?? 'Nexa';
         mode = data['display_mode']?.toString() ?? 'system';
       });
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Default appearance restored.')));
-    } catch (e) { if (mounted) setState(() => error = e.toString()); }
-    finally { if (mounted) setState(() => busy = false); }
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Default appearance restored.')),
+      );
+    } catch (e) {
+      if (mounted) setState(() => error = e.toString());
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
   }
 
   static const fonts = ['Nexa', 'Roboto', 'Poppins', 'Inter'];
   // Nexa needs licensed font files registered in pubspec.yaml before it can render.
-  String? get previewFont => font == 'App default' || font == 'Nexa'
-      ? null : font;
+  String? get previewFont =>
+      font == 'App default' || font == 'Nexa' ? null : font;
 
   void reset() => setState(() {
     primary = _teal;
@@ -125,8 +157,10 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         foregroundColor: Theme.of(context).colorScheme.onSurface,
         surfaceTintColor: Colors.transparent,
-        title: const Text('Appearance Studio',
-            style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19)),
+        title: const Text(
+          'Appearance Studio',
+          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19),
+        ),
         actions: [
           IconButton(
             tooltip: 'Reset preview',
@@ -150,66 +184,117 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
                     colors: [primary, Color.lerp(primary, Colors.black, .34)!],
                   ),
                   borderRadius: BorderRadius.circular(28),
-                  boxShadow: [BoxShadow(color: primary.withValues(alpha: .18), blurRadius: 26, offset: const Offset(0, 12))],
+                  boxShadow: [
+                    BoxShadow(
+                      color: primary.withValues(alpha: .18),
+                      blurRadius: 26,
+                      offset: const Offset(0, 12),
+                    ),
+                  ],
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('DESIGN STUDIO',
-                        style: TextStyle(color: Color(0xFFB7D6D1),
-                            fontSize: 10, fontWeight: FontWeight.w800,
-                            letterSpacing: 2.2)),
+                    const Text(
+                      'DESIGN STUDIO',
+                      style: TextStyle(
+                        color: Color(0xFFB7D6D1),
+                        fontSize: 10,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 2.2,
+                      ),
+                    ),
                     const SizedBox(height: 12),
-                    const Text('Your brand, beautifully.',
-                        style: TextStyle(color: Colors.white, fontSize: 29,
-                            fontWeight: FontWeight.w800)),
+                    const Text(
+                      'Your brand, beautifully.',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 29,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
                     const SizedBox(height: 8),
-                    const Text('A consistent visual identity across every journey. Fine-tune the colours and typography of Tourist Guide.',
-                        style: TextStyle(color: Color(0xFFDFEBE8), height: 1.5)),
+                    const Text(
+                      'A consistent visual identity across every journey. Fine-tune the colours and typography of Tourist Guide.',
+                      style: TextStyle(color: Color(0xFFDFEBE8), height: 1.5),
+                    ),
                     const SizedBox(height: 17),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: .12),
                         borderRadius: BorderRadius.circular(30),
                       ),
-                      child: const Text('LIVE DESIGN PREVIEW',
-                          style: TextStyle(color: Colors.white, fontSize: 10,
-                              letterSpacing: 1, fontWeight: FontWeight.w700)),
+                      child: const Text(
+                        'LIVE DESIGN PREVIEW',
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          letterSpacing: 1,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(height: 25),
-              _sectionHeading('01', 'Typography',
-                  'Choose the personality of your app text.'),
+              _sectionHeading(
+                '01',
+                'Typography',
+                'Choose the personality of your app text.',
+              ),
               const SizedBox(height: 12),
               _panel([
                 for (final name in fonts) ...[
                   _fontOption(name),
-                  if (name != fonts.last) const Divider(height: 1, color: Color(0xFFF0F0EB)),
+                  if (name != fonts.last)
+                    const Divider(height: 1, color: Color(0xFFF0F0EB)),
                 ],
                 const SizedBox(height: 12),
-                const Text('Nexa is available as a design choice. Its actual font will display after the licensed Nexa files are added to the Flutter project.',
-                    style: TextStyle(color: _muted, fontSize: 11, height: 1.5)),
+                const Text(
+                  'Nexa is available as a design choice. Its actual font will display after the licensed Nexa files are added to the Flutter project.',
+                  style: TextStyle(color: _muted, fontSize: 11, height: 1.5),
+                ),
               ]),
               const SizedBox(height: 25),
-              _sectionHeading('02', 'Colour palette',
-                  'Tap a colour swatch to open the picker, or type a HEX code.'),
+              _sectionHeading(
+                '02',
+                'Colour palette',
+                'Tap a colour swatch to open the picker, or type a HEX code.',
+              ),
               const SizedBox(height: 12),
               _panel([
-                _colorOption('Primary', 'Navigation, headings & main actions',
-                    primary, (c) => setState(() => primary = c)),
+                _colorOption(
+                  'Primary',
+                  'Navigation, headings & main actions',
+                  primary,
+                  (c) => setState(() => primary = c),
+                ),
                 const Divider(height: 23, color: Color(0xFFF0F0EB)),
-                _colorOption('Secondary', 'Highlights & accent buttons',
-                    secondary, (c) => setState(() => secondary = c)),
+                _colorOption(
+                  'Secondary',
+                  'Highlights & accent buttons',
+                  secondary,
+                  (c) => setState(() => secondary = c),
+                ),
                 const Divider(height: 23, color: Color(0xFFF0F0EB)),
-                _colorOption('Background', 'Page background & surfaces',
-                    background, (c) => setState(() => background = c)),
+                _colorOption(
+                  'Background',
+                  'Page background & surfaces',
+                  background,
+                  (c) => setState(() => background = c),
+                ),
               ]),
               const SizedBox(height: 25),
-              _sectionHeading('03', 'Live preview',
-                  'See your choices together before publishing.'),
+              _sectionHeading(
+                '03',
+                'Live preview',
+                'See your choices together before publishing.',
+              ),
               const SizedBox(height: 12),
               Container(
                 clipBehavior: Clip.antiAlias,
@@ -223,34 +308,61 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
                   children: [
                     Container(
                       color: primary,
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
-                      child: Row(children: [
-                        const Icon(Icons.explore_outlined, color: Colors.white),
-                        const SizedBox(width: 10),
-                        Text('Tourist Guide',
-                            style: TextStyle(fontFamily: previewFont,
-                                color: Colors.white, fontSize: 18,
-                                fontWeight: FontWeight.w800)),
-                      ]),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 20,
+                        vertical: 18,
+                      ),
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.explore_outlined,
+                            color: Colors.white,
+                          ),
+                          const SizedBox(width: 10),
+                          Text(
+                            'Tourist Guide',
+                            style: TextStyle(
+                              fontFamily: previewFont,
+                              color: Colors.white,
+                              fontSize: 18,
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                     Padding(
                       padding: const EdgeInsets.all(20),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('Explore East Africa',
-                              style: TextStyle(fontFamily: previewFont,
-                                  fontSize: 25, fontWeight: FontWeight.w800,
-                                  color: primary)),
+                          Text(
+                            'Explore East Africa',
+                            style: TextStyle(
+                              fontFamily: previewFont,
+                              fontSize: 25,
+                              fontWeight: FontWeight.w800,
+                              color: primary,
+                            ),
+                          ),
                           const SizedBox(height: 9),
-                          Text('Find exceptional guides, inspiring places and experiences worth sharing.',
-                              style: TextStyle(fontFamily: previewFont,
-                                  color: _ink, height: 1.5)),
+                          Text(
+                            'Find exceptional guides, inspiring places and experiences worth sharing.',
+                            style: TextStyle(
+                              fontFamily: previewFont,
+                              color: _ink,
+                              height: 1.5,
+                            ),
+                          ),
                           const SizedBox(height: 19),
-                          Wrap(spacing: 9, runSpacing: 9, children: [
-                            _previewButton('Explore tours', primary),
-                            _previewButton('Book now', secondary),
-                          ]),
+                          Wrap(
+                            spacing: 9,
+                            runSpacing: 9,
+                            children: [
+                              _previewButton('Explore tours', primary),
+                              _previewButton('Book now', secondary),
+                            ],
+                          ),
                           const SizedBox(height: 20),
                           Container(
                             padding: const EdgeInsets.all(15),
@@ -258,23 +370,45 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(14),
                             ),
-                            child: Row(children: [
-                              Icon(Icons.landscape_outlined, color: primary, size: 29),
-                              const SizedBox(width: 13),
-                              Expanded(child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text('Signature safari',
-                                      style: TextStyle(fontFamily: previewFont,
-                                          fontWeight: FontWeight.w800, color: _ink)),
-                                  const SizedBox(height: 4),
-                                  Text('Discover remarkable destinations',
-                                      style: TextStyle(fontFamily: previewFont,
-                                          color: _muted, fontSize: 12)),
-                                ],
-                              )),
-                              Icon(Icons.arrow_forward_rounded, color: secondary),
-                            ]),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.landscape_outlined,
+                                  color: primary,
+                                  size: 29,
+                                ),
+                                const SizedBox(width: 13),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        'Signature safari',
+                                        style: TextStyle(
+                                          fontFamily: previewFont,
+                                          fontWeight: FontWeight.w800,
+                                          color: _ink,
+                                        ),
+                                      ),
+                                      const SizedBox(height: 4),
+                                      Text(
+                                        'Discover remarkable destinations',
+                                        style: TextStyle(
+                                          fontFamily: previewFont,
+                                          color: _muted,
+                                          fontSize: 12,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Icon(
+                                  Icons.arrow_forward_rounded,
+                                  color: secondary,
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -290,23 +424,42 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
                 style: OutlinedButton.styleFrom(
                   foregroundColor: _teal,
                   minimumSize: const Size.fromHeight(54),
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
                 ),
               ),
               const SizedBox(height: 14),
-              if (error != null) Text(error!, style: const TextStyle(color: Colors.red)),
+              if (error != null)
+                Text(error!, style: const TextStyle(color: Colors.red)),
               const SizedBox(height: 10),
-              DropdownButtonFormField<String>(value: mode, decoration: const InputDecoration(labelText: 'Display mode'),
-                items: const [DropdownMenuItem(value: 'system', child: Text('System')),
+              DropdownButtonFormField<String>(
+                value: mode,
+                decoration: const InputDecoration(labelText: 'Display mode'),
+                items: const [
+                  DropdownMenuItem(value: 'system', child: Text('System')),
                   DropdownMenuItem(value: 'light', child: Text('Light')),
-                  DropdownMenuItem(value: 'dark', child: Text('Dark'))],
-                onChanged: busy ? null : (v) { if (v != null) setState(() => mode = v); }),
+                  DropdownMenuItem(value: 'dark', child: Text('Dark')),
+                ],
+                onChanged:
+                    busy
+                        ? null
+                        : (v) {
+                          if (v != null) setState(() => mode = v);
+                        },
+              ),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: busy ? null : _save, icon: const Icon(Icons.cloud_upload_outlined),
-                label: Text(busy ? 'Saving changes…' : 'Publish appearance')),
+              FilledButton.icon(
+                onPressed: busy ? null : _save,
+                icon: const Icon(Icons.cloud_upload_outlined),
+                label: Text(busy ? 'Saving changes…' : 'Publish appearance'),
+              ),
               const SizedBox(height: 10),
-              const Text('Published colours update theme-aware screens immediately. Other screens will follow as their fixed colours are migrated.',
-                textAlign: TextAlign.center, style: TextStyle(color: _muted, fontSize: 12, height: 1.5)),
+              const Text(
+                'Published colours update theme-aware screens immediately. Other screens will follow as their fixed colours are migrated.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: _muted, fontSize: 12, height: 1.5),
+              ),
             ],
           ),
         ),
@@ -314,23 +467,44 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
     );
   }
 
-  Widget _sectionHeading(String number, String title, String subtitle) =>
-      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
-          decoration: BoxDecoration(color: const Color(0xFFE5EEEB),
-              borderRadius: BorderRadius.circular(9)),
-          child: Text(number, style: const TextStyle(color: _teal,
-              fontSize: 11, fontWeight: FontWeight.w800)),
+  Widget _sectionHeading(String number, String title, String subtitle) => Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 7),
+        decoration: BoxDecoration(
+          color: const Color(0xFFE5EEEB),
+          borderRadius: BorderRadius.circular(9),
         ),
-        const SizedBox(width: 12),
-        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(title, style: const TextStyle(color: _ink,
-              fontSize: 20, fontWeight: FontWeight.w800)),
-          const SizedBox(height: 4),
-          Text(subtitle, style: const TextStyle(color: _muted, fontSize: 12)),
-        ])),
-      ]);
+        child: Text(
+          number,
+          style: const TextStyle(
+            color: _teal,
+            fontSize: 11,
+            fontWeight: FontWeight.w800,
+          ),
+        ),
+      ),
+      const SizedBox(width: 12),
+      Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: const TextStyle(
+                color: _ink,
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(subtitle, style: const TextStyle(color: _muted, fontSize: 12)),
+          ],
+        ),
+      ),
+    ],
+  );
 
   Widget _panel(List<Widget> children) => Container(
     padding: const EdgeInsets.all(17),
@@ -339,7 +513,10 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
       borderRadius: BorderRadius.circular(20),
       border: Border.all(color: const Color(0xFFE9EAE5)),
     ),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: children,
+    ),
   );
 
   Widget _fontOption(String name) {
@@ -349,81 +526,158 @@ class _AdminAppAppearancePageState extends State<AdminAppAppearancePage> {
       borderRadius: BorderRadius.circular(12),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 5),
-        child: Row(children: [
-          Container(
-            width: 42, height: 42,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: selected ? const Color(0xFFE6F0ED) : const Color(0xFFF5F5F2),
-              borderRadius: BorderRadius.circular(12),
+        child: Row(
+          children: [
+            Container(
+              width: 42,
+              height: 42,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color:
+                    selected
+                        ? const Color(0xFFE6F0ED)
+                        : const Color(0xFFF5F5F2),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                'Aa',
+                style: TextStyle(
+                  fontFamily:
+                      name == 'App default' || name == 'Nexa' ? null : name,
+                  fontSize: 17,
+                  fontWeight: FontWeight.w800,
+                  color: _teal,
+                ),
+              ),
             ),
-            child: Text('Aa', style: TextStyle(
-              fontFamily: name == 'App default' || name == 'Nexa' ? null : name,
-              fontSize: 17, fontWeight: FontWeight.w800, color: _teal)),
-          ),
-          const SizedBox(width: 13),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(name, style: const TextStyle(color: _ink,
-                fontWeight: FontWeight.w700, fontSize: 14)),
-            if (name == 'Nexa') const Text('Font files required',
-                style: TextStyle(color: _muted, fontSize: 11)),
-          ])),
-          Icon(selected ? Icons.radio_button_checked_rounded
-              : Icons.radio_button_off_rounded,
-              color: selected ? _teal : const Color(0xFFBCC6C2)),
-        ]),
+            const SizedBox(width: 13),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: const TextStyle(
+                      color: _ink,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 14,
+                    ),
+                  ),
+                  if (name == 'Nexa')
+                    const Text(
+                      'Font files required',
+                      style: TextStyle(color: _muted, fontSize: 11),
+                    ),
+                ],
+              ),
+            ),
+            Icon(
+              selected
+                  ? Icons.radio_button_checked_rounded
+                  : Icons.radio_button_off_rounded,
+              color: selected ? _teal : const Color(0xFFBCC6C2),
+            ),
+          ],
+        ),
       ),
     );
   }
 
-  Widget _colorOption(String title, String subtitle, Color color,
-      ValueChanged<Color> onChange) {
-    return Row(children: [
-      InkWell(
-        onTap: () => _showPicker(title, color, onChange),
-        borderRadius: BorderRadius.circular(14),
-        child: Container(
-          width: 58, height: 58,
-          decoration: BoxDecoration(
-            color: color,
-            borderRadius: BorderRadius.circular(14),
-            border: Border.all(color: const Color(0xFFE1E4DF), width: 2),
-            boxShadow: const [BoxShadow(color: Color(0x12000000),
-                blurRadius: 10, offset: Offset(0, 3))],
+  Widget _colorOption(
+    String title,
+    String subtitle,
+    Color color,
+    ValueChanged<Color> onChange,
+  ) {
+    return Row(
+      children: [
+        InkWell(
+          onTap: () => _showPicker(title, color, onChange),
+          borderRadius: BorderRadius.circular(14),
+          child: Container(
+            width: 58,
+            height: 58,
+            decoration: BoxDecoration(
+              color: color,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE1E4DF), width: 2),
+              boxShadow: const [
+                BoxShadow(
+                  color: Color(0x12000000),
+                  blurRadius: 10,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.colorize_rounded,
+              color: Colors.white,
+              size: 20,
+              shadows: [Shadow(color: Colors.black54, blurRadius: 5)],
+            ),
           ),
-          child: const Icon(Icons.colorize_rounded,
-              color: Colors.white, size: 20,
-              shadows: [Shadow(color: Colors.black54, blurRadius: 5)]),
         ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(title, style: const TextStyle(color: _ink,
-            fontWeight: FontWeight.w800, fontSize: 14)),
-        const SizedBox(height: 3),
-        Text(subtitle, style: const TextStyle(color: _muted, fontSize: 11)),
-        const SizedBox(height: 5),
-        Text(_hex(color), style: const TextStyle(
-            fontWeight: FontWeight.w700, fontSize: 12, color: _teal)),
-      ])),
-      IconButton(
-        tooltip: 'Pick $title colour',
-        onPressed: () => _showPicker(title, color, onChange),
-        icon: const Icon(Icons.palette_outlined, color: _teal),
-        style: IconButton.styleFrom(backgroundColor: const Color(0xFFEAF2EF)),
-      ),
-    ]);
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  color: _ink,
+                  fontWeight: FontWeight.w800,
+                  fontSize: 14,
+                ),
+              ),
+              const SizedBox(height: 3),
+              Text(
+                subtitle,
+                style: const TextStyle(color: _muted, fontSize: 11),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                _hex(color),
+                style: const TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 12,
+                  color: _teal,
+                ),
+              ),
+            ],
+          ),
+        ),
+        IconButton(
+          tooltip: 'Pick $title colour',
+          onPressed: () => _showPicker(title, color, onChange),
+          icon: const Icon(Icons.palette_outlined, color: _teal),
+          style: IconButton.styleFrom(backgroundColor: const Color(0xFFEAF2EF)),
+        ),
+      ],
+    );
   }
 
   Widget _previewButton(String label, Color color) => Container(
     padding: const EdgeInsets.symmetric(horizontal: 17, vertical: 13),
-    decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-    child: Text(label, style: TextStyle(fontFamily: previewFont,
-        color: Colors.white, fontWeight: FontWeight.w800)),
+    decoration: BoxDecoration(
+      color: color,
+      borderRadius: BorderRadius.circular(12),
+    ),
+    child: Text(
+      label,
+      style: TextStyle(
+        fontFamily: previewFont,
+        color: Colors.white,
+        fontWeight: FontWeight.w800,
+      ),
+    ),
   );
 
-  Future<void> _showPicker(String title, Color initial,
-      ValueChanged<Color> onChange) async {
+  Future<void> _showPicker(
+    String title,
+    Color initial,
+    ValueChanged<Color> onChange,
+  ) async {
     final result = await showDialog<Color>(
       context: context,
       builder: (context) => _PremiumColorPicker(title: title, initial: initial),
@@ -447,10 +701,18 @@ class _PremiumColorPickerState extends State<_PremiumColorPicker> {
   String? error;
 
   static const presets = [
-    Color(0xFF165B5D), Color(0xFFF46627), Color(0xFFF4EEE1),
-    Color(0xFF233B54), Color(0xFF668C76), Color(0xFFB88D55),
-    Color(0xFF744D72), Color(0xFF1D1D1D), Color(0xFFFFFFFF),
-    Color(0xFFCC6D66), Color(0xFF477DB0), Color(0xFFDFBC7B),
+    Color(0xFF165B5D),
+    Color(0xFFF46627),
+    Color(0xFFF4EEE1),
+    Color(0xFF233B54),
+    Color(0xFF668C76),
+    Color(0xFFB88D55),
+    Color(0xFF744D72),
+    Color(0xFF1D1D1D),
+    Color(0xFFFFFFFF),
+    Color(0xFFCC6D66),
+    Color(0xFF477DB0),
+    Color(0xFFDFBC7B),
   ];
 
   @override
@@ -505,20 +767,30 @@ class _PremiumColorPickerState extends State<_PremiumColorPicker> {
         constraints: const BoxConstraints(maxWidth: 440),
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(21),
-          child: Column(mainAxisSize: MainAxisSize.min,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Row(children: [
-                const Icon(Icons.palette_outlined, color: _teal),
-                const SizedBox(width: 10),
-                Expanded(child: Text('${widget.title} colour',
-                    style: const TextStyle(fontSize: 19,
-                        fontWeight: FontWeight.w800, color: _ink))),
-                IconButton(
-                  onPressed: () => Navigator.pop(context),
-                  icon: const Icon(Icons.close_rounded),
-                ),
-              ]),
+              Row(
+                children: [
+                  const Icon(Icons.palette_outlined, color: _teal),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      '${widget.title} colour',
+                      style: const TextStyle(
+                        fontSize: 19,
+                        fontWeight: FontWeight.w800,
+                        color: _ink,
+                      ),
+                    ),
+                  ),
+                  IconButton(
+                    onPressed: () => Navigator.pop(context),
+                    icon: const Icon(Icons.close_rounded),
+                  ),
+                ],
+              ),
               const SizedBox(height: 14),
               Container(
                 height: 62,
@@ -529,146 +801,232 @@ class _PremiumColorPickerState extends State<_PremiumColorPicker> {
                 ),
               ),
               const SizedBox(height: 18),
-              const Text('CHOOSE A SHADE',
-                  style: TextStyle(color: _muted, fontSize: 10,
-                      letterSpacing: 1.4, fontWeight: FontWeight.w800)),
+              const Text(
+                'CHOOSE A SHADE',
+                style: TextStyle(
+                  color: _muted,
+                  fontSize: 10,
+                  letterSpacing: 1.4,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 10),
               // A real interactive saturation/value surface: drag anywhere to choose.
-              LayoutBuilder(builder: (context, constraints) {
-                return GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTapDown: (details) => _fromPosition(
-                      details.localPosition, constraints.maxWidth, 152),
-                  onPanUpdate: (details) => _fromPosition(
-                      details.localPosition, constraints.maxWidth, 152),
-                  child: Container(
-                    width: double.infinity, height: 152,
-                    clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      gradient: LinearGradient(
-                        colors: [Colors.white,
-                          HSVColor.fromAHSV(1, hsv.hue, 1, 1).toColor()],
+              LayoutBuilder(
+                builder: (context, constraints) {
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onTapDown:
+                        (details) => _fromPosition(
+                          details.localPosition,
+                          constraints.maxWidth,
+                          152,
+                        ),
+                    onPanUpdate:
+                        (details) => _fromPosition(
+                          details.localPosition,
+                          constraints.maxWidth,
+                          152,
+                        ),
+                    child: Container(
+                      width: double.infinity,
+                      height: 152,
+                      clipBehavior: Clip.antiAlias,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        gradient: LinearGradient(
+                          colors: [
+                            Colors.white,
+                            HSVColor.fromAHSV(1, hsv.hue, 1, 1).toColor(),
+                          ],
+                        ),
+                      ),
+                      child: Stack(
+                        children: [
+                          Container(
+                            decoration: const BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [Colors.transparent, Colors.black],
+                              ),
+                            ),
+                          ),
+                          Positioned(
+                            left: (constraints.maxWidth * hsv.saturation - 10)
+                                .clamp(0.0, constraints.maxWidth - 20),
+                            top: ((1 - hsv.value) * 152 - 10).clamp(0.0, 132.0),
+                            child: Container(
+                              width: 20,
+                              height: 20,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(
+                                  color: Colors.white,
+                                  width: 3,
+                                ),
+                                boxShadow: const [
+                                  BoxShadow(
+                                    color: Colors.black45,
+                                    blurRadius: 4,
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
-                    child: Stack(children: [
-                      Container(decoration: const BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [Colors.transparent, Colors.black],
-                        ),
-                      )),
-                      Positioned(
-                        left: (constraints.maxWidth * hsv.saturation - 10)
-                            .clamp(0.0, constraints.maxWidth - 20),
-                        top: ((1 - hsv.value) * 152 - 10).clamp(0.0, 132.0),
-                        child: Container(
-                          width: 20, height: 20,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: Colors.white, width: 3),
-                            boxShadow: const [BoxShadow(
-                              color: Colors.black45, blurRadius: 4)],
-                          ),
-                        ),
-                      ),
-                    ]),
-                  ),
-                );
-              }),
+                  );
+                },
+              ),
               const SizedBox(height: 16),
-              const Text('HUE', style: TextStyle(color: _muted,
-                  fontSize: 10, letterSpacing: 1.4, fontWeight: FontWeight.w800)),
+              const Text(
+                'HUE',
+                style: TextStyle(
+                  color: _muted,
+                  fontSize: 10,
+                  letterSpacing: 1.4,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               SliderTheme(
                 data: SliderTheme.of(context).copyWith(
-                  activeTrackColor: HSVColor.fromAHSV(1, hsv.hue, 1, 1).toColor(),
+                  activeTrackColor:
+                      HSVColor.fromAHSV(1, hsv.hue, 1, 1).toColor(),
                   thumbColor: HSVColor.fromAHSV(1, hsv.hue, 1, 1).toColor(),
                 ),
                 child: Slider(
-                  value: hsv.hue, min: 0, max: 360,
+                  value: hsv.hue,
+                  min: 0,
+                  max: 360,
                   onChanged: (v) => _setHsv(hsv.withHue(v)),
                 ),
               ),
               const SizedBox(height: 5),
-              const Text('QUICK COLOURS',
-                  style: TextStyle(color: _muted, fontSize: 10,
-                      letterSpacing: 1.4, fontWeight: FontWeight.w800)),
+              const Text(
+                'QUICK COLOURS',
+                style: TextStyle(
+                  color: _muted,
+                  fontSize: 10,
+                  letterSpacing: 1.4,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
               const SizedBox(height: 11),
-              Wrap(spacing: 9, runSpacing: 9, children: [
-                for (final c in presets)
-                  InkWell(
-                    onTap: () => _setColor(c),
-                    borderRadius: BorderRadius.circular(12),
-                    child: Container(
-                      width: 39, height: 39,
-                      decoration: BoxDecoration(
-                        color: c,
-                        borderRadius: BorderRadius.circular(11),
-                        border: Border.all(
-                          color: c.toARGB32() == selected.toARGB32()
-                              ? _teal : const Color(0xFFE2E4E1),
-                          width: c.toARGB32() == selected.toARGB32() ? 3 : 1,
+              Wrap(
+                spacing: 9,
+                runSpacing: 9,
+                children: [
+                  for (final c in presets)
+                    InkWell(
+                      onTap: () => _setColor(c),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Container(
+                        width: 39,
+                        height: 39,
+                        decoration: BoxDecoration(
+                          color: c,
+                          borderRadius: BorderRadius.circular(11),
+                          border: Border.all(
+                            color:
+                                c.toARGB32() == selected.toARGB32()
+                                    ? _teal
+                                    : const Color(0xFFE2E4E1),
+                            width: c.toARGB32() == selected.toARGB32() ? 3 : 1,
+                          ),
+                        ),
+                        child:
+                            c.toARGB32() == selected.toARGB32()
+                                ? Icon(
+                                  Icons.check_rounded,
+                                  color:
+                                      c.computeLuminance() > .55
+                                          ? Colors.black87
+                                          : Colors.white,
+                                )
+                                : null,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 18),
+              const Text(
+                'HEX COLOUR CODE',
+                style: TextStyle(
+                  color: _muted,
+                  fontSize: 10,
+                  letterSpacing: 1.4,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Row(
+                children: [
+                  Expanded(
+                    child: TextField(
+                      controller: hexController,
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(
+                          RegExp(r'[a-fA-F0-9#]'),
+                        ),
+                        LengthLimitingTextInputFormatter(7),
+                      ],
+                      onSubmitted: _applyHex,
+                      decoration: InputDecoration(
+                        isDense: true,
+                        errorText: error,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
                         ),
                       ),
-                      child: c.toARGB32() == selected.toARGB32()
-                          ? Icon(Icons.check_rounded,
-                              color: c.computeLuminance() > .55
-                                  ? Colors.black87 : Colors.white)
-                          : null,
                     ),
                   ),
-              ]),
-              const SizedBox(height: 18),
-              const Text('HEX COLOUR CODE',
-                  style: TextStyle(color: _muted, fontSize: 10,
-                      letterSpacing: 1.4, fontWeight: FontWeight.w800)),
-              const SizedBox(height: 8),
-              Row(children: [
-                Expanded(child: TextField(
-                  controller: hexController,
-                  inputFormatters: [
-                    FilteringTextInputFormatter.allow(RegExp(r'[a-fA-F0-9#]')),
-                    LengthLimitingTextInputFormatter(7),
-                  ],
-                  onSubmitted: _applyHex,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    errorText: error,
-                    border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12)),
+                  const SizedBox(width: 9),
+                  FilledButton(
+                    onPressed: () => _applyHex(hexController.text),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: _teal,
+                      minimumSize: const Size(68, 49),
+                    ),
+                    child: const Text('Apply'),
                   ),
-                )),
-                const SizedBox(width: 9),
-                FilledButton(
-                  onPressed: () => _applyHex(hexController.text),
-                  style: FilledButton.styleFrom(
-                    backgroundColor: _teal,
-                    minimumSize: const Size(68, 49),
-                  ),
-                  child: const Text('Apply'),
-                ),
-              ]),
+                ],
+              ),
               const SizedBox(height: 18),
-              Row(children: [
-                Expanded(child: OutlinedButton(
-                  onPressed: () => Navigator.pop(context),
-                  child: const Text('Cancel'),
-                )),
-                const SizedBox(width: 10),
-                Expanded(child: FilledButton(
-                  onPressed: () {
-                    final clean = hexController.text.trim().replaceFirst('#', '');
-                    if (RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(clean)) {
-                      Navigator.pop(context, Color(int.parse('FF$clean', radix: 16)));
-                    } else {
-                      setState(() => error = 'Enter a valid six-digit HEX code.');
-                    }
-                  },
-                  style: FilledButton.styleFrom(backgroundColor: _teal),
-                  child: const Text('Use colour'),
-                )),
-              ]),
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton(
+                      onPressed: () => Navigator.pop(context),
+                      child: const Text('Cancel'),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () {
+                        final clean = hexController.text.trim().replaceFirst(
+                          '#',
+                          '',
+                        );
+                        if (RegExp(r'^[0-9a-fA-F]{6}$').hasMatch(clean)) {
+                          Navigator.pop(
+                            context,
+                            Color(int.parse('FF$clean', radix: 16)),
+                          );
+                        } else {
+                          setState(
+                            () => error = 'Enter a valid six-digit HEX code.',
+                          );
+                        }
+                      },
+                      style: FilledButton.styleFrom(backgroundColor: _teal),
+                      child: const Text('Use colour'),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

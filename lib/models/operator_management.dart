@@ -89,6 +89,7 @@ class OperatorTour {
     }
     return result.take(3).toList();
   }
+
   final List<String> inclusions;
   final List<String> exclusions;
   final int operatorId;
@@ -147,7 +148,9 @@ class OperatorTour {
       isMultiCountry: _boolean(json['is_multi_country']),
       moods: _strings(json['moods']),
       moodIds: _integers(json['mood_ids']),
-      gallery: _galleryStrings(json['gallery'] ?? json['images'] ?? json['photos']),
+      gallery: _galleryStrings(
+        json['gallery'] ?? json['images'] ?? json['photos'],
+      ),
       itinerary:
           _mapList(json['itinerary']).map(TourItineraryStop.fromJson).toList()
             ..sort((first, second) => first.day.compareTo(second.day)),
@@ -217,14 +220,10 @@ class CarHireVehicle {
 
   String get imageUrl => AuthService.storageUrl(image);
 
-  String get operatorLogoUrl =>
-      AuthService.storageUrl(operatorLogo);
+  String get operatorLogoUrl => AuthService.storageUrl(operatorLogo);
 
   bool get operatorIsVerified =>
-      operatorVerificationStatus
-          .trim()
-          .toLowerCase() ==
-      'verified';
+      operatorVerificationStatus.trim().toLowerCase() == 'verified';
 
   factory CarHireVehicle.fromJson(Map<String, dynamic> json) {
     return CarHireVehicle(
@@ -233,15 +232,15 @@ class CarHireVehicle {
       image: json['image']?.toString() ?? '',
       pricePerDay: _number(json['price_per_day']),
       currency: json['currency']?.toString() ?? 'USD',
-      seats:
-          json['seats'] == null ? null : _integer(json['seats']),
+      seats: json['seats'] == null ? null : _integer(json['seats']),
       transmission: json['transmission']?.toString(),
       fuelType: json['fuel_type']?.toString(),
-      amenities: json['amenities'] is List
-          ? (json['amenities'] as List)
-              .map((item) => item.toString())
-              .toList()
-          : const [],
+      amenities:
+          json['amenities'] is List
+              ? (json['amenities'] as List)
+                  .map((item) => item.toString())
+                  .toList()
+              : const [],
       description: json['description']?.toString(),
       isAvailable: _boolean(json['is_available']),
       operatorId: _integer(json['operator_id']),
@@ -251,8 +250,7 @@ class CarHireVehicle {
         json['operator_joined_at']?.toString() ?? '',
       ),
       operatorVerificationStatus:
-          json['operator_verification_status']?.toString() ??
-              'pending',
+          json['operator_verification_status']?.toString() ?? 'pending',
     );
   }
 }
@@ -362,8 +360,13 @@ List<int> _integers(dynamic value) {
 
 List<String> _galleryStrings(dynamic raw) {
   if (raw is! List) return const [];
-  return raw.map((item) {
-    if (item is Map) return (item['url'] ?? item['path'] ?? item['image'] ?? '').toString();
-    return item?.toString() ?? '';
-  }).where((s) => s.trim().isNotEmpty).toList();
+  return raw
+      .map((item) {
+        if (item is Map)
+          return (item['url'] ?? item['path'] ?? item['image'] ?? '')
+              .toString();
+        return item?.toString() ?? '';
+      })
+      .where((s) => s.trim().isNotEmpty)
+      .toList();
 }

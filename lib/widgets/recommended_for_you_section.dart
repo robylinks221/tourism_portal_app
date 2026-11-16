@@ -75,21 +75,23 @@ class _RecommendedForYouSectionState extends State<RecommendedForYouSection> {
         final offerings = snapshot.data![0] as OperatorOfferings;
         final catalog = snapshot.data![1] as TourismCatalog;
         final country = widget.countryName?.trim().toLowerCase();
-        final destinationIds = country == null || country.isEmpty
-            ? <int>{}
-            : catalog.destinations
-                .where(
-                  (destination) =>
-                      (destination.country ?? '').trim().toLowerCase() ==
-                      country,
-                )
-                .map((destination) => destination.id)
-                .toSet();
-        final allTours = offerings.tours.where((tour) {
-          if (!tour.isActive) return false;
-          if (country == null || country.isEmpty) return true;
-          return tour.destinationIds.any(destinationIds.contains);
-        }).toList();
+        final destinationIds =
+            country == null || country.isEmpty
+                ? <int>{}
+                : catalog.destinations
+                    .where(
+                      (destination) =>
+                          (destination.country ?? '').trim().toLowerCase() ==
+                          country,
+                    )
+                    .map((destination) => destination.id)
+                    .toSet();
+        final allTours =
+            offerings.tours.where((tour) {
+              if (!tour.isActive) return false;
+              if (country == null || country.isEmpty) return true;
+              return tour.destinationIds.any(destinationIds.contains);
+            }).toList();
 
         if (allTours.isEmpty) {
           return const SizedBox.shrink();
@@ -176,10 +178,7 @@ class _RecommendedTourCard extends StatelessWidget {
     final width =
         (MediaQuery.sizeOf(context).width * .84).clamp(292, 342).toDouble();
 
-    final destination =
-        tour.destinationNames.isEmpty
-            ? 'East Africa'
-            : tour.destinationNames.first;
+    final destination = _safariDestinationLabel(tour);
 
     return SizedBox(
       width: width,
@@ -597,4 +596,17 @@ String _price(OperatorTour tour) {
   );
 
   return '${tour.currency.isEmpty ? 'USD' : tour.currency} $value';
+}
+
+String _safariDestinationLabel(OperatorTour tour) {
+  final ids = tour.destinationIds.where((id) => id > 0).toSet();
+  final count =
+      ids.isNotEmpty
+          ? ids.length
+          : tour.destinationNames
+              .map((name) => name.trim().toLowerCase())
+              .where((name) => name.isNotEmpty)
+              .toSet()
+              .length;
+  return '$count ${count == 1 ? 'Destination' : 'Destinations'}';
 }

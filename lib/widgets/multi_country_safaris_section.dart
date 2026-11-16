@@ -8,10 +8,7 @@ import '../pages/tour_details_page.dart';
 import 'app_ui.dart';
 
 class MultiCountrySafarisSection extends StatefulWidget {
-  const MultiCountrySafarisSection({
-    super.key,
-    this.isGuest = false,
-  });
+  const MultiCountrySafarisSection({super.key, this.isGuest = false});
 
   final bool isGuest;
 
@@ -31,10 +28,7 @@ class _MultiCountrySafarisSectionState
   }
 
   Future<MultiCountryTourPage> _load() {
-    return CatalogService.instance.fetchMultiCountryTours(
-      page: 1,
-      perPage: 6,
-    );
+    return CatalogService.instance.fetchMultiCountryTours(page: 1, perPage: 6);
   }
 
   void _retry() {
@@ -46,9 +40,7 @@ class _MultiCountrySafarisSectionState
   Future<void> _openTour(OperatorTour tour) async {
     await Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(
-        builder: (_) => TourDetailsPage(tour: tour),
-      ),
+      MaterialPageRoute<void>(builder: (_) => TourDetailsPage(tour: tour)),
     );
   }
 
@@ -82,10 +74,7 @@ class _MultiCountrySafarisSectionState
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            _Header(
-              total: page.total,
-              onViewAll: _viewAll,
-            ),
+            _Header(total: page.total, onViewAll: _viewAll),
             const SizedBox(height: 14),
             SizedBox(
               height: 282,
@@ -111,10 +100,7 @@ class _MultiCountrySafarisSectionState
 }
 
 class _Header extends StatelessWidget {
-  const _Header({
-    required this.total,
-    required this.onViewAll,
-  });
+  const _Header({required this.total, required this.onViewAll});
 
   final int total;
   final VoidCallback onViewAll;
@@ -178,10 +164,7 @@ class _Header extends StatelessWidget {
 }
 
 class _PremiumTourCard extends StatelessWidget {
-  const _PremiumTourCard({
-    required this.tour,
-    required this.onTap,
-  });
+  const _PremiumTourCard({required this.tour, required this.onTap});
 
   final OperatorTour tour;
   final VoidCallback onTap;
@@ -334,13 +317,7 @@ class _AllMultiCountrySafarisPageState
   String _sort = 'best_match';
   Object? _error;
 
-  static const _countries = [
-    '',
-    'Uganda',
-    'Rwanda',
-    'Kenya',
-    'Tanzania',
-  ];
+  static const _countries = ['', 'Uganda', 'Rwanda', 'Kenya', 'Tanzania'];
 
   @override
   void initState() {
@@ -417,9 +394,7 @@ class _AllMultiCountrySafarisPageState
   Future<void> _openTour(OperatorTour tour) async {
     await Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(
-        builder: (_) => TourDetailsPage(tour: tour),
-      ),
+      MaterialPageRoute<void>(builder: (_) => TourDetailsPage(tour: tour)),
     );
   }
 
@@ -432,10 +407,7 @@ class _AllMultiCountrySafarisPageState
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Multi-Country Safaris',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
@@ -444,24 +416,19 @@ class _AllMultiCountrySafarisPageState
           Text(
             'Explore East Africa',
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: _primary,
-                  fontWeight: FontWeight.w900,
-                ),
+              color: _primary,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 5),
-          Text(
-            '$_total cross-border ${_total == 1 ? 'safari' : 'safaris'}',
-          ),
+          Text('$_total cross-border ${_total == 1 ? 'safari' : 'safaris'}'),
           const SizedBox(height: 17),
           TextField(
             controller: _search,
             onChanged: _searchChanged,
             decoration: InputDecoration(
               hintText: 'Search multi-country safaris',
-              prefixIcon: const Icon(
-                Icons.search_rounded,
-                color: _primary,
-              ),
+              prefixIcon: const Icon(Icons.search_rounded, color: _primary),
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -485,16 +452,17 @@ class _AllMultiCountrySafarisPageState
                       borderSide: BorderSide.none,
                     ),
                   ),
-                  items: _countries
-                      .map(
-                        (country) => DropdownMenuItem(
-                          value: country,
-                          child: Text(
-                            country.isEmpty ? 'All countries' : country,
-                          ),
-                        ),
-                      )
-                      .toList(),
+                  items:
+                      _countries
+                          .map(
+                            (country) => DropdownMenuItem(
+                              value: country,
+                              child: Text(
+                                country.isEmpty ? 'All countries' : country,
+                              ),
+                            ),
+                          )
+                          .toList(),
                   onChanged: (value) {
                     if (value == null || value == _country) return;
                     setState(() => _country = value);
@@ -520,10 +488,7 @@ class _AllMultiCountrySafarisPageState
                       value: 'best_match',
                       child: Text('Best Match'),
                     ),
-                    DropdownMenuItem(
-                      value: 'newest',
-                      child: Text('Newest'),
-                    ),
+                    DropdownMenuItem(value: 'newest', child: Text('Newest')),
                     DropdownMenuItem(
                       value: 'price_low',
                       child: Text('Price Low'),
@@ -559,36 +524,32 @@ class _AllMultiCountrySafarisPageState
                 tour: _items[index],
                 onTap: () => _openTour(_items[index]),
               ),
-              if (index != _items.length - 1)
-                const SizedBox(height: 13),
+              if (index != _items.length - 1) const SizedBox(height: 13),
             ],
             if (_hasMore) ...[
               const SizedBox(height: 18),
               SizedBox(
                 height: 51,
                 child: FilledButton(
-                  onPressed: _loadingMore
-                      ? null
-                      : () => _load(reset: false),
+                  onPressed: _loadingMore ? null : () => _load(reset: false),
                   style: FilledButton.styleFrom(
                     backgroundColor: _primary,
                     shape: const StadiumBorder(),
                   ),
-                  child: _loadingMore
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator(
-                            color: Colors.white,
-                            strokeWidth: 2,
+                  child:
+                      _loadingMore
+                          ? const SizedBox(
+                            width: 20,
+                            height: 20,
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                              strokeWidth: 2,
+                            ),
+                          )
+                          : Text(
+                            'Load More • Showing ${_items.length} of $_total',
+                            style: const TextStyle(fontWeight: FontWeight.w900),
                           ),
-                        )
-                      : Text(
-                          'Load More • Showing ${_items.length} of $_total',
-                          style: const TextStyle(
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
                 ),
               ),
             ],
@@ -600,10 +561,7 @@ class _AllMultiCountrySafarisPageState
 }
 
 class _ListTourCard extends StatelessWidget {
-  const _ListTourCard({
-    required this.tour,
-    required this.onTap,
-  });
+  const _ListTourCard({required this.tour, required this.onTap});
 
   final OperatorTour tour;
   final VoidCallback onTap;
@@ -643,8 +601,7 @@ class _ListTourCard extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFF46627)
-                              .withValues(alpha: .10),
+                          color: const Color(0xFFF46627).withValues(alpha: .10),
                           borderRadius: BorderRadius.circular(999),
                         ),
                         child: Text(
@@ -730,10 +687,7 @@ class _ImageFallback extends StatelessWidget {
     return Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
-          colors: [
-            Color(0xFF487C79),
-            Color(0xFF165B5D),
-          ],
+          colors: [Color(0xFF487C79), Color(0xFF165B5D)],
         ),
       ),
       child: Center(
@@ -774,9 +728,7 @@ class _SectionLoading extends StatelessWidget {
 }
 
 class _SectionError extends StatelessWidget {
-  const _SectionError({
-    required this.onRetry,
-  });
+  const _SectionError({required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -800,10 +752,7 @@ class _SectionError extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          OutlinedButton(
-            onPressed: onRetry,
-            child: const Text('Try Again'),
-          ),
+          OutlinedButton(onPressed: onRetry, child: const Text('Try Again')),
         ],
       ),
     );
@@ -823,11 +772,7 @@ class _EmptyState extends StatelessWidget {
       ),
       child: const Column(
         children: [
-          Icon(
-            Icons.route_outlined,
-            color: Color(0xFF165B5D),
-            size: 42,
-          ),
+          Icon(Icons.route_outlined, color: Color(0xFF165B5D), size: 42),
           SizedBox(height: 10),
           Text(
             'No multi-country safaris yet',
@@ -849,9 +794,10 @@ class _EmptyState extends StatelessWidget {
 }
 
 String _price(OperatorTour tour) {
-  final amount = tour.price == tour.price.roundToDouble()
-      ? tour.price.toStringAsFixed(0)
-      : tour.price.toStringAsFixed(2);
+  final amount =
+      tour.price == tour.price.roundToDouble()
+          ? tour.price.toStringAsFixed(0)
+          : tour.price.toStringAsFixed(2);
 
   return '${tour.currency.isEmpty ? 'USD' : tour.currency} $amount';
 }

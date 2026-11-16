@@ -73,21 +73,23 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
         final rawCatalog = snapshot.data!;
         final hasCountry = widget.countryName?.trim().isNotEmpty == true;
 
-        final destinations = !hasCountry
-            ? rawCatalog.destinations
-            : rawCatalog.destinations
-                .where(
-                  (item) => widget.countryDestinationIds.contains(item.id),
-                )
-                .toList();
+        final destinations =
+            !hasCountry
+                ? rawCatalog.destinations
+                : rawCatalog.destinations
+                    .where(
+                      (item) => widget.countryDestinationIds.contains(item.id),
+                    )
+                    .toList();
 
-        final activities = !hasCountry
-            ? rawCatalog.activities
-            : rawCatalog.activities
-                .where(
-                  (item) => widget.countryActivityIds.contains(item.id),
-                )
-                .toList();
+        final activities =
+            !hasCountry
+                ? rawCatalog.activities
+                : rawCatalog.activities
+                    .where(
+                      (item) => widget.countryActivityIds.contains(item.id),
+                    )
+                    .toList();
 
         final catalog = TourismCatalog(
           moods: rawCatalog.moods,
@@ -108,7 +110,6 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
             // CHOOSE YOUR EXPERIENCE
             // LUXURY EDITORIAL CARDS
             // ============================================================
-
             const AppSectionHeader(
               title: 'Choose Your Experience',
               subtitle: 'Start with how you want the journey to feel.',
@@ -131,14 +132,8 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
 
                     return _ExperienceCard(
                       mood: mood,
-                      imageUrl: _experienceImageUrl(
-                        catalog,
-                        mood.key,
-                      ),
-                      onTap: () => _openExperiencePage(
-                        context,
-                        mood,
-                      ),
+                      imageUrl: _experienceImageUrl(catalog, mood.key),
+                      onTap: () => _openExperiencePage(context, mood),
                     );
                   },
                 ),
@@ -150,7 +145,6 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
             // EXPLORE BY ACTIVITY
             // UNCHANGED
             // ============================================================
-
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -204,9 +198,7 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
                   itemCount: catalog.activities.length,
                   separatorBuilder: (_, __) => const SizedBox(width: 12),
                   itemBuilder: (context, index) {
-                    return _ActivityCard(
-                      item: catalog.activities[index],
-                    );
+                    return _ActivityCard(item: catalog.activities[index]);
                   },
                 ),
               ),
@@ -217,7 +209,6 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
             // EXPLORE DESTINATIONS
             // REFINED COMPACT DESTINATION CARDS
             // ============================================================
-
             Row(
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
@@ -240,15 +231,10 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
                       );
                     },
                     iconAlignment: IconAlignment.end,
-                    icon: const Icon(
-                      Icons.chevron_right_rounded,
-                      size: 20,
-                    ),
+                    icon: const Icon(Icons.chevron_right_rounded, size: 20),
                     label: const Text(
                       'View All',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w900,
-                      ),
+                      style: TextStyle(fontWeight: FontWeight.w900),
                     ),
                     style: TextButton.styleFrom(
                       foregroundColor: const Color(0xFF165B5D),
@@ -274,16 +260,11 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
                 child: ListView.separated(
                   scrollDirection: Axis.horizontal,
                   clipBehavior: Clip.none,
-                  padding: const EdgeInsets.only(
-                    left: 1,
-                    right: 12,
-                  ),
+                  padding: const EdgeInsets.only(left: 1, right: 12),
                   itemCount: catalog.destinations.length,
                   separatorBuilder: (_, __) => const SizedBox(width: 12),
                   itemBuilder: (context, index) {
-                    return _DestinationCard(
-                      item: catalog.destinations[index],
-                    );
+                    return _DestinationCard(item: catalog.destinations[index]);
                   },
                 ),
               ),
@@ -306,12 +287,7 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
         pageBuilder:
             (context, animation, secondaryAnimation) =>
                 SafariMoodPage(mood: mood),
-        transitionsBuilder: (
-          context,
-          animation,
-          secondaryAnimation,
-          child,
-        ) {
+        transitionsBuilder: (context, animation, secondaryAnimation, child) {
           final curved = CurvedAnimation(
             parent: animation,
             curve: Curves.easeOutCubic,
@@ -321,10 +297,7 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
           return FadeTransition(
             opacity: curved,
             child: ScaleTransition(
-              scale: Tween<double>(
-                begin: .975,
-                end: 1,
-              ).animate(curved),
+              scale: Tween<double>(begin: .975, end: 1).animate(curved),
               child: child,
             ),
           );
@@ -333,14 +306,8 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
     );
   }
 
-  String _experienceImageUrl(
-    TourismCatalog catalog,
-    String moodKey,
-  ) {
-    final mood = safariMoodByKey(
-      catalog.moods,
-      moodKey,
-    );
+  String _experienceImageUrl(TourismCatalog catalog, String moodKey) {
+    final mood = safariMoodByKey(catalog.moods, moodKey);
 
     if (mood?.imageUrl.isNotEmpty == true) {
       return mood!.imageUrl;
@@ -354,8 +321,7 @@ class _CatalogHomeSectionsState extends State<CatalogHomeSections> {
     }
 
     for (final activity in catalog.activities) {
-      if (activity.moods.contains(moodKey) &&
-          activity.imageUrl.isNotEmpty) {
+      if (activity.moods.contains(moodKey) && activity.imageUrl.isNotEmpty) {
         return activity.imageUrl;
       }
     }
@@ -508,10 +474,9 @@ class _ExperienceEmptyState extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: Theme.of(context)
-            .colorScheme
-            .surfaceContainerHighest
-            .withValues(alpha: .45),
+        color: Theme.of(
+          context,
+        ).colorScheme.surfaceContainerHighest.withValues(alpha: .45),
         borderRadius: BorderRadius.circular(24),
       ),
       child: const Text(
@@ -520,7 +485,6 @@ class _ExperienceEmptyState extends StatelessWidget {
     );
   }
 }
-
 
 class _AllActivitiesPage extends StatefulWidget {
   const _AllActivitiesPage({required this.activities});
@@ -549,17 +513,18 @@ class _AllActivitiesPageState extends State<_AllActivitiesPage> {
     if (q.isEmpty) return widget.activities;
 
     return widget.activities.where((item) {
-      final haystack = <String>[
-        item.name,
-        item.tagline ?? '',
-        item.description,
-        item.location ?? '',
-        item.country ?? '',
-        item.difficulty ?? '',
-        item.bestMonthsToVisit ?? '',
-        item.recommendedTripLength ?? '',
-        ...item.moods,
-      ].join(' ').toLowerCase();
+      final haystack =
+          <String>[
+            item.name,
+            item.tagline ?? '',
+            item.description,
+            item.location ?? '',
+            item.country ?? '',
+            item.difficulty ?? '',
+            item.bestMonthsToVisit ?? '',
+            item.recommendedTripLength ?? '',
+            ...item.moods,
+          ].join(' ').toLowerCase();
 
       return haystack.contains(q);
     }).toList();
@@ -575,9 +540,7 @@ class _AllActivitiesPageState extends State<_AllActivitiesPage> {
 
       Navigator.push<void>(
         context,
-        premiumPageRoute(
-          (_) => ActivityDetailsPage(item: detail),
-        ),
+        premiumPageRoute((_) => ActivityDetailsPage(item: detail)),
       );
     } catch (_) {
       if (!context.mounted) return;
@@ -622,15 +585,16 @@ class _AllActivitiesPageState extends State<_AllActivitiesPage> {
                   hintText: 'Search safari activities',
                   border: InputBorder.none,
                   prefixIcon: const Icon(Icons.search_rounded, color: _primary),
-                  suffixIcon: _query.isEmpty
-                      ? null
-                      : IconButton(
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _query = '');
-                          },
-                          icon: const Icon(Icons.close_rounded),
-                        ),
+                  suffixIcon:
+                      _query.isEmpty
+                          ? null
+                          : IconButton(
+                            onPressed: () {
+                              _searchController.clear();
+                              setState(() => _query = '');
+                            },
+                            icon: const Icon(Icons.close_rounded),
+                          ),
                 ),
               ),
             ),
@@ -649,111 +613,138 @@ class _AllActivitiesPageState extends State<_AllActivitiesPage> {
             ),
           ),
           Expanded(
-            child: items.isEmpty
-                ? const Center(child: Text('No matching activities found.'))
-                : ListView.separated(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 30),
-                    itemCount: items.length,
-                    separatorBuilder: (_, __) => const SizedBox(height: 12),
-                    itemBuilder: (context, index) {
-                      final item = items[index];
+            child:
+                items.isEmpty
+                    ? const Center(child: Text('No matching activities found.'))
+                    : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(18, 0, 18, 30),
+                      itemCount: items.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 12),
+                      itemBuilder: (context, index) {
+                        final item = items[index];
 
-                      return Material(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(22),
-                        clipBehavior: Clip.antiAlias,
-                        elevation: 4,
-                        shadowColor: Colors.black.withValues(alpha: .09),
-                        child: InkWell(
-                          onTap: () => _open(context, item),
-                          child: SizedBox(
-                            height: 142,
-                            child: Row(
-                              children: [
-                                SizedBox(
-                                  width: 126,
-                                  height: double.infinity,
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(9),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(16),
-                                      child: item.imageUrl.isEmpty
-                                          ? Container(
-                                              color: _primary.withValues(alpha: .08),
-                                              child: const Icon(
-                                                Icons.hiking_rounded,
-                                                color: _primary,
-                                              ),
-                                            )
-                                          : Image.network(
-                                              item.imageUrl,
-                                              fit: BoxFit.cover,
-                                              errorBuilder: (_, __, ___) => Container(
-                                                color: _primary.withValues(alpha: .08),
-                                                child: const Icon(
-                                                  Icons.hiking_rounded,
-                                                  color: _primary,
+                        return Material(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(22),
+                          clipBehavior: Clip.antiAlias,
+                          elevation: 4,
+                          shadowColor: Colors.black.withValues(alpha: .09),
+                          child: InkWell(
+                            onTap: () => _open(context, item),
+                            child: SizedBox(
+                              height: 142,
+                              child: Row(
+                                children: [
+                                  SizedBox(
+                                    width: 126,
+                                    height: double.infinity,
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(9),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child:
+                                            item.imageUrl.isEmpty
+                                                ? Container(
+                                                  color: _primary.withValues(
+                                                    alpha: .08,
+                                                  ),
+                                                  child: const Icon(
+                                                    Icons.hiking_rounded,
+                                                    color: _primary,
+                                                  ),
+                                                )
+                                                : Image.network(
+                                                  item.imageUrl,
+                                                  fit: BoxFit.cover,
+                                                  errorBuilder:
+                                                      (_, __, ___) => Container(
+                                                        color: _primary
+                                                            .withValues(
+                                                              alpha: .08,
+                                                            ),
+                                                        child: const Icon(
+                                                          Icons.hiking_rounded,
+                                                          color: _primary,
+                                                        ),
+                                                      ),
                                                 ),
-                                              ),
-                                            ),
+                                      ),
                                     ),
                                   ),
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.fromLTRB(12, 13, 8, 12),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          item.name,
-                                          maxLines: 2,
-                                          overflow: TextOverflow.ellipsis,
-                                          style: theme.textTheme.titleMedium?.copyWith(
-                                            fontWeight: FontWeight.w900,
-                                            height: 1.12,
-                                          ),
-                                        ),
-                                        const SizedBox(height: 6),
-                                        if ((item.tagline ?? '').trim().isNotEmpty)
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        12,
+                                        13,
+                                        8,
+                                        12,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
                                           Text(
-                                            item.tagline!.trim(),
+                                            item.name,
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
-                                            style: theme.textTheme.bodySmall?.copyWith(
-                                              color: theme.colorScheme.onSurfaceVariant,
-                                              height: 1.25,
-                                            ),
-                                          ),
-                                        const Spacer(),
-                                        Row(
-                                          children: [
-                                            if ((item.difficulty ?? '').trim().isNotEmpty)
-                                              Text(
-                                                item.difficulty!.trim(),
-                                                style: theme.textTheme.labelSmall?.copyWith(
-                                                  color: _primary,
-                                                  fontWeight: FontWeight.w800,
+                                            style: theme.textTheme.titleMedium
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w900,
+                                                  height: 1.12,
                                                 ),
-                                              ),
-                                            const Spacer(),
-                                            const Icon(
-                                              Icons.chevron_right_rounded,
-                                              color: _primary,
+                                          ),
+                                          const SizedBox(height: 6),
+                                          if ((item.tagline ?? '')
+                                              .trim()
+                                              .isNotEmpty)
+                                            Text(
+                                              item.tagline!.trim(),
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    color:
+                                                        theme
+                                                            .colorScheme
+                                                            .onSurfaceVariant,
+                                                    height: 1.25,
+                                                  ),
                                             ),
-                                          ],
-                                        ),
-                                      ],
+                                          const Spacer(),
+                                          Row(
+                                            children: [
+                                              if ((item.difficulty ?? '')
+                                                  .trim()
+                                                  .isNotEmpty)
+                                                Text(
+                                                  item.difficulty!.trim(),
+                                                  style: theme
+                                                      .textTheme
+                                                      .labelSmall
+                                                      ?.copyWith(
+                                                        color: _primary,
+                                                        fontWeight:
+                                                            FontWeight.w800,
+                                                      ),
+                                                ),
+                                              const Spacer(),
+                                              const Icon(
+                                                Icons.chevron_right_rounded,
+                                                color: _primary,
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      );
-                    },
-                  ),
+                        );
+                      },
+                    ),
           ),
         ],
       ),
@@ -767,9 +758,7 @@ class _AllActivitiesPageState extends State<_AllActivitiesPage> {
 // ============================================================================
 
 class _ActivityCard extends StatelessWidget {
-  const _ActivityCard({
-    required this.item,
-  });
+  const _ActivityCard({required this.item});
 
   final CatalogItem item;
 
@@ -781,8 +770,7 @@ class _ActivityCard extends StatelessWidget {
     final record = DiscoveryRecord.fromCatalog(item);
     final screenWidth = MediaQuery.sizeOf(context).width;
 
-    final cardWidth =
-        (screenWidth * .39).clamp(142.0, 172.0).toDouble();
+    final cardWidth = (screenWidth * .39).clamp(142.0, 172.0).toDouble();
 
     return SizedBox(
       width: cardWidth,
@@ -793,45 +781,40 @@ class _ActivityCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(24),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => _openActivity(
-            context,
-            record,
-          ),
+          onTap: () => _openActivity(context, record),
           child: Stack(
             fit: StackFit.expand,
             children: [
               Hero(
-                tag: catalogHeroTag(
-                  item.type,
-                  item.id,
-                ),
-                child: item.imageUrl.isEmpty
-                    ? Container(
-                        color: _primary.withValues(alpha: .12),
-                        child: const Center(
-                          child: Icon(
-                            Icons.hiking_rounded,
-                            color: _primary,
-                            size: 42,
-                          ),
-                        ),
-                      )
-                    : Image.network(
-                        item.imageUrl,
-                        fit: BoxFit.cover,
-                        errorBuilder: (_, __, ___) {
-                          return Container(
-                            color: _primary.withValues(alpha: .12),
-                            child: const Center(
-                              child: Icon(
-                                Icons.hiking_rounded,
-                                color: _primary,
-                                size: 42,
-                              ),
+                tag: catalogHeroTag(item.type, item.id),
+                child:
+                    item.imageUrl.isEmpty
+                        ? Container(
+                          color: _primary.withValues(alpha: .12),
+                          child: const Center(
+                            child: Icon(
+                              Icons.hiking_rounded,
+                              color: _primary,
+                              size: 42,
                             ),
-                          );
-                        },
-                      ),
+                          ),
+                        )
+                        : Image.network(
+                          item.imageUrl,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, __, ___) {
+                            return Container(
+                              color: _primary.withValues(alpha: .12),
+                              child: const Center(
+                                child: Icon(
+                                  Icons.hiking_rounded,
+                                  color: _primary,
+                                  size: 42,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
               ),
 
               const DecoratedBox(
@@ -844,11 +827,7 @@ class _ActivityCard extends StatelessWidget {
                       Color(0x20000000),
                       Color(0xD9000000),
                     ],
-                    stops: [
-                      0,
-                      .48,
-                      1,
-                    ],
+                    stops: [0, .48, 1],
                   ),
                 ),
               ),
@@ -916,8 +895,7 @@ class _ActivityCard extends StatelessWidget {
     await DiscoveryStore.instance.recordView(record);
 
     try {
-      final detail =
-          await CatalogService.instance.fetchActivity(item.slug);
+      final detail = await CatalogService.instance.fetchActivity(item.slug);
 
       if (!context.mounted) {
         return;
@@ -925,11 +903,7 @@ class _ActivityCard extends StatelessWidget {
 
       Navigator.push(
         context,
-        premiumPageRoute(
-          (_) => ActivityDetailsPage(
-            item: detail,
-          ),
-        ),
+        premiumPageRoute((_) => ActivityDetailsPage(item: detail)),
       );
     } catch (_) {
       if (!context.mounted) {
@@ -938,9 +912,7 @@ class _ActivityCard extends StatelessWidget {
 
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text(
-            'This activity could not be loaded. Please try again.',
-          ),
+          content: Text('This activity could not be loaded. Please try again.'),
         ),
       );
     }
@@ -952,10 +924,7 @@ class _ActivityCard extends StatelessWidget {
 // ============================================================================
 
 class _ActivitySaveButton extends StatelessWidget {
-  const _ActivitySaveButton({
-    required this.saved,
-    required this.onPressed,
-  });
+  const _ActivitySaveButton({required this.saved, required this.onPressed});
 
   final bool saved;
   final VoidCallback onPressed;
@@ -975,12 +944,8 @@ class _ActivitySaveButton extends StatelessWidget {
           width: 38,
           height: 38,
           child: Icon(
-            saved
-                ? Icons.favorite_rounded
-                : Icons.favorite_border_rounded,
-            color: saved
-                ? _secondary
-                : const Color(0xFF263532),
+            saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+            color: saved ? _secondary : const Color(0xFF263532),
             size: 21,
           ),
         ),
@@ -988,7 +953,6 @@ class _ActivitySaveButton extends StatelessWidget {
     );
   }
 }
-
 
 class _AllDestinationsPage extends StatefulWidget {
   const _AllDestinationsPage({
@@ -1000,8 +964,7 @@ class _AllDestinationsPage extends StatefulWidget {
   final List<CatalogItem> activities;
 
   @override
-  State<_AllDestinationsPage> createState() =>
-      _AllDestinationsPageState();
+  State<_AllDestinationsPage> createState() => _AllDestinationsPageState();
 }
 
 class _AllDestinationsPageState extends State<_AllDestinationsPage> {
@@ -1022,12 +985,13 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
   }
 
   List<String> get _countries {
-    final values = widget.destinations
-        .map((item) => item.country?.trim() ?? '')
-        .where((value) => value.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final values =
+        widget.destinations
+            .map((item) => item.country?.trim() ?? '')
+            .where((value) => value.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
 
     return ['All', ...values];
   }
@@ -1054,8 +1018,7 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
 
     return widget.destinations.where((item) {
       if (_country != 'All' &&
-          (item.country ?? '').trim().toLowerCase() !=
-              _country.toLowerCase()) {
+          (item.country ?? '').trim().toLowerCase() != _country.toLowerCase()) {
         return false;
       }
 
@@ -1067,19 +1030,20 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
 
       final activityNames = item.activities.map((activity) => activity.name);
 
-      final searchable = <String>[
-        item.name,
-        item.tagline ?? '',
-        item.description,
-        item.location ?? '',
-        item.country ?? '',
-        item.bestMonthsToVisit ?? '',
-        item.recommendedTripLength ?? '',
-        item.weatherSummary ?? '',
-        item.difficulty ?? '',
-        ...item.moods,
-        ...activityNames,
-      ].join(' ').toLowerCase();
+      final searchable =
+          <String>[
+            item.name,
+            item.tagline ?? '',
+            item.description,
+            item.location ?? '',
+            item.country ?? '',
+            item.bestMonthsToVisit ?? '',
+            item.recommendedTripLength ?? '',
+            item.weatherSummary ?? '',
+            item.difficulty ?? '',
+            ...item.moods,
+            ...activityNames,
+          ].join(' ').toLowerCase();
 
       return searchable.contains(query);
     }).toList();
@@ -1094,24 +1058,18 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
     });
   }
 
-  Future<void> _openDestination(
-    BuildContext context,
-    CatalogItem item,
-  ) async {
+  Future<void> _openDestination(BuildContext context, CatalogItem item) async {
     final record = DiscoveryRecord.fromCatalog(item);
     await DiscoveryStore.instance.recordView(record);
 
     try {
-      final detail =
-          await CatalogService.instance.fetchDestination(item.slug);
+      final detail = await CatalogService.instance.fetchDestination(item.slug);
 
       if (!context.mounted) return;
 
       Navigator.push<void>(
         context,
-        premiumPageRoute(
-          (_) => DestinationDetailsPage(item: detail),
-        ),
+        premiumPageRoute((_) => DestinationDetailsPage(item: detail)),
       );
     } catch (_) {
       if (!context.mounted) return;
@@ -1182,15 +1140,16 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
                           Icons.search_rounded,
                           color: _primary,
                         ),
-                        suffixIcon: _query.isEmpty
-                            ? null
-                            : IconButton(
-                                onPressed: () {
-                                  _searchController.clear();
-                                  setState(() => _query = '');
-                                },
-                                icon: const Icon(Icons.close_rounded),
-                              ),
+                        suffixIcon:
+                            _query.isEmpty
+                                ? null
+                                : IconButton(
+                                  onPressed: () {
+                                    _searchController.clear();
+                                    setState(() => _query = '');
+                                  },
+                                  icon: const Icon(Icons.close_rounded),
+                                ),
                       ),
                     ),
                   ),
@@ -1202,8 +1161,7 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
                       itemCount: _countries.length,
-                      separatorBuilder: (_, __) =>
-                          const SizedBox(width: 7),
+                      separatorBuilder: (_, __) => const SizedBox(width: 7),
                       itemBuilder: (context, index) {
                         final country = _countries[index];
                         final selected = _country == country;
@@ -1217,15 +1175,17 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
                           selectedColor: _primary,
                           backgroundColor: Colors.white,
                           side: BorderSide(
-                            color: selected
-                                ? _primary
-                                : _primary.withValues(alpha: .10),
+                            color:
+                                selected
+                                    ? _primary
+                                    : _primary.withValues(alpha: .10),
                           ),
                           shape: const StadiumBorder(),
                           labelStyle: TextStyle(
-                            color: selected
-                                ? Colors.white
-                                : const Color(0xFF394541),
+                            color:
+                                selected
+                                    ? Colors.white
+                                    : const Color(0xFF394541),
                             fontWeight: FontWeight.w800,
                           ),
                         );
@@ -1242,15 +1202,15 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: widget.activities.length + 1,
-                        separatorBuilder: (_, __) =>
-                            const SizedBox(width: 7),
+                        separatorBuilder: (_, __) => const SizedBox(width: 7),
                         itemBuilder: (context, index) {
                           final isAll = index == 0;
                           final activity =
                               isAll ? null : widget.activities[index - 1];
-                          final selected = isAll
-                              ? _activityId == null
-                              : _activityId == activity!.id;
+                          final selected =
+                              isAll
+                                  ? _activityId == null
+                                  : _activityId == activity!.id;
 
                           return ChoiceChip(
                             label: Text(
@@ -1259,23 +1219,23 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
                             selected: selected,
                             onSelected: (_) {
                               setState(() {
-                                _activityId =
-                                    isAll ? null : activity!.id;
+                                _activityId = isAll ? null : activity!.id;
                               });
                             },
-                            selectedColor:
-                                _secondary.withValues(alpha: .14),
+                            selectedColor: _secondary.withValues(alpha: .14),
                             backgroundColor: Colors.white,
                             side: BorderSide(
-                              color: selected
-                                  ? _secondary.withValues(alpha: .28)
-                                  : _primary.withValues(alpha: .08),
+                              color:
+                                  selected
+                                      ? _secondary.withValues(alpha: .28)
+                                      : _primary.withValues(alpha: .08),
                             ),
                             shape: const StadiumBorder(),
                             labelStyle: TextStyle(
-                              color: selected
-                                  ? _secondary
-                                  : const Color(0xFF394541),
+                              color:
+                                  selected
+                                      ? _secondary
+                                      : const Color(0xFF394541),
                               fontWeight: FontWeight.w800,
                             ),
                           );
@@ -1317,195 +1277,191 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
             ),
 
             Expanded(
-              child: destinations.isEmpty
-                  ? const Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(28),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.travel_explore_rounded,
-                              color: _primary,
-                              size: 44,
-                            ),
-                            SizedBox(height: 10),
-                            Text(
-                              'No matching destinations',
-                              style: TextStyle(
-                                fontWeight: FontWeight.w900,
-                                fontSize: 17,
+              child:
+                  destinations.isEmpty
+                      ? const Center(
+                        child: Padding(
+                          padding: EdgeInsets.all(28),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                Icons.travel_explore_rounded,
+                                color: _primary,
+                                size: 44,
                               ),
-                            ),
-                            SizedBox(height: 5),
-                            Text(
-                              'Try another activity, country or search.',
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : ListView.separated(
-                      padding: const EdgeInsets.fromLTRB(
-                        18,
-                        0,
-                        18,
-                        30,
-                      ),
-                      itemCount: destinations.length,
-                      separatorBuilder: (_, __) =>
-                          const SizedBox(height: 12),
-                      itemBuilder: (context, index) {
-                        final item = destinations[index];
-
-                        return Material(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(22),
-                          clipBehavior: Clip.antiAlias,
-                          elevation: 4,
-                          shadowColor:
-                              Colors.black.withValues(alpha: .09),
-                          child: InkWell(
-                            onTap: () =>
-                                _openDestination(context, item),
-                            child: SizedBox(
-                              height: 142,
-                              child: Row(
-                                children: [
-                                  SizedBox(
-                                    width: 126,
-                                    height: double.infinity,
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(9),
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            BorderRadius.circular(16),
-                                        child: item.imageUrl.isEmpty
-                                            ? Container(
-                                                color: _primary
-                                                    .withValues(alpha: .08),
-                                                child: const Icon(
-                                                  Icons.landscape_rounded,
-                                                  color: _primary,
-                                                ),
-                                              )
-                                            : Image.network(
-                                                item.imageUrl,
-                                                fit: BoxFit.cover,
-                                                errorBuilder:
-                                                    (_, __, ___) =>
-                                                        Container(
-                                                  color: _primary
-                                                      .withValues(alpha: .08),
-                                                  child: const Icon(
-                                                    Icons.landscape_rounded,
-                                                    color: _primary,
-                                                  ),
-                                                ),
-                                              ),
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding:
-                                          const EdgeInsets.fromLTRB(
-                                        12,
-                                        13,
-                                        8,
-                                        12,
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            item.name,
-                                            maxLines: 2,
-                                            overflow:
-                                                TextOverflow.ellipsis,
-                                            style: theme
-                                                .textTheme.titleMedium
-                                                ?.copyWith(
-                                              fontWeight:
-                                                  FontWeight.w900,
-                                              height: 1.12,
-                                            ),
-                                          ),
-                                          const SizedBox(height: 6),
-                                          Text(
-                                            <String>[
-                                              if ((item.location ?? '')
-                                                  .trim()
-                                                  .isNotEmpty)
-                                                item.location!.trim(),
-                                              if ((item.country ?? '')
-                                                  .trim()
-                                                  .isNotEmpty)
-                                                item.country!.trim(),
-                                            ].join(', '),
-                                            maxLines: 1,
-                                            overflow:
-                                                TextOverflow.ellipsis,
-                                            style: theme
-                                                .textTheme.bodySmall
-                                                ?.copyWith(
-                                              color: theme.colorScheme
-                                                  .onSurfaceVariant,
-                                            ),
-                                          ),
-                                          const Spacer(),
-                                          if (item.activities.isNotEmpty)
-                                            Text(
-                                              item.activities
-                                                  .take(2)
-                                                  .map(
-                                                    (activity) =>
-                                                        activity.name,
-                                                  )
-                                                  .join(' • '),
-                                              maxLines: 1,
-                                              overflow:
-                                                  TextOverflow.ellipsis,
-                                              style: theme
-                                                  .textTheme.labelSmall
-                                                  ?.copyWith(
-                                                color: _primary,
-                                                fontWeight:
-                                                    FontWeight.w800,
-                                              ),
-                                            )
-                                          else if ((item.tagline ?? '')
-                                              .trim()
-                                              .isNotEmpty)
-                                            Text(
-                                              item.tagline!.trim(),
-                                              maxLines: 1,
-                                              overflow:
-                                                  TextOverflow.ellipsis,
-                                              style: theme
-                                                  .textTheme.bodySmall,
-                                            ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                  const Padding(
-                                    padding:
-                                        EdgeInsets.only(right: 10),
-                                    child: Icon(
-                                      Icons.chevron_right_rounded,
-                                      color: _primary,
-                                    ),
-                                  ),
-                                ],
+                              SizedBox(height: 10),
+                              Text(
+                                'No matching destinations',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 17,
+                                ),
                               ),
-                            ),
+                              SizedBox(height: 5),
+                              Text(
+                                'Try another activity, country or search.',
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      )
+                      : ListView.separated(
+                        padding: const EdgeInsets.fromLTRB(18, 0, 18, 30),
+                        itemCount: destinations.length,
+                        separatorBuilder: (_, __) => const SizedBox(height: 12),
+                        itemBuilder: (context, index) {
+                          final item = destinations[index];
+
+                          return Material(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(22),
+                            clipBehavior: Clip.antiAlias,
+                            elevation: 4,
+                            shadowColor: Colors.black.withValues(alpha: .09),
+                            child: InkWell(
+                              onTap: () => _openDestination(context, item),
+                              child: SizedBox(
+                                height: 142,
+                                child: Row(
+                                  children: [
+                                    SizedBox(
+                                      width: 126,
+                                      height: double.infinity,
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(9),
+                                        child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(
+                                            16,
+                                          ),
+                                          child:
+                                              item.imageUrl.isEmpty
+                                                  ? Container(
+                                                    color: _primary.withValues(
+                                                      alpha: .08,
+                                                    ),
+                                                    child: const Icon(
+                                                      Icons.landscape_rounded,
+                                                      color: _primary,
+                                                    ),
+                                                  )
+                                                  : Image.network(
+                                                    item.imageUrl,
+                                                    fit: BoxFit.cover,
+                                                    errorBuilder:
+                                                        (
+                                                          _,
+                                                          __,
+                                                          ___,
+                                                        ) => Container(
+                                                          color: _primary
+                                                              .withValues(
+                                                                alpha: .08,
+                                                              ),
+                                                          child: const Icon(
+                                                            Icons
+                                                                .landscape_rounded,
+                                                            color: _primary,
+                                                          ),
+                                                        ),
+                                                  ),
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.fromLTRB(
+                                          12,
+                                          13,
+                                          8,
+                                          12,
+                                        ),
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              item.name,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: theme.textTheme.titleMedium
+                                                  ?.copyWith(
+                                                    fontWeight: FontWeight.w900,
+                                                    height: 1.12,
+                                                  ),
+                                            ),
+                                            const SizedBox(height: 6),
+                                            Text(
+                                              <String>[
+                                                if ((item.location ?? '')
+                                                    .trim()
+                                                    .isNotEmpty)
+                                                  item.location!.trim(),
+                                                if ((item.country ?? '')
+                                                    .trim()
+                                                    .isNotEmpty)
+                                                  item.country!.trim(),
+                                              ].join(', '),
+                                              maxLines: 1,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: theme.textTheme.bodySmall
+                                                  ?.copyWith(
+                                                    color:
+                                                        theme
+                                                            .colorScheme
+                                                            .onSurfaceVariant,
+                                                  ),
+                                            ),
+                                            const Spacer(),
+                                            if (item.activities.isNotEmpty)
+                                              Text(
+                                                item.activities
+                                                    .take(2)
+                                                    .map(
+                                                      (activity) =>
+                                                          activity.name,
+                                                    )
+                                                    .join(' • '),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: theme
+                                                    .textTheme
+                                                    .labelSmall
+                                                    ?.copyWith(
+                                                      color: _primary,
+                                                      fontWeight:
+                                                          FontWeight.w800,
+                                                    ),
+                                              )
+                                            else if ((item.tagline ?? '')
+                                                .trim()
+                                                .isNotEmpty)
+                                              Text(
+                                                item.tagline!.trim(),
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style:
+                                                    theme.textTheme.bodySmall,
+                                              ),
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                    const Padding(
+                                      padding: EdgeInsets.only(right: 10),
+                                      child: Icon(
+                                        Icons.chevron_right_rounded,
+                                        color: _primary,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          );
+                        },
+                      ),
             ),
           ],
         ),
@@ -1520,9 +1476,7 @@ class _AllDestinationsPageState extends State<_AllDestinationsPage> {
 // ============================================================================
 
 class _DestinationCard extends StatelessWidget {
-  const _DestinationCard({
-    required this.item,
-  });
+  const _DestinationCard({required this.item});
 
   final CatalogItem item;
 
@@ -1534,8 +1488,7 @@ class _DestinationCard extends StatelessWidget {
     final record = DiscoveryRecord.fromCatalog(item);
     final screenWidth = MediaQuery.sizeOf(context).width;
 
-    final cardWidth =
-        (screenWidth * .50).clamp(178.0, 205.0).toDouble();
+    final cardWidth = (screenWidth * .50).clamp(178.0, 205.0).toDouble();
 
     final theme = Theme.of(context);
 
@@ -1548,16 +1501,11 @@ class _DestinationCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(22),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: () => _openDestination(
-            context,
-            record,
-          ),
+          onTap: () => _openDestination(context, record),
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: theme.colorScheme.outlineVariant,
-              ),
+              border: Border.all(color: theme.colorScheme.outlineVariant),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1565,45 +1513,41 @@ class _DestinationCard extends StatelessWidget {
                 // --------------------------------------------------------
                 // DESTINATION IMAGE
                 // --------------------------------------------------------
-
                 Expanded(
                   flex: 6,
                   child: Stack(
                     fit: StackFit.expand,
                     children: [
                       Hero(
-                        tag: catalogHeroTag(
-                          item.type,
-                          item.id,
-                        ),
-                        child: item.imageUrl.isEmpty
-                            ? Container(
-                                color: _primary.withValues(alpha: .10),
-                                child: const Center(
-                                  child: Icon(
-                                    Icons.landscape_rounded,
-                                    color: _primary,
-                                    size: 42,
-                                  ),
-                                ),
-                              )
-                            : Image.network(
-                                item.imageUrl,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) {
-                                  return Container(
-                                    color:
-                                        _primary.withValues(alpha: .10),
-                                    child: const Center(
-                                      child: Icon(
-                                        Icons.landscape_rounded,
-                                        color: _primary,
-                                        size: 42,
-                                      ),
+                        tag: catalogHeroTag(item.type, item.id),
+                        child:
+                            item.imageUrl.isEmpty
+                                ? Container(
+                                  color: _primary.withValues(alpha: .10),
+                                  child: const Center(
+                                    child: Icon(
+                                      Icons.landscape_rounded,
+                                      color: _primary,
+                                      size: 42,
                                     ),
-                                  );
-                                },
-                              ),
+                                  ),
+                                )
+                                : Image.network(
+                                  item.imageUrl,
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (_, __, ___) {
+                                    return Container(
+                                      color: _primary.withValues(alpha: .10),
+                                      child: const Center(
+                                        child: Icon(
+                                          Icons.landscape_rounded,
+                                          color: _primary,
+                                          size: 42,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
                       ),
 
                       Positioned(
@@ -1613,11 +1557,9 @@ class _DestinationCard extends StatelessWidget {
                           animation: DiscoveryStore.instance,
                           builder: (context, _) {
                             return _DestinationSaveButton(
-                              saved:
-                                  DiscoveryStore.instance.isSaved(record),
+                              saved: DiscoveryStore.instance.isSaved(record),
                               onPressed: () {
-                                DiscoveryStore.instance
-                                    .toggleSaved(record);
+                                DiscoveryStore.instance.toggleSaved(record);
                               },
                             );
                           },
@@ -1630,16 +1572,10 @@ class _DestinationCard extends StatelessWidget {
                 // --------------------------------------------------------
                 // DESTINATION INFORMATION
                 // --------------------------------------------------------
-
                 Expanded(
                   flex: 4,
                   child: Padding(
-                    padding: const EdgeInsets.fromLTRB(
-                      13,
-                      11,
-                      13,
-                      12,
-                    ),
+                    padding: const EdgeInsets.fromLTRB(13, 11, 13, 12),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -1669,9 +1605,7 @@ class _DestinationCard extends StatelessWidget {
 
                         Expanded(
                           child: Text(
-                            item.tagline ??
-                                item.location ??
-                                '',
+                            item.tagline ?? item.location ?? '',
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(
@@ -1699,8 +1633,7 @@ class _DestinationCard extends StatelessWidget {
     await DiscoveryStore.instance.recordView(record);
 
     try {
-      final detail =
-          await CatalogService.instance.fetchDestination(item.slug);
+      final detail = await CatalogService.instance.fetchDestination(item.slug);
 
       if (!context.mounted) {
         return;
@@ -1708,11 +1641,7 @@ class _DestinationCard extends StatelessWidget {
 
       Navigator.push(
         context,
-        premiumPageRoute(
-          (_) => DestinationDetailsPage(
-            item: detail,
-          ),
-        ),
+        premiumPageRoute((_) => DestinationDetailsPage(item: detail)),
       );
     } catch (_) {
       if (!context.mounted) {
@@ -1735,10 +1664,7 @@ class _DestinationCard extends StatelessWidget {
 // ============================================================================
 
 class _DestinationSaveButton extends StatelessWidget {
-  const _DestinationSaveButton({
-    required this.saved,
-    required this.onPressed,
-  });
+  const _DestinationSaveButton({required this.saved, required this.onPressed});
 
   final bool saved;
   final VoidCallback onPressed;
@@ -1758,12 +1684,8 @@ class _DestinationSaveButton extends StatelessWidget {
           width: 38,
           height: 38,
           child: Icon(
-            saved
-                ? Icons.favorite_rounded
-                : Icons.favorite_border_rounded,
-            color: saved
-                ? _secondary
-                : const Color(0xFF263532),
+            saved ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+            color: saved ? _secondary : const Color(0xFF263532),
             size: 21,
           ),
         ),
@@ -1777,10 +1699,7 @@ class _DestinationSaveButton extends StatelessWidget {
 // ============================================================================
 
 class _CatalogEmptyResult extends StatelessWidget {
-  const _CatalogEmptyResult({
-    required this.icon,
-    required this.message,
-  });
+  const _CatalogEmptyResult({required this.icon, required this.message});
 
   final IconData icon;
   final String message;
@@ -1793,20 +1712,13 @@ class _CatalogEmptyResult extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest
-            .withValues(alpha: .48),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: .48),
         borderRadius: BorderRadius.circular(22),
-        border: Border.all(
-          color: theme.colorScheme.outlineVariant,
-        ),
+        border: Border.all(color: theme.colorScheme.outlineVariant),
       ),
       child: Column(
         children: [
-          Icon(
-            icon,
-            color: theme.colorScheme.primary,
-            size: 32,
-          ),
+          Icon(icon, color: theme.colorScheme.primary, size: 32),
           const SizedBox(height: 9),
           Text(
             message,
@@ -1824,23 +1736,15 @@ class _CatalogEmptyResult extends StatelessWidget {
 // ============================================================================
 
 class _ExperienceVisual {
-  const _ExperienceVisual(
-    this.icon,
-    this.colors,
-  );
+  const _ExperienceVisual(this.icon, this.colors);
 
   final IconData icon;
   final List<Color> colors;
 
-  factory _ExperienceVisual.fromMood(
-    SafariMood mood,
-  ) {
-    return _ExperienceVisual(
-      mood.icon,
-      [
-        mood.primaryColor,
-        mood.secondaryColor,
-      ],
-    );
+  factory _ExperienceVisual.fromMood(SafariMood mood) {
+    return _ExperienceVisual(mood.icon, [
+      mood.primaryColor,
+      mood.secondaryColor,
+    ]);
   }
 }

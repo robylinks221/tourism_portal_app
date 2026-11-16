@@ -53,11 +53,7 @@ class _DestinationDetailsPageState extends State<DestinationDetailsPage> {
     final tours = await toursFuture;
     final providers = await providersFuture;
 
-    return _CatalogPageData(
-      detail: detail,
-      tours: tours,
-      providers: providers,
-    );
+    return _CatalogPageData(detail: detail, tours: tours, providers: providers);
   }
 
   void _retry() {
@@ -108,10 +104,11 @@ class _DestinationDetailsPageState extends State<DestinationDetailsPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _DestinationSafarisPage(
-          destination: destination,
-          onOpenTour: _openTour,
-        ),
+        builder:
+            (_) => _DestinationSafarisPage(
+              destination: destination,
+              onOpenTour: _openTour,
+            ),
       ),
     );
   }
@@ -120,10 +117,11 @@ class _DestinationDetailsPageState extends State<DestinationDetailsPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _DestinationExpertsPage(
-          destination: destination,
-          onOpenProvider: _openProvider,
-        ),
+        builder:
+            (_) => _DestinationExpertsPage(
+              destination: destination,
+              onOpenProvider: _openProvider,
+            ),
       ),
     );
   }
@@ -169,10 +167,12 @@ class _DestinationDetailsPageState extends State<DestinationDetailsPage> {
                                 onOpenTour: _openTour,
                                 onOpenProvider: _openProvider,
                                 onOpenAccommodation: _openAccommodation,
-                                onViewAllTours: () =>
-                                    _viewAllTours(snapshot.data!.detail),
-                                onViewAllProviders: () =>
-                                    _viewAllProviders(snapshot.data!.detail),
+                                onViewAllTours:
+                                    () => _viewAllTours(snapshot.data!.detail),
+                                onViewAllProviders:
+                                    () => _viewAllProviders(
+                                      snapshot.data!.detail,
+                                    ),
                               ),
                     ),
                   ),
@@ -520,8 +520,7 @@ class _Content extends StatelessWidget {
                 if (data.providers.total > providers.length) ...[
                   const SizedBox(height: 16),
                   _ViewAllButton(
-                    label:
-                        'View All ${data.providers.total} Local Experts',
+                    label: 'View All ${data.providers.total} Local Experts',
                     icon: Icons.groups_rounded,
                     onPressed: onViewAllProviders,
                   ),
@@ -545,7 +544,8 @@ class _Content extends StatelessWidget {
                 ) ...[
                   _AccommodationCard(
                     accommodation: detail.accommodations[index],
-                    onTap: () => onOpenAccommodation(detail.accommodations[index]),
+                    onTap:
+                        () => onOpenAccommodation(detail.accommodations[index]),
                   ),
                   if (index != detail.accommodations.length - 1)
                     const SizedBox(height: 11),
@@ -560,12 +560,7 @@ class _Content extends StatelessWidget {
   }
 }
 
-
-enum _DestinationProviderFilter {
-  all,
-  guides,
-  operators,
-}
+enum _DestinationProviderFilter { all, guides, operators }
 
 class _DestinationSafarisPage extends StatefulWidget {
   const _DestinationSafarisPage({
@@ -686,10 +681,7 @@ class _DestinationSafarisPageState extends State<_DestinationSafarisPage> {
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Matching Safaris',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
@@ -698,14 +690,12 @@ class _DestinationSafarisPageState extends State<_DestinationSafarisPage> {
           Text(
             widget.destination.name,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: _primary,
-                  fontWeight: FontWeight.w900,
-                ),
+              color: _primary,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 5),
-          Text(
-            '$_total matching ${_total == 1 ? 'safari' : 'safaris'}',
-          ),
+          Text('$_total matching ${_total == 1 ? 'safari' : 'safaris'}'),
           const SizedBox(height: 16),
           _SearchField(
             controller: _searchController,
@@ -725,14 +715,8 @@ class _DestinationSafarisPageState extends State<_DestinationSafarisPage> {
               ),
             ),
             items: const [
-              DropdownMenuItem(
-                value: 'best_match',
-                child: Text('Best Match'),
-              ),
-              DropdownMenuItem(
-                value: 'newest',
-                child: Text('Newest'),
-              ),
+              DropdownMenuItem(value: 'best_match', child: Text('Best Match')),
+              DropdownMenuItem(value: 'newest', child: Text('Newest')),
               DropdownMenuItem(
                 value: 'price_low',
                 child: Text('Price: Low to High'),
@@ -768,8 +752,7 @@ class _DestinationSafarisPageState extends State<_DestinationSafarisPage> {
                 tour: _items[index],
                 onTap: () => widget.onOpenTour(_items[index]),
               ),
-              if (index != _items.length - 1)
-                const SizedBox(height: 13),
+              if (index != _items.length - 1) const SizedBox(height: 13),
             ],
             if (_hasMore) ...[
               const SizedBox(height: 18),
@@ -917,10 +900,7 @@ class _DestinationExpertsPageState extends State<_DestinationExpertsPage> {
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Local Experts',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
@@ -929,14 +909,12 @@ class _DestinationExpertsPageState extends State<_DestinationExpertsPage> {
           Text(
             widget.destination.name,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: _primary,
-                  fontWeight: FontWeight.w900,
-                ),
+              color: _primary,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 5),
-          Text(
-            '$_total local ${_total == 1 ? 'expert' : 'experts'}',
-          ),
+          Text('$_total local ${_total == 1 ? 'expert' : 'experts'}'),
           const SizedBox(height: 16),
           _SearchField(
             controller: _searchController,
@@ -996,8 +974,7 @@ class _DestinationExpertsPageState extends State<_DestinationExpertsPage> {
                 member: _items[index],
                 onTap: () => widget.onOpenProvider(_items[index]),
               ),
-              if (index != _items.length - 1)
-                const SizedBox(height: 11),
+              if (index != _items.length - 1) const SizedBox(height: 11),
             ],
             if (_hasMore) ...[
               const SizedBox(height: 18),
@@ -1037,9 +1014,7 @@ class _ViewAllButton extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           foregroundColor: _primary,
-          side: BorderSide(
-            color: _primary.withValues(alpha: .22),
-          ),
+          side: BorderSide(color: _primary.withValues(alpha: .22)),
           shape: const StadiumBorder(),
         ),
         child: Row(
@@ -1052,9 +1027,7 @@ class _ViewAllButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w900),
               ),
             ),
             const SizedBox(width: 5),
@@ -1085,10 +1058,7 @@ class _SearchField extends StatelessWidget {
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: const Icon(
-          Icons.search_rounded,
-          color: Color(0xFF165B5D),
-        ),
+        prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF165B5D)),
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
@@ -1122,16 +1092,11 @@ class _FilterChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 15,
-            vertical: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected
-                  ? _primary
-                  : _primary.withValues(alpha: .12),
+              color: selected ? _primary : _primary.withValues(alpha: .12),
             ),
           ),
           child: Text(
@@ -1185,21 +1150,20 @@ class _LoadMoreButton extends StatelessWidget {
               backgroundColor: const Color(0xFF165B5D),
               shape: const StadiumBorder(),
             ),
-            icon: loading
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : const Icon(Icons.expand_more_rounded),
+            icon:
+                loading
+                    ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                    : const Icon(Icons.expand_more_rounded),
             label: Text(
               loading ? 'Loading...' : 'Load $next More',
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
         ),
@@ -1229,25 +1193,15 @@ class _EmptySearchState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            icon,
-            size: 40,
-            color: const Color(0xFF165B5D),
-          ),
+          Icon(icon, size: 40, color: const Color(0xFF165B5D)),
           const SizedBox(height: 10),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
           ),
           const SizedBox(height: 5),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-          ),
+          Text(message, textAlign: TextAlign.center),
         ],
       ),
     );
@@ -1261,17 +1215,13 @@ class _PageLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 50),
-      child: Center(
-        child: CircularProgressIndicator(),
-      ),
+      child: Center(child: CircularProgressIndicator()),
     );
   }
 }
 
 class _InlineError extends StatelessWidget {
-  const _InlineError({
-    required this.onRetry,
-  });
+  const _InlineError({required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -1280,7 +1230,6 @@ class _InlineError extends StatelessWidget {
     return _ErrorBody(onRetry: onRetry);
   }
 }
-
 
 class _PremiumSection extends StatelessWidget {
   const _PremiumSection({
@@ -1560,10 +1509,7 @@ class _TourCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final destination =
-        tour.destinationNames.isEmpty
-            ? 'East Africa'
-            : tour.destinationNames.first;
+    final destination = _safariDestinationLabel(tour);
 
     return Material(
       elevation: 10,
@@ -1574,7 +1520,7 @@ class _TourCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 150,
+          height: 166,
           child: Row(
             children: [
               SizedBox(
@@ -1599,11 +1545,14 @@ class _TourCard extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: tour.isMultiCountry
-                                ? const Color(0xFFF46627)
-                                    .withValues(alpha: .12)
-                                : const Color(0xFF165B5D)
-                                    .withValues(alpha: .08),
+                            color:
+                                tour.isMultiCountry
+                                    ? const Color(
+                                      0xFFF46627,
+                                    ).withValues(alpha: .12)
+                                    : const Color(
+                                      0xFF165B5D,
+                                    ).withValues(alpha: .08),
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
@@ -1613,9 +1562,10 @@ class _TourCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: tour.isMultiCountry
-                                  ? const Color(0xFFF46627)
-                                  : const Color(0xFF165B5D),
+                              color:
+                                  tour.isMultiCountry
+                                      ? const Color(0xFFF46627)
+                                      : const Color(0xFF165B5D),
                               fontSize: 9.5,
                               fontWeight: FontWeight.w900,
                               letterSpacing: .3,
@@ -1855,61 +1805,61 @@ class _AccommodationCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Container(
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: const Color(0xFFF8F7F2),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: const Color(0xFF165B5D).withValues(alpha: .07),
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8F7F2),
+            borderRadius: BorderRadius.circular(18),
+            border: Border.all(
+              color: const Color(0xFF165B5D).withValues(alpha: .07),
+            ),
+          ),
+          child: Row(
+            children: [
+              SizedBox(
+                width: 72,
+                height: 72,
+                child: _BorderedImage(
+                  imageUrl: accommodation.imageUrl,
+                  fallbackIcon: Icons.hotel_outlined,
+                ),
+              ),
+              const SizedBox(width: 11),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      accommodation.name,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                    if (accommodation.location.trim().isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        accommodation.location,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                    const SizedBox(height: 5),
+                    Text(
+                      accommodation.formattedPrice,
+                      style: theme.textTheme.labelLarge?.copyWith(
+                        color: const Color(0xFF165B5D),
+                        fontWeight: FontWeight.w900,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF165B5D)),
+            ],
+          ),
         ),
-      ),
-      child: Row(
-        children: [
-          SizedBox(
-            width: 72,
-            height: 72,
-            child: _BorderedImage(
-              imageUrl: accommodation.imageUrl,
-              fallbackIcon: Icons.hotel_outlined,
-            ),
-          ),
-          const SizedBox(width: 11),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  accommodation.name,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.titleSmall?.copyWith(
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-                if (accommodation.location.trim().isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Text(
-                    accommodation.location,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.bodySmall,
-                  ),
-                ],
-                const SizedBox(height: 5),
-                Text(
-                  accommodation.formattedPrice,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: const Color(0xFF165B5D),
-                    fontWeight: FontWeight.w900,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const Icon(Icons.chevron_right_rounded, color: Color(0xFF165B5D)),
-        ],
-      ),
-      ),
       ),
     );
   }
@@ -2037,4 +1987,17 @@ String _price(OperatorTour tour) {
           : tour.price.toStringAsFixed(2);
 
   return '${tour.currency.isEmpty ? 'USD' : tour.currency} $amount';
+}
+
+String _safariDestinationLabel(OperatorTour tour) {
+  final ids = tour.destinationIds.where((id) => id > 0).toSet();
+  final count =
+      ids.isNotEmpty
+          ? ids.length
+          : tour.destinationNames
+              .map((name) => name.trim().toLowerCase())
+              .where((name) => name.isNotEmpty)
+              .toSet()
+              .length;
+  return '$count ${count == 1 ? 'Destination' : 'Destinations'}';
 }

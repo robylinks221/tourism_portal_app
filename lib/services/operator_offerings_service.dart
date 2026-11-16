@@ -31,7 +31,6 @@ class OperatorOfferings {
   }
 }
 
-
 class CarHireVehiclePage {
   const CarHireVehiclePage({
     required this.vehicles,
@@ -51,21 +50,26 @@ class CarHireVehiclePage {
 
   factory CarHireVehiclePage.fromJson(Map<String, dynamic> json) {
     final raw = json['data'];
-    final vehicles = raw is List
-        ? raw
-            .whereType<Map>()
-            .map((item) => CarHireVehicle.fromJson(
-                  Map<String, dynamic>.from(item),
-                ))
-            .toList()
-        : <CarHireVehicle>[];
+    final vehicles =
+        raw is List
+            ? raw
+                .whereType<Map>()
+                .map(
+                  (item) =>
+                      CarHireVehicle.fromJson(Map<String, dynamic>.from(item)),
+                )
+                .toList()
+            : <CarHireVehicle>[];
 
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     int integer(dynamic value, [int fallback = 0]) =>
-        value is int ? value : int.tryParse(value?.toString() ?? '') ?? fallback;
+        value is int
+            ? value
+            : int.tryParse(value?.toString() ?? '') ?? fallback;
 
     return CarHireVehiclePage(
       vehicles: vehicles,
@@ -134,8 +138,7 @@ class OperatorOfferingsService {
     String? requestBaseUrl;
 
     try {
-      requestBaseUrl =
-          await AuthService.instance.resolveFeatureBaseUrl();
+      requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
 
       final parameters = <String, String>{
         'page': '$page',
@@ -163,23 +166,15 @@ class OperatorOfferingsService {
 
       final uri = Uri.parse(
         '$requestBaseUrl/car-hire/vehicles',
-      ).replace(
-        queryParameters: parameters,
-      );
+      ).replace(queryParameters: parameters);
 
       final response = await http
-          .get(
-            uri,
-            headers: const {
-              'Accept': 'application/json',
-            },
-          )
+          .get(uri, headers: const {'Accept': 'application/json'})
           .timeout(const Duration(seconds: 20));
 
       final decoded = jsonDecode(response.body);
 
-      if (response.statusCode < 200 ||
-          response.statusCode >= 300) {
+      if (response.statusCode < 200 || response.statusCode >= 300) {
         throw ApiException(
           decoded is Map && decoded['message'] != null
               ? decoded['message'].toString()
@@ -189,38 +184,22 @@ class OperatorOfferingsService {
       }
 
       if (decoded is! Map) {
-        throw const ApiException(
-          'The vehicle response was unreadable.',
-        );
+        throw const ApiException('The vehicle response was unreadable.');
       }
 
-      return CarHireVehiclePage.fromJson(
-        Map<String, dynamic>.from(decoded),
-      );
+      return CarHireVehiclePage.fromJson(Map<String, dynamic>.from(decoded));
     } on ApiEndpointUnavailable {
-      throw const ApiException(
-        'Cannot reach the car hire service.',
-      );
+      throw const ApiException('Cannot reach the car hire service.');
     } on SocketException {
       ApiEndpointResolver.instance.invalidate(requestBaseUrl);
-      throw const ApiException(
-        'The car hire connection failed.',
-      );
+      throw const ApiException('The car hire connection failed.');
     } on TimeoutException {
       ApiEndpointResolver.instance.invalidate(requestBaseUrl);
-      throw const ApiException(
-        'The car hire request timed out.',
-      );
+      throw const ApiException('The car hire request timed out.');
     } on FormatException {
-      throw const ApiException(
-        'The car hire response was unreadable.',
-      );
+      throw const ApiException('The car hire response was unreadable.');
     } on http.ClientException {
-      throw const ApiException(
-        'The car hire request failed.',
-      );
+      throw const ApiException('The car hire request failed.');
     }
   }
-
-
 }

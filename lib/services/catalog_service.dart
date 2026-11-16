@@ -30,9 +30,10 @@ class ActivityTourPage {
   final bool hasMore;
 
   factory ActivityTourPage.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     return ActivityTourPage(
       items: _mapList(json['data']).map(OperatorTour.fromJson).toList(),
@@ -63,9 +64,10 @@ class ActivityProviderPage {
   final bool hasMore;
 
   factory ActivityProviderPage.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     return ActivityProviderPage(
       items: _mapList(json['data']).map(CommunityMember.fromJson).toList(),
@@ -77,7 +79,6 @@ class ActivityProviderPage {
     );
   }
 }
-
 
 class DestinationTourPage {
   const DestinationTourPage({
@@ -97,9 +98,10 @@ class DestinationTourPage {
   final bool hasMore;
 
   factory DestinationTourPage.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     return DestinationTourPage(
       items: _mapList(json['data']).map(OperatorTour.fromJson).toList(),
@@ -130,9 +132,10 @@ class DestinationProviderPage {
   final bool hasMore;
 
   factory DestinationProviderPage.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     return DestinationProviderPage(
       items: _mapList(json['data']).map(CommunityMember.fromJson).toList(),
@@ -144,8 +147,6 @@ class DestinationProviderPage {
     );
   }
 }
-
-
 
 class MultiCountryTourPage {
   const MultiCountryTourPage({
@@ -165,9 +166,10 @@ class MultiCountryTourPage {
   final bool hasMore;
 
   factory MultiCountryTourPage.fromJson(Map<String, dynamic> json) {
-    final meta = json['meta'] is Map
-        ? Map<String, dynamic>.from(json['meta'] as Map)
-        : const <String, dynamic>{};
+    final meta =
+        json['meta'] is Map
+            ? Map<String, dynamic>.from(json['meta'] as Map)
+            : const <String, dynamic>{};
 
     return MultiCountryTourPage(
       items: _mapList(json['data']).map(OperatorTour.fromJson).toList(),
@@ -179,7 +181,6 @@ class MultiCountryTourPage {
     );
   }
 }
-
 
 class CatalogService {
   CatalogService._();
@@ -205,15 +206,16 @@ class CatalogService {
       final data = _decode(response);
       final moodData = data['moods'];
       return TourismCatalog(
-        moods: moodData is List
-            ? moodData
-                .whereType<Map>()
-                .map(
-                  (item) =>
-                      SafariMood.fromJson(Map<String, dynamic>.from(item)),
-                )
-                .toList()
-            : fallbackSafariMoods,
+        moods:
+            moodData is List
+                ? moodData
+                    .whereType<Map>()
+                    .map(
+                      (item) =>
+                          SafariMood.fromJson(Map<String, dynamic>.from(item)),
+                    )
+                    .toList()
+                : fallbackSafariMoods,
         activities: _items(data['activities'], 'activity'),
         destinations: _items(data['destinations'], 'destination'),
       );
@@ -322,8 +324,7 @@ class CatalogService {
     try {
       requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
 
-      final uri = Uri.parse('$requestBaseUrl/activities/$slug/tours')
-          .replace(
+      final uri = Uri.parse('$requestBaseUrl/activities/$slug/tours').replace(
         queryParameters: {
           'page': page.toString(),
           'per_page': perPage.toString(),
@@ -368,8 +369,9 @@ class CatalogService {
     try {
       requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
 
-      final uri = Uri.parse('$requestBaseUrl/activities/$slug/providers')
-          .replace(
+      final uri = Uri.parse(
+        '$requestBaseUrl/activities/$slug/providers',
+      ).replace(
         queryParameters: {
           'page': page.toString(),
           'per_page': perPage.toString(),
@@ -401,7 +403,6 @@ class CatalogService {
       throw const ApiException('The local experts request failed.');
     }
   }
-
 
   Future<DestinationTourPage> fetchDestinationTours({
     required String slug,
@@ -462,8 +463,9 @@ class CatalogService {
     try {
       requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
 
-      final uri =
-          Uri.parse('$requestBaseUrl/destinations/$slug/providers').replace(
+      final uri = Uri.parse(
+        '$requestBaseUrl/destinations/$slug/providers',
+      ).replace(
         queryParameters: {
           'page': page.toString(),
           'per_page': perPage.toString(),
@@ -497,8 +499,6 @@ class CatalogService {
       throw const ApiException('The destination experts request failed.');
     }
   }
-
-
 
   Future<MultiCountryTourPage> fetchMultiCountryTours({
     int page = 1,
@@ -547,7 +547,6 @@ class CatalogService {
       throw const ApiException('The multi-country safari request failed.');
     }
   }
-
 
   Future<List<Accommodation>> fetchAccommodations(
     CatalogItem destination,
@@ -606,9 +605,10 @@ class CatalogService {
     try {
       final token = await AuthService.instance.requireToken();
       requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
-      final path = accommodation == null
-          ? '/admin/destinations/${destination.id}/accommodations'
-          : '/admin/accommodations/${accommodation.id}';
+      final path =
+          accommodation == null
+              ? '/admin/destinations/${destination.id}/accommodations'
+              : '/admin/accommodations/${accommodation.id}';
       final request =
           http.MultipartRequest('POST', Uri.parse('$requestBaseUrl$path'))
             ..headers.addAll({
@@ -1005,9 +1005,10 @@ class CatalogService {
   Map<String, dynamic> _decode(http.Response response) {
     dynamic decoded;
     try {
-      decoded = response.body.isEmpty
-          ? <String, dynamic>{}
-          : jsonDecode(response.body);
+      decoded =
+          response.body.isEmpty
+              ? <String, dynamic>{}
+              : jsonDecode(response.body);
     } on FormatException {
       if (response.statusCode == 413) {
         throw const ApiException(
@@ -1021,9 +1022,10 @@ class CatalogService {
       }
       rethrow;
     }
-    final data = decoded is Map
-        ? Map<String, dynamic>.from(decoded)
-        : <String, dynamic>{};
+    final data =
+        decoded is Map
+            ? Map<String, dynamic>.from(decoded)
+            : <String, dynamic>{};
     if (response.statusCode >= 200 && response.statusCode < 300) return data;
     final errors = data['errors'];
     if (errors is Map) {

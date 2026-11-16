@@ -16,15 +16,17 @@ class AppAppearanceController extends ChangeNotifier {
 
   Color _color(dynamic raw, Color fallback) {
     final text = raw?.toString().replaceFirst('#', '');
-    if (text == null || !RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(text)) return fallback;
+    if (text == null || !RegExp(r'^[a-fA-F0-9]{6}$').hasMatch(text))
+      return fallback;
     return Color(int.parse('FF$text', radix: 16));
   }
 
   /// Immediately publish the successful server response to every listening widget.
   void apply(Map<String, dynamic> response) {
-    final data = response['appearance'] is Map
-        ? Map<String, dynamic>.from(response['appearance'] as Map)
-        : response['data'] is Map
+    final data =
+        response['appearance'] is Map
+            ? Map<String, dynamic>.from(response['appearance'] as Map)
+            : response['data'] is Map
             ? Map<String, dynamic>.from(response['data'] as Map)
             : response;
     primary = _color(data['primary_color'], const Color(0xFF165B5D));
@@ -32,9 +34,14 @@ class AppAppearanceController extends ChangeNotifier {
     background = _color(data['background_color'], const Color(0xFFF4EEE1));
     font = data['font_family']?.toString() ?? 'Nexa';
     switch (data['display_mode']?.toString().toLowerCase()) {
-      case 'dark': mode = ThemeMode.dark; break;
-      case 'light': mode = ThemeMode.light; break;
-      default: mode = ThemeMode.system;
+      case 'dark':
+        mode = ThemeMode.dark;
+        break;
+      case 'light':
+        mode = ThemeMode.light;
+        break;
+      default:
+        mode = ThemeMode.system;
     }
     notifyListeners();
   }

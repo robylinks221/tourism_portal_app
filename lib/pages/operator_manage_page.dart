@@ -180,9 +180,10 @@ class _OperatorManagePageState extends State<OperatorManagePage> {
               padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
               child: _ManagePremiumHeader(
                 title: title,
-                subtitle: widget.guideMode
-                    ? 'Control the services travellers can discover and book from you.'
-                    : 'Manage your published safaris and car hire services.',
+                subtitle:
+                    widget.guideMode
+                        ? 'Control the services travellers can discover and book from you.'
+                        : 'Manage your published safaris and car hire services.',
                 onBack: () => Navigator.maybePop(context),
               ),
             ),
@@ -206,38 +207,34 @@ class _OperatorManagePageState extends State<OperatorManagePage> {
             const SizedBox(height: 10),
 
             Expanded(
-              child: _loading
-                  ? const Center(
-                      child: CircularProgressIndicator(
-                        color: Color(0xFF165B5D),
-                      ),
-                    )
-                  : _error != null
-                      ? _ErrorState(
-                          message: _error!,
-                          onRetry: _load,
-                        )
+              child:
+                  _loading
+                      ? const Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFF165B5D),
+                        ),
+                      )
+                      : _error != null
+                      ? _ErrorState(message: _error!, onRetry: _load)
                       : _selectedManageTab == 0
-                          ? toursSection
-                          : _CarHireSection(
-                              enabled: _management!.carHireEnabled,
-                              changing: _changingCarHire,
-                              vehicles: _management!.vehicles,
-                              onToggle: _toggleCarHire,
-                              onAdd: () => _editVehicle(),
-                              onEdit: _editVehicle,
-                              onDelete: _deleteVehicle,
-                              onRefresh: _load,
-                            ),
+                      ? toursSection
+                      : _CarHireSection(
+                        enabled: _management!.carHireEnabled,
+                        changing: _changingCarHire,
+                        vehicles: _management!.vehicles,
+                        onToggle: _toggleCarHire,
+                        onAdd: () => _editVehicle(),
+                        onEdit: _editVehicle,
+                        onDelete: _deleteVehicle,
+                        onRefresh: _load,
+                      ),
             ),
           ],
         ),
       ),
     );
   }
-
 }
-
 
 class _ManagePremiumHeader extends StatelessWidget {
   const _ManagePremiumHeader({
@@ -261,9 +258,7 @@ class _ManagePremiumHeader extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(
-          color: primary.withOpacity(.07),
-        ),
+        border: Border.all(color: primary.withOpacity(.07)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.055),
@@ -280,10 +275,7 @@ class _ManagePremiumHeader extends StatelessWidget {
             shape: const CircleBorder(),
             child: IconButton(
               onPressed: onBack,
-              icon: const Icon(
-                Icons.arrow_back_rounded,
-                color: primary,
-              ),
+              icon: const Icon(Icons.arrow_back_rounded, color: primary),
             ),
           ),
           const SizedBox(width: 12),
@@ -338,9 +330,7 @@ class _ManageSegmentedTabs extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(999),
-        border: Border.all(
-          color: primary.withOpacity(.06),
-        ),
+        border: Border.all(color: primary.withOpacity(.06)),
       ),
       child: Row(
         children: [
@@ -390,9 +380,7 @@ class _ManageTabButton extends StatelessWidget {
           duration: const Duration(milliseconds: 160),
           height: 44,
           alignment: Alignment.center,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(999),
-          ),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(999)),
           child: Text(
             label,
             style: TextStyle(
@@ -406,7 +394,6 @@ class _ManageTabButton extends StatelessWidget {
     );
   }
 }
-
 
 class _ToursSection extends StatelessWidget {
   const _ToursSection({
@@ -441,20 +428,20 @@ class _ToursSection extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(18, 10, 18, 34),
         children: [
           if (guideMode && publishing != null) ...[
-            _GuidePublishingStatusCard(
-              publishing: publishing!,
-            ),
+            _GuidePublishingStatusCard(publishing: publishing!),
             const SizedBox(height: 12),
           ],
 
           _PremiumServiceIntroCard(
             eyebrow: guideMode ? 'GUIDE TOURS' : 'SAFARI TOURS',
-            title: guideMode
-                ? 'Create experiences travellers can book with you'
-                : 'Build and publish your safari packages',
-            description: guideMode
-                ? 'Add your own guide-led experiences, pricing, itinerary, activities and destinations.'
-                : 'Keep your tours organised, current and ready for travellers.',
+            title:
+                guideMode
+                    ? 'Create experiences travellers can book with you'
+                    : 'Build and publish your safari packages',
+            description:
+                guideMode
+                    ? 'Add your own guide-led experiences, pricing, itinerary, activities and destinations.'
+                    : 'Keep your tours organised, current and ready for travellers.',
             actionLabel: guideMode ? 'Add Tour' : 'Add Tour',
             onAction: onAdd,
           ),
@@ -497,9 +484,10 @@ class _ToursSection extends StatelessWidget {
           if (tours.isEmpty)
             _PremiumEmptyState(
               title: guideMode ? 'No tours yet' : 'No safari tours yet',
-              message: guideMode
-                  ? 'Create your first guide-led experience and publish it when you are ready.'
-                  : 'Add your first safari package to start building your catalogue.',
+              message:
+                  guideMode
+                      ? 'Create your first guide-led experience and publish it when you are ready.'
+                      : 'Add your first safari package to start building your catalogue.',
               actionLabel: 'Add Tour',
               onAction: onAdd,
             )
@@ -518,7 +506,6 @@ class _ToursSection extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _CarHireSection extends StatelessWidget {
@@ -557,9 +544,7 @@ class _CarHireSection extends StatelessWidget {
         ),
         padding: const EdgeInsets.fromLTRB(18, 10, 18, 34),
         children: [
-          const _ManageSectionEyebrow(
-            text: 'CAR HIRE MANAGEMENT',
-          ),
+          const _ManageSectionEyebrow(text: 'CAR HIRE MANAGEMENT'),
           const SizedBox(height: 10),
           _PremiumCarHireStatusCard(
             enabled: enabled,
@@ -645,7 +630,6 @@ class _CarHireSection extends StatelessWidget {
       ),
     );
   }
-
 }
 
 class _TourCard extends StatelessWidget {
@@ -668,9 +652,7 @@ class _TourCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: primary.withOpacity(.06),
-        ),
+        border: Border.all(color: primary.withOpacity(.06)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.045),
@@ -688,19 +670,13 @@ class _TourCard extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                _NetworkImage(
-                  url: tour.imageUrl,
-                  height: 150,
-                ),
+                _NetworkImage(url: tour.imageUrl, height: 150),
                 const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [
-                        Color(0x00000000),
-                        Color(0xB9000000),
-                      ],
+                      colors: [Color(0x00000000), Color(0xB9000000)],
                     ),
                   ),
                 ),
@@ -722,10 +698,7 @@ class _TourCard extends StatelessWidget {
                 Positioned(
                   top: 11,
                   right: 11,
-                  child: _PremiumItemMenu(
-                    onEdit: onEdit,
-                    onDelete: onDelete,
-                  ),
+                  child: _PremiumItemMenu(onEdit: onEdit, onDelete: onDelete),
                 ),
               ],
             ),
@@ -739,8 +712,7 @@ class _TourCard extends StatelessWidget {
                 Row(
                   children: [
                     _MiniInfoPill(
-                      text:
-                          '${tour.days} ${tour.days == 1 ? 'day' : 'days'}',
+                      text: '${tour.days} ${tour.days == 1 ? 'day' : 'days'}',
                     ),
                     const SizedBox(width: 7),
                     Expanded(
@@ -783,18 +755,13 @@ class _TourCard extends StatelessWidget {
 
                 const SizedBox(height: 12),
 
-                Divider(
-                  height: 1,
-                  color: primary.withOpacity(.06),
-                ),
+                Divider(height: 1, color: primary.withOpacity(.06)),
 
                 const SizedBox(height: 10),
 
                 Row(
                   children: [
-                    _StatusBadge(
-                      active: tour.isActive,
-                    ),
+                    _StatusBadge(active: tour.isActive),
                     const Spacer(),
                     TextButton(
                       onPressed: onEdit,
@@ -817,7 +784,6 @@ class _TourCard extends StatelessWidget {
   }
 }
 
-
 class _VehicleCard extends StatelessWidget {
   const _VehicleCard({
     required this.vehicle,
@@ -838,9 +804,7 @@ class _VehicleCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: primary.withOpacity(.06),
-        ),
+        border: Border.all(color: primary.withOpacity(.06)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(.045),
@@ -856,10 +820,7 @@ class _VehicleCard extends StatelessWidget {
           SizedBox(
             width: 122,
             height: 168,
-            child: _NetworkImage(
-              url: vehicle.imageUrl,
-              height: 168,
-            ),
+            child: _NetworkImage(url: vehicle.imageUrl, height: 168),
           ),
           Expanded(
             child: Padding(
@@ -904,8 +865,7 @@ class _VehicleCard extends StatelessWidget {
 
                   Text(
                     [
-                      if (vehicle.seats != null)
-                        '${vehicle.seats} seats',
+                      if (vehicle.seats != null) '${vehicle.seats} seats',
                       if (vehicle.transmission?.isNotEmpty == true)
                         vehicle.transmission!,
                       if (vehicle.fuelType?.isNotEmpty == true)
@@ -951,13 +911,8 @@ class _VehicleCard extends StatelessWidget {
   }
 }
 
-
-
-
 class _ManageSectionEyebrow extends StatelessWidget {
-  const _ManageSectionEyebrow({
-    required this.text,
-  });
+  const _ManageSectionEyebrow({required this.text});
 
   final String text;
 
@@ -1068,9 +1023,7 @@ class _PremiumServiceIntroCard extends StatelessWidget {
                 ),
                 child: Text(
                   actionLabel,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w900,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w900),
                 ),
               ),
             ],
@@ -1102,9 +1055,7 @@ class _PremiumCarHireStatusCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(
-          color: primary.withOpacity(.07),
-        ),
+        border: Border.all(color: primary.withOpacity(.07)),
       ),
       child: Row(
         children: [
@@ -1115,10 +1066,7 @@ class _PremiumCarHireStatusCard extends StatelessWidget {
               color: primary.withOpacity(.08),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(
-              Icons.car_rental_rounded,
-              color: primary,
-            ),
+            child: const Icon(Icons.car_rental_rounded, color: primary),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -1138,9 +1086,7 @@ class _PremiumCarHireStatusCard extends StatelessWidget {
                       ? 'Active and visible to travellers'
                       : 'Currently hidden from travellers',
                   style: theme.textTheme.bodySmall?.copyWith(
-                    color: enabled
-                        ? primary
-                        : const Color(0xFF727B77),
+                    color: enabled ? primary : const Color(0xFF727B77),
                     fontWeight: FontWeight.w700,
                   ),
                 ),
@@ -1181,9 +1127,7 @@ class _PremiumEmptyState extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: primary.withOpacity(.06),
-        ),
+        border: Border.all(color: primary.withOpacity(.06)),
       ),
       child: Column(
         children: [
@@ -1223,15 +1167,11 @@ class _PremiumEmptyState extends StatelessWidget {
             style: OutlinedButton.styleFrom(
               foregroundColor: primary,
               shape: const StadiumBorder(),
-              side: BorderSide(
-                color: primary.withOpacity(.26),
-              ),
+              side: BorderSide(color: primary.withOpacity(.26)),
             ),
             child: Text(
               actionLabel,
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
         ],
@@ -1263,26 +1203,18 @@ class _PremiumItemMenu extends StatelessWidget {
           onDelete();
         }
       },
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
-      ),
-      itemBuilder: (_) => const [
-        PopupMenuItem(
-          value: 'edit',
-          child: Text('Edit'),
-        ),
-        PopupMenuItem(
-          value: 'delete',
-          child: Text('Delete'),
-        ),
-      ],
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      itemBuilder:
+          (_) => const [
+            PopupMenuItem(value: 'edit', child: Text('Edit')),
+            PopupMenuItem(value: 'delete', child: Text('Delete')),
+          ],
       child: Container(
         width: 34,
         height: 34,
         decoration: BoxDecoration(
-          color: dark
-              ? Colors.white.withOpacity(.92)
-              : primary.withOpacity(.06),
+          color:
+              dark ? Colors.white.withOpacity(.92) : primary.withOpacity(.06),
           shape: BoxShape.circle,
         ),
         child: Icon(
@@ -1296,9 +1228,7 @@ class _PremiumItemMenu extends StatelessWidget {
 }
 
 class _MiniInfoPill extends StatelessWidget {
-  const _MiniInfoPill({
-    required this.text,
-  });
+  const _MiniInfoPill({required this.text});
 
   final String text;
 
@@ -1307,10 +1237,7 @@ class _MiniInfoPill extends StatelessWidget {
     const primary = Color(0xFF165B5D);
 
     return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: 9,
-        vertical: 6,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
       decoration: BoxDecoration(
         color: primary.withOpacity(.065),
         borderRadius: BorderRadius.circular(999),
@@ -1425,13 +1352,18 @@ class _TourEditorState extends State<_TourEditor> {
       );
       return;
     }
-    final nextDay = _itinerary.isEmpty
-        ? 1
-        : _itinerary.map((stop) => int.tryParse(stop.endDay.text) ?? 0)
-            .fold<int>(0, (a, b) => a > b ? a : b) + 1;
-    setState(() => _itinerary.add(_ItineraryStopDraft(
-      day: '$nextDay', endDay: '$nextDay',
-    )));
+    final nextDay =
+        _itinerary.isEmpty
+            ? 1
+            : _itinerary
+                    .map((stop) => int.tryParse(stop.endDay.text) ?? 0)
+                    .fold<int>(0, (a, b) => a > b ? a : b) +
+                1;
+    setState(
+      () => _itinerary.add(
+        _ItineraryStopDraft(day: '$nextDay', endDay: '$nextDay'),
+      ),
+    );
   }
 
   void _removeItineraryStop(int index) {
@@ -1475,7 +1407,10 @@ class _TourEditorState extends State<_TourEditor> {
   }
 
   Future<void> _pickGalleryImages() async {
-    final images = await _picker.pickMultiImage(imageQuality: 85, maxWidth: 2200);
+    final images = await _picker.pickMultiImage(
+      imageQuality: 85,
+      maxWidth: 2200,
+    );
     if (!mounted || images.isEmpty) return;
     setState(() {
       for (final image in images) {
@@ -1508,9 +1443,13 @@ class _TourEditorState extends State<_TourEditor> {
       return;
     }
     for (final stop in _itinerary) {
-      if (stop.title.text.trim().isEmpty || stop.description.text.trim().isEmpty ||
-          stop.day.text.trim().isEmpty || stop.endDay.text.trim().isEmpty) {
-        _message('Complete the day range, title and description for every itinerary entry.');
+      if (stop.title.text.trim().isEmpty ||
+          stop.description.text.trim().isEmpty ||
+          stop.day.text.trim().isEmpty ||
+          stop.endDay.text.trim().isEmpty) {
+        _message(
+          'Complete the day range, title and description for every itinerary entry.',
+        );
         return;
       }
     }
@@ -1519,7 +1458,11 @@ class _TourEditorState extends State<_TourEditor> {
     for (final stop in _itinerary) {
       final start = int.tryParse(stop.day.text.trim());
       final end = int.tryParse(stop.endDay.text.trim());
-      if (start == null || end == null || start < 1 || end < start || end > tourDays) {
+      if (start == null ||
+          end == null ||
+          start < 1 ||
+          end < start ||
+          end > tourDays) {
         _message('Check the itinerary day ranges against the tour duration.');
         return;
       }
@@ -1600,30 +1543,75 @@ class _TourEditorState extends State<_TourEditor> {
           onTap: _pickImage,
         ),
         const SizedBox(height: 16),
-        Text('TOUR PHOTO GALLERY', style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: const Color(0xFF165B5D))),
+        Text(
+          'TOUR PHOTO GALLERY',
+          style: Theme.of(context).textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFF165B5D),
+          ),
+        ),
         const SizedBox(height: 6),
-        const Text('Add up to three gallery photos for the tour details slider. Your main cover image stays separate.'),
+        const Text(
+          'Add up to three gallery photos for the tour details slider. Your main cover image stays separate.',
+        ),
         const SizedBox(height: 10),
-        SizedBox(height: 106, child: ListView(scrollDirection: Axis.horizontal, children: [
-          for (var i = 0; i < _galleryPaths.length; i++) Padding(
-            padding: const EdgeInsets.only(right: 9),
-            child: Stack(children: [
-              ClipRRect(borderRadius: BorderRadius.circular(14), child: Image.file(File(_galleryPaths[i]), width: 122, height: 100, fit: BoxFit.cover)),
-              Positioned(right: 2, top: 2, child: IconButton.filledTonal(
-                onPressed: () => setState(() => _galleryPaths.removeAt(i)),
-                icon: const Icon(Icons.close_rounded, size: 17),
-              )),
-            ]),
+        SizedBox(
+          height: 106,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            children: [
+              for (var i = 0; i < _galleryPaths.length; i++)
+                Padding(
+                  padding: const EdgeInsets.only(right: 9),
+                  child: Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(14),
+                        child: Image.file(
+                          File(_galleryPaths[i]),
+                          width: 122,
+                          height: 100,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                      Positioned(
+                        right: 2,
+                        top: 2,
+                        child: IconButton.filledTonal(
+                          onPressed:
+                              () => setState(() => _galleryPaths.removeAt(i)),
+                          icon: const Icon(Icons.close_rounded, size: 17),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              if (_galleryPaths.length < 3)
+                InkWell(
+                  onTap: _pickGalleryImages,
+                  child: Container(
+                    width: 122,
+                    height: 100,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF165B5D).withOpacity(.07),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(
+                        color: const Color(0xFF165B5D).withOpacity(.2),
+                      ),
+                    ),
+                    child: const Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(Icons.add_photo_alternate_outlined),
+                        SizedBox(height: 5),
+                        Text('Add photos'),
+                      ],
+                    ),
+                  ),
+                ),
+            ],
           ),
-          if (_galleryPaths.length < 3) InkWell(
-            onTap: _pickGalleryImages,
-            child: Container(width: 122, height: 100, decoration: BoxDecoration(
-              color: const Color(0xFF165B5D).withOpacity(.07), borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: const Color(0xFF165B5D).withOpacity(.2))),
-              child: const Column(mainAxisAlignment: MainAxisAlignment.center, children: [Icon(Icons.add_photo_alternate_outlined), SizedBox(height: 5), Text('Add photos')]),
-            ),
-          ),
-        ])),
+        ),
         const SizedBox(height: 14),
         TextFormField(
           controller: _name,
@@ -1722,13 +1710,18 @@ class _TourEditorState extends State<_TourEditor> {
         ),
         const SizedBox(height: 14),
         _CountriesCoveredPicker(
-          availableCountries: {
-            'Uganda', 'Rwanda', 'Kenya', 'Tanzania',
-            ...widget.catalog.destinations
-                .map((item) => item.country?.trim() ?? '')
-                .where((name) => name.isNotEmpty),
-            ..._countriesCovered,
-          }.toList()..sort(),
+          availableCountries:
+              {
+                  'Uganda',
+                  'Rwanda',
+                  'Kenya',
+                  'Tanzania',
+                  ...widget.catalog.destinations
+                      .map((item) => item.country?.trim() ?? '')
+                      .where((name) => name.isNotEmpty),
+                  ..._countriesCovered,
+                }.toList()
+                ..sort(),
           selectedCountries: _countriesCovered,
           onChanged: () => setState(() {}),
         ),
@@ -1942,11 +1935,15 @@ class _PackageItemsEditor extends StatelessWidget {
 }
 
 class _ItineraryStopDraft {
-  _ItineraryStopDraft({String? day, String? endDay, String? title, String? description})
-      : day = TextEditingController(text: day),
-        endDay = TextEditingController(text: endDay),
-        title = TextEditingController(text: title),
-        description = TextEditingController(text: description);
+  _ItineraryStopDraft({
+    String? day,
+    String? endDay,
+    String? title,
+    String? description,
+  }) : day = TextEditingController(text: day),
+       endDay = TextEditingController(text: endDay),
+       title = TextEditingController(text: title),
+       description = TextEditingController(text: description);
 
   factory _ItineraryStopDraft.fromStop(TourItineraryStop stop) =>
       _ItineraryStopDraft(
@@ -2073,81 +2070,96 @@ class _ItineraryBuilderState extends State<_ItineraryBuilder> {
               children: [
                 InkWell(
                   borderRadius: BorderRadius.circular(12),
-                  onTap: () => setState(() {
-                    final stop = widget.stops[index];
-                    if (!_expanded.add(stop)) _expanded.remove(stop);
-                  }),
+                  onTap:
+                      () => setState(() {
+                        final stop = widget.stops[index];
+                        if (!_expanded.add(stop)) _expanded.remove(stop);
+                      }),
                   child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 7,
-                      ),
-                      decoration: BoxDecoration(
-                        color: colors.primary,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Text(
-                        _dayRangeLabel(widget.stops[index], index),
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: colors.onPrimary,
-                          fontWeight: FontWeight.w900,
-                          letterSpacing: .8,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 11,
+                          vertical: 7,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colors.primary,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          _dayRangeLabel(widget.stops[index], index),
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: colors.onPrimary,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: .8,
+                          ),
                         ),
                       ),
-                    ),
-                    const Spacer(),
-                    Icon(_expanded.contains(widget.stops[index])
-                        ? Icons.keyboard_arrow_up_rounded
-                        : Icons.keyboard_arrow_down_rounded),
-                    IconButton(
-                      tooltip: 'Remove day ${index + 1}',
-                      onPressed: () => widget.onRemove(index),
-                      icon: const Icon(Icons.delete_outline_rounded),
-                    ),
-                  ],
-                ),
+                      const Spacer(),
+                      Icon(
+                        _expanded.contains(widget.stops[index])
+                            ? Icons.keyboard_arrow_up_rounded
+                            : Icons.keyboard_arrow_down_rounded,
+                      ),
+                      IconButton(
+                        tooltip: 'Remove day ${index + 1}',
+                        onPressed: () => widget.onRemove(index),
+                        icon: const Icon(Icons.delete_outline_rounded),
+                      ),
+                    ],
+                  ),
                 ),
                 if (_expanded.contains(widget.stops[index])) ...[
-                const SizedBox(height: 8),
-                Row(children: [
-                  Expanded(child: TextFormField(
-                    controller: widget.stops[index].day,
-                    keyboardType: TextInputType.number,
-                    validator: _required,
-                    decoration: const InputDecoration(labelText: 'From day', hintText: '3'),
-                  )),
-                  const SizedBox(width: 12),
-                  Expanded(child: TextFormField(
-                    controller: widget.stops[index].endDay,
-                    keyboardType: TextInputType.number,
-                    validator: _required,
-                    decoration: const InputDecoration(labelText: 'To day', hintText: '4'),
-                  )),
-                ]),
-                const SizedBox(height: 12),
-                TextFormField(
-                  controller: widget.stops[index].title,
-                  validator: _required,
-                  maxLength: 160,
-                  decoration: const InputDecoration(
-                    labelText: 'Day title',
-                    hintText: 'Arrival and forest briefing',
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: TextFormField(
+                          controller: widget.stops[index].day,
+                          keyboardType: TextInputType.number,
+                          validator: _required,
+                          decoration: const InputDecoration(
+                            labelText: 'From day',
+                            hintText: '3',
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: TextFormField(
+                          controller: widget.stops[index].endDay,
+                          keyboardType: TextInputType.number,
+                          validator: _required,
+                          decoration: const InputDecoration(
+                            labelText: 'To day',
+                            hintText: '4',
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 10),
-                TextFormField(
-                  controller: widget.stops[index].description,
-                  validator: _required,
-                  minLines: 3,
-                  maxLines: 6,
-                  maxLength: 2000,
-                  decoration: const InputDecoration(
-                    labelText: 'What happens this day?',
-                    alignLabelWithHint: true,
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: widget.stops[index].title,
+                    validator: _required,
+                    maxLength: 160,
+                    decoration: const InputDecoration(
+                      labelText: 'Day title',
+                      hintText: 'Arrival and forest briefing',
+                    ),
                   ),
-                ),
+                  const SizedBox(height: 10),
+                  TextFormField(
+                    controller: widget.stops[index].description,
+                    validator: _required,
+                    minLines: 3,
+                    maxLines: 6,
+                    maxLength: 2000,
+                    decoration: const InputDecoration(
+                      labelText: 'What happens this day?',
+                      alignLabelWithHint: true,
+                    ),
+                  ),
                 ],
               ],
             ),
@@ -2159,7 +2171,9 @@ class _ItineraryBuilderState extends State<_ItineraryBuilder> {
           child: FilledButton.icon(
             onPressed: widget.onAdd,
             icon: const Icon(Icons.add_rounded, size: 20),
-            label: Text(widget.stops.isEmpty ? 'Add first day' : 'Add next day'),
+            label: Text(
+              widget.stops.isEmpty ? 'Add first day' : 'Add next day',
+            ),
             style: FilledButton.styleFrom(
               backgroundColor: const Color(0xFF165B5D),
               foregroundColor: Colors.white,
@@ -2512,7 +2526,6 @@ class _SelectionField extends StatelessWidget {
   }
 }
 
-
 class _SearchableDestinationField extends StatefulWidget {
   const _SearchableDestinationField({
     required this.items,
@@ -2555,11 +2568,12 @@ class _SearchableDestinationFieldState
     return widget.items
         .where((item) => !widget.selectedIds.contains(item.id))
         .where((item) {
-          final searchable = [
-            item.name,
-            item.location ?? '',
-            item.country ?? '',
-          ].join(' ').toLowerCase();
+          final searchable =
+              [
+                item.name,
+                item.location ?? '',
+                item.country ?? '',
+              ].join(' ').toLowerCase();
           return searchable.contains(query);
         })
         .take(8)
@@ -2606,16 +2620,17 @@ class _SearchableDestinationFieldState
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: selected.map((item) {
-              final country = item.country?.trim() ?? '';
-              return InputChip(
-                label: Text(
-                  country.isEmpty ? item.name : '${item.name} • $country',
-                ),
-                onDeleted: () => _remove(item.id),
-                deleteIcon: const Icon(Icons.close_rounded, size: 17),
-              );
-            }).toList(),
+            children:
+                selected.map((item) {
+                  final country = item.country?.trim() ?? '';
+                  return InputChip(
+                    label: Text(
+                      country.isEmpty ? item.name : '${item.name} • $country',
+                    ),
+                    onDeleted: () => _remove(item.id),
+                    deleteIcon: const Icon(Icons.close_rounded, size: 17),
+                  );
+                }).toList(),
           ),
           const SizedBox(height: 12),
         ],
@@ -2627,16 +2642,17 @@ class _SearchableDestinationFieldState
           decoration: InputDecoration(
             hintText: 'Search destination, e.g. Bwi or Serengeti',
             prefixIcon: const Icon(Icons.search_rounded),
-            suffixIcon: _query.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Clear',
-                    onPressed: () {
-                      _search.clear();
-                      setState(() => _query = '');
-                    },
-                    icon: const Icon(Icons.close_rounded),
-                  ),
+            suffixIcon:
+                _query.isEmpty
+                    ? null
+                    : IconButton(
+                      tooltip: 'Clear',
+                      onPressed: () {
+                        _search.clear();
+                        setState(() => _query = '');
+                      },
+                      icon: const Icon(Icons.close_rounded),
+                    ),
           ),
         ),
 
@@ -2655,8 +2671,9 @@ class _SearchableDestinationFieldState
               width: double.infinity,
               padding: const EdgeInsets.all(14),
               decoration: BoxDecoration(
-                color: theme.colorScheme.surfaceContainerHighest
-                    .withOpacity(.45),
+                color: theme.colorScheme.surfaceContainerHighest.withOpacity(
+                  .45,
+                ),
                 borderRadius: BorderRadius.circular(16),
               ),
               child: const Text('No matching destinations found.'),
@@ -2673,10 +2690,11 @@ class _SearchableDestinationFieldState
                 shrinkWrap: true,
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 itemCount: matches.length,
-                separatorBuilder: (_, __) => Divider(
-                  height: 1,
-                  color: theme.colorScheme.outlineVariant,
-                ),
+                separatorBuilder:
+                    (_, __) => Divider(
+                      height: 1,
+                      color: theme.colorScheme.outlineVariant,
+                    ),
                 itemBuilder: (context, index) {
                   final item = matches[index];
                   final country = item.country?.trim() ?? '';
@@ -2723,8 +2741,11 @@ class _SearchableDestinationFieldState
 }
 
 class _CountriesCoveredPicker extends StatelessWidget {
-  const _CountriesCoveredPicker({required this.availableCountries,
-    required this.selectedCountries, required this.onChanged});
+  const _CountriesCoveredPicker({
+    required this.availableCountries,
+    required this.selectedCountries,
+    required this.onChanged,
+  });
 
   final List<String> availableCountries;
   final Set<String> selectedCountries;
@@ -2739,24 +2760,43 @@ class _CountriesCoveredPicker extends StatelessWidget {
       borderRadius: BorderRadius.circular(18),
       border: Border.all(color: const Color(0xFF165B5D).withOpacity(.16)),
     ),
-    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Countries Covered', style: TextStyle(
-        fontSize: 16, fontWeight: FontWeight.w800, color: Color(0xFF165B5D))),
-      const SizedBox(height: 5),
-      const Text('Choose every country included in this safari.'),
-      const SizedBox(height: 12),
-      Wrap(spacing: 8, runSpacing: 8, children: availableCountries.map((country) =>
-        FilterChip(
-          label: Text(country),
-          selected: selectedCountries.contains(country),
-          onSelected: (selected) {
-            if (selected) { selectedCountries.add(country); }
-            else { selectedCountries.remove(country); }
-            onChanged();
-          },
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const Text(
+          'Countries Covered',
+          style: TextStyle(
+            fontSize: 16,
+            fontWeight: FontWeight.w800,
+            color: Color(0xFF165B5D),
+          ),
         ),
-      ).toList()),
-    ]),
+        const SizedBox(height: 5),
+        const Text('Choose every country included in this safari.'),
+        const SizedBox(height: 12),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children:
+              availableCountries
+                  .map(
+                    (country) => FilterChip(
+                      label: Text(country),
+                      selected: selectedCountries.contains(country),
+                      onSelected: (selected) {
+                        if (selected) {
+                          selectedCountries.add(country);
+                        } else {
+                          selectedCountries.remove(country);
+                        }
+                        onChanged();
+                      },
+                    ),
+                  )
+                  .toList(),
+        ),
+      ],
+    ),
   );
 }
 
@@ -2771,13 +2811,14 @@ class _CountriesCoveredSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final countries = destinations
-        .where((item) => selectedIds.contains(item.id))
-        .map((item) => item.country?.trim() ?? '')
-        .where((country) => country.isNotEmpty)
-        .toSet()
-        .toList()
-      ..sort();
+    final countries =
+        destinations
+            .where((item) => selectedIds.contains(item.id))
+            .map((item) => item.country?.trim() ?? '')
+            .where((country) => country.isNotEmpty)
+            .toSet()
+            .toList()
+          ..sort();
 
     if (countries.isEmpty) {
       return const SizedBox.shrink();
@@ -2791,9 +2832,7 @@ class _CountriesCoveredSummary extends StatelessWidget {
       decoration: BoxDecoration(
         color: const Color(0xFF165B5D).withOpacity(.07),
         borderRadius: BorderRadius.circular(19),
-        border: Border.all(
-          color: const Color(0xFF165B5D).withOpacity(.12),
-        ),
+        border: Border.all(color: const Color(0xFF165B5D).withOpacity(.12)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -2811,36 +2850,32 @@ class _CountriesCoveredSummary extends StatelessWidget {
           Wrap(
             spacing: 7,
             runSpacing: 7,
-            children: countries.map((country) {
-              return Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 11,
-                  vertical: 7,
-                ),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(999),
-                ),
-                child: Text(
-                  country,
-                  style: const TextStyle(
-                    color: Color(0xFF165B5D),
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              );
-            }).toList(),
+            children:
+                countries.map((country) {
+                  return Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 11,
+                      vertical: 7,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(999),
+                    ),
+                    child: Text(
+                      country,
+                      style: const TextStyle(
+                        color: Color(0xFF165B5D),
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  );
+                }).toList(),
           ),
           const SizedBox(height: 9),
           Text(
-            count == 1
-                ? 'Single-country safari'
-                : '$count-country safari',
+            count == 1 ? 'Single-country safari' : '$count-country safari',
             style: TextStyle(
-              color: Theme.of(context)
-                  .colorScheme
-                  .onSurface
-                  .withOpacity(.62),
+              color: Theme.of(context).colorScheme.onSurface.withOpacity(.62),
               fontSize: 12,
               fontWeight: FontWeight.w700,
             ),
@@ -2850,7 +2885,6 @@ class _CountriesCoveredSummary extends StatelessWidget {
     );
   }
 }
-
 
 class _TourMoodSelectionField extends StatelessWidget {
   const _TourMoodSelectionField({

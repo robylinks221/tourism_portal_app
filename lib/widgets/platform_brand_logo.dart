@@ -22,16 +22,32 @@ class PlatformBrandLogo extends StatelessWidget {
             color: Colors.white,
             shape: BoxShape.circle,
             border: Border.all(color: Colors.white, width: 2),
-            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: .12), blurRadius: 10, offset: const Offset(0, 3))],
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: .12),
+                blurRadius: 10,
+                offset: const Offset(0, 3),
+              ),
+            ],
           ),
           child: ClipOval(
-            child: url.isEmpty
-                ? Icon(Icons.landscape_rounded, color: const Color(0xFF165B5D), size: size * .48)
-                : Image.network(
-                    url,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => Icon(Icons.landscape_rounded, color: const Color(0xFF165B5D), size: size * .48),
-                  ),
+            child:
+                url.isEmpty
+                    ? Icon(
+                      Icons.landscape_rounded,
+                      color: const Color(0xFF165B5D),
+                      size: size * .48,
+                    )
+                    : Image.network(
+                      url,
+                      fit: BoxFit.contain,
+                      errorBuilder:
+                          (_, __, ___) => Icon(
+                            Icons.landscape_rounded,
+                            color: const Color(0xFF165B5D),
+                            size: size * .48,
+                          ),
+                    ),
           ),
         );
       },

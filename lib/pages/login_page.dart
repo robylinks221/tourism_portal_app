@@ -1,9 +1,9 @@
 import '../widgets/platform_brand_logo.dart';
 import 'package:flutter/material.dart';
+import '../services/community_service.dart';
 
 import '../services/api_exception.dart';
 import '../services/auth_service.dart';
-import '../services/community_service.dart';
 import '../theme/field_guide_theme.dart';
 import 'tourist_home_page.dart';
 
@@ -17,10 +17,10 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
 
+  late final Future<List<LoginCommunityAvatar>> _communityAvatars;
+
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
-
-  late final Future<List<LoginCommunityAvatar>> _communityAvatars;
 
   bool _hidePassword = true;
   bool _isSubmitting = false;
@@ -176,7 +176,7 @@ class _LoginPageState extends State<LoginPage> {
     return Container(
       width: double.infinity,
       color: _primary,
-      padding: const EdgeInsets.fromLTRB(22, 10, 22, 32),
+      padding: const EdgeInsets.fromLTRB(22, 8, 22, 44),
       child: Column(
         children: [
           Row(
@@ -185,9 +185,7 @@ class _LoginPageState extends State<LoginPage> {
                 color: Colors.white.withOpacity(.10),
                 shape: const CircleBorder(),
                 child: IconButton(
-                  onPressed: () {
-                    Navigator.maybePop(context);
-                  },
+                  onPressed: () => Navigator.maybePop(context),
                   icon: const Icon(Icons.arrow_back_rounded),
                   color: Colors.white,
                   iconSize: 20,
@@ -196,11 +194,9 @@ class _LoginPageState extends State<LoginPage> {
               const Spacer(),
             ],
           ),
-
-          const SizedBox(height: 26),
-
+          const SizedBox(height: 18),
           const PlatformBrandLogo(size: 86),
-          const SizedBox(height: 14),
+          const SizedBox(height: 27),
           const Text(
             'Explore East Africa',
             textAlign: TextAlign.center,
@@ -211,46 +207,25 @@ class _LoginPageState extends State<LoginPage> {
               letterSpacing: -0.8,
             ),
           ),
-
-          const SizedBox(height: 8),
-
-          Text(
+          const SizedBox(height: 12),
+          const Text(
             'Discover. Connect. Experience.',
             textAlign: TextAlign.center,
             style: TextStyle(
-              color: Colors.white.withOpacity(.78),
+              color: Color(0xFFBFE4DB),
               fontSize: 14,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               letterSpacing: .1,
             ),
           ),
-
-          const SizedBox(height: 28),
-
+          const SizedBox(height: 34),
           FutureBuilder<List<LoginCommunityAvatar>>(
             future: _communityAvatars,
-            builder: (context, snapshot) {
-              return Column(
-                children: [
-                  _LoginAvatarCluster(
-                    avatars: snapshot.data ?? const [],
-                    loading: snapshot.connectionState != ConnectionState.done,
-                  ),
-
-                  const SizedBox(height: 14),
-
-                  Text(
-                    'Meet travellers, guides and local experts',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      color: Colors.white.withOpacity(.78),
-                      fontSize: 13,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
-              );
-            },
+            builder:
+                (context, snapshot) => _LoginAvatarCluster(
+                  avatars: snapshot.data ?? const [],
+                  loading: snapshot.connectionState != ConnectionState.done,
+                ),
           ),
         ],
       ),
@@ -267,40 +242,17 @@ class _LoginPageState extends State<LoginPage> {
       decoration: const BoxDecoration(
         color: _background,
         borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(36),
-          topRight: Radius.circular(36),
+          topLeft: Radius.circular(42),
+          topRight: Radius.circular(42),
         ),
       ),
-      padding: const EdgeInsets.fromLTRB(24, 30, 24, 42),
+      padding: const EdgeInsets.fromLTRB(24, 46, 24, 42),
       child: Form(
         key: _formKey,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Welcome Back',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: FieldGuidePalette.ink,
-                fontSize: 26,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -.5,
-              ),
-            ),
-
-            const SizedBox(height: 7),
-
-            const Text(
-              'Sign in to continue exploring',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                color: FieldGuidePalette.mutedText,
-                fontSize: 14,
-                fontWeight: FontWeight.w400,
-              ),
-            ),
-
-            const SizedBox(height: 28),
+            const SizedBox(height: 4),
 
             // ==================================================
             // EMAIL
@@ -456,14 +408,27 @@ class _LoginPageState extends State<LoginPage> {
             // PREMIUM SIGN IN BUTTON
             // SAME DESIGN AS CREATE ACCOUNT BUTTON
             // ==================================================
-            _SignInButton(loading: _isSubmitting, onPressed: _submitLogin),
+            Center(
+              child: FractionallySizedBox(
+                widthFactor: .78,
+                child: _SignInButton(
+                  loading: _isSubmitting,
+                  onPressed: _submitLogin,
+                ),
+              ),
+            ),
 
             const SizedBox(height: 20),
 
             // ==================================================
             // GUEST
             // ==================================================
-            _buildGuestButton(),
+            Center(
+              child: FractionallySizedBox(
+                widthFactor: .68,
+                child: _buildGuestButton(),
+              ),
+            ),
 
             const SizedBox(height: 26),
 
@@ -485,52 +450,50 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget _buildGuestButton() {
     return Material(
-      color: FieldGuidePalette.surface,
-      borderRadius: BorderRadius.circular(18),
+      color: Colors.transparent,
+      borderRadius: BorderRadius.circular(100),
       child: InkWell(
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(100),
         onTap: _isSubmitting ? null : _continueAsGuest,
         child: Container(
-          constraints: const BoxConstraints(minHeight: 72),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          height: 52,
+          padding: const EdgeInsets.fromLTRB(16, 4, 5, 4),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: FieldGuidePalette.border),
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(color: _primary, width: 1.5),
           ),
-          child: const Row(
+          child: Row(
             children: [
-              _GuestIcon(),
-
-              SizedBox(width: 13),
-
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Text(
-                      'Continue as Guest',
+              const Expanded(
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'CONTINUE AS GUEST',
+                      maxLines: 1,
                       style: TextStyle(
-                        color: FieldGuidePalette.ink,
-                        fontSize: 14,
+                        color: _primary,
+                        fontSize: 12,
                         fontWeight: FontWeight.w800,
+                        letterSpacing: 1.0,
                       ),
                     ),
-
-                    SizedBox(height: 3),
-
-                    Text(
-                      'Explore first, create an account later',
-                      style: TextStyle(
-                        color: FieldGuidePalette.mutedText,
-                        fontSize: 11.5,
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
               ),
-
-              Icon(Icons.arrow_forward_rounded, color: _primary, size: 22),
+              Container(
+                width: 42,
+                height: 42,
+                decoration: const BoxDecoration(
+                  color: _primary,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.arrow_forward_rounded,
+                  color: Colors.white,
+                  size: 21,
+                ),
+              ),
             ],
           ),
         ),
@@ -560,7 +523,7 @@ class _LoginPageState extends State<LoginPage> {
             Navigator.pushReplacementNamed(context, '/register');
           },
           child: const Text(
-            'Create Account',
+            'Create One.',
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w900),
           ),
         ),
@@ -762,6 +725,7 @@ class _GuestIcon extends StatelessWidget {
 // LOGIN AVATAR CLUSTER
 // ================================================================
 
+// Premium overlapping explorer portraits: the outer circles stay fully visible.
 class _LoginAvatarCluster extends StatelessWidget {
   const _LoginAvatarCluster({required this.avatars, required this.loading});
 
@@ -769,33 +733,43 @@ class _LoginAvatarCluster extends StatelessWidget {
   final bool loading;
 
   static const _fallbackColors = [
-    FieldGuidePalette.primary,
-    FieldGuidePalette.secondary,
-    FieldGuidePalette.lake,
-    Color(0xFF706477),
+    Color(0xFF527A72),
+    Color(0xFFB98A54),
+    Color(0xFF37686A),
+    Color(0xFF7D776C),
   ];
 
   @override
   Widget build(BuildContext context) {
+    Widget portrait(int index, double left, double size, double top) {
+      return Positioned(
+        left: left,
+        top: top,
+        child: _LoginAvatar(
+          profile: index < avatars.length ? avatars[index] : null,
+          background: _fallbackColors[index],
+          loading: loading,
+          size: size,
+        ),
+      );
+    }
+
     return Semantics(
       image: true,
-      label: 'Profile photos of newly joined guides and tourists',
+      label: 'Four latest Tourist Guide community members',
       child: Center(
         child: SizedBox(
-          width: 166,
-          height: 60,
+          width: 226,
+          height: 100,
           child: ExcludeSemantics(
             child: Stack(
+              clipBehavior: Clip.none,
               children: [
-                for (var index = 0; index < 4; index++)
-                  Positioned(
-                    left: index * 36,
-                    child: _LoginAvatar(
-                      profile: index < avatars.length ? avatars[index] : null,
-                      background: _fallbackColors[index],
-                      loading: loading,
-                    ),
-                  ),
+                // Outer portraits sit behind the larger middle portraits.
+                portrait(0, 2, 65, 19),
+                portrait(3, 159, 65, 19),
+                portrait(1, 42, 79, 11),
+                portrait(2, 93, 92, 4),
               ],
             ),
           ),
@@ -814,48 +788,49 @@ class _LoginAvatar extends StatelessWidget {
     required this.profile,
     required this.background,
     required this.loading,
+    required this.size,
   });
 
   final LoginCommunityAvatar? profile;
   final Color background;
   final bool loading;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
     final fallback = Container(
-      color: background.withOpacity(loading ? .45 : 1),
+      color: background.withOpacity(loading ? .55 : 1),
       alignment: Alignment.center,
       child:
           profile == null
-              ? const Icon(
+              ? Icon(
                 Icons.person_rounded,
                 color: Colors.white70,
-                size: 27,
+                size: size * .45,
               )
               : Text(
                 _initials(profile!.name),
-                style: const TextStyle(
+                style: TextStyle(
                   color: Colors.white,
-                  fontSize: 15,
+                  fontSize: size * .23,
                   fontWeight: FontWeight.w800,
                 ),
               ),
     );
-
     final photoUrl = profile?.profilePhotoUrl ?? '';
-
     return Container(
-      width: 60,
-      height: 60,
+      width: size,
+      height: size,
       padding: const EdgeInsets.all(3),
       decoration: BoxDecoration(
-        color: FieldGuidePalette.background,
+        color: Colors.white,
         shape: BoxShape.circle,
+        border: Border.all(color: const Color(0xFFF4EEE1), width: 1),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(.15),
+            color: Colors.black.withOpacity(.20),
             blurRadius: 9,
-            offset: const Offset(0, 4),
+            offset: const Offset(0, 3),
           ),
         ],
       ),

@@ -78,120 +78,134 @@ class _AdminManageUsersPageState extends State<AdminManageUsersPage> {
           ),
         ],
       ),
-      body: _loading
-          ? const Center(child: CircularProgressIndicator(color: _primary))
-          : _error != null
+      body:
+          _loading
+              ? const Center(child: CircularProgressIndicator(color: _primary))
+              : _error != null
               ? Center(
-                  child: Padding(
-                    padding: const EdgeInsets.all(24),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(Icons.error_outline, color: _orange, size: 40),
-                        const SizedBox(height: 12),
-                        Text(_error!, textAlign: TextAlign.center),
-                        const SizedBox(height: 16),
-                        FilledButton(onPressed: _load, child: const Text('Retry')),
-                      ],
-                    ),
-                  ),
-                )
-              : RefreshIndicator(
-                  onRefresh: _load,
-                  child: ListView(
-                    padding: const EdgeInsets.all(18),
+                child: Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Text(
-                        'Account administration',
-                        style: TextStyle(
-                          fontSize: 21,
-                          fontWeight: FontWeight.w800,
-                          color: _primary,
-                        ),
-                      ),
-                      const SizedBox(height: 6),
-                      const Text(
-                        'Connected to the existing Tourism Portal API.',
-                        style: TextStyle(color: Color(0xFF718082)),
-                      ),
-                      const SizedBox(height: 18),
-                      Card(
-                        color: Colors.white,
-                        elevation: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.all(18),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              const Text(
-                                'Signed-in administrator',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                  fontSize: 16,
-                                  color: _primary,
-                                ),
-                              ),
-                              const SizedBox(height: 14),
-                              _field('Name', _user?.name ?? ''),
-                              _field('Email', _user?.email ?? ''),
-                              _field('Role', _user?.role ?? ''),
-                              _field('User ID', '${_user?.id ?? ''}'),
-                              if (_profile != null) ...[
-                                const Divider(height: 24),
-                                const Text(
-                                  'Available profile details',
-                                  style: TextStyle(fontWeight: FontWeight.w700),
-                                ),
-                                const SizedBox(height: 8),
-                                for (final key in ['full_name', 'phone', 'country'])
-                                  if ((_profile![key]?.toString() ?? '').isNotEmpty)
-                                    _field(key.replaceAll('_', ' '), '${_profile![key]}'),
-                              ],
-                            ],
-                          ),
-                        ),
-                      ),
+                      const Icon(Icons.error_outline, color: _orange, size: 40),
+                      const SizedBox(height: 12),
+                      Text(_error!, textAlign: TextAlign.center),
                       const SizedBox(height: 16),
-                      Container(
-                        padding: const EdgeInsets.all(18),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: _primary.withValues(alpha: .12)),
-                        ),
-                        child: const Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Icon(Icons.info_outline, color: _orange),
-                                SizedBox(width: 9),
-                                Expanded(
-                                  child: Text(
-                                    'All-user management',
-                                    style: TextStyle(
-                                      fontWeight: FontWeight.w800,
-                                      color: _primary,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            SizedBox(height: 9),
-                            Text(
-                              'The current API documentation provides authenticated user '
-                              'and profile endpoints, but no administrator endpoint for '
-                              'listing, searching, editing or suspending all registered '
-                              'accounts. Those actions are intentionally unavailable '
-                              'until a supported endpoint exists.',
-                              style: TextStyle(height: 1.5),
-                            ),
-                          ],
-                        ),
+                      FilledButton(
+                        onPressed: _load,
+                        child: const Text('Retry'),
                       ),
                     ],
                   ),
                 ),
+              )
+              : RefreshIndicator(
+                onRefresh: _load,
+                child: ListView(
+                  padding: const EdgeInsets.all(18),
+                  children: [
+                    const Text(
+                      'Account administration',
+                      style: TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.w800,
+                        color: _primary,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    const Text(
+                      'Connected to the existing Tourism Portal API.',
+                      style: TextStyle(color: Color(0xFF718082)),
+                    ),
+                    const SizedBox(height: 18),
+                    Card(
+                      color: Colors.white,
+                      elevation: 0,
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const Text(
+                              'Signed-in administrator',
+                              style: TextStyle(
+                                fontWeight: FontWeight.w800,
+                                fontSize: 16,
+                                color: _primary,
+                              ),
+                            ),
+                            const SizedBox(height: 14),
+                            _field('Name', _user?.name ?? ''),
+                            _field('Email', _user?.email ?? ''),
+                            _field('Role', _user?.role ?? ''),
+                            _field('User ID', '${_user?.id ?? ''}'),
+                            if (_profile != null) ...[
+                              const Divider(height: 24),
+                              const Text(
+                                'Available profile details',
+                                style: TextStyle(fontWeight: FontWeight.w700),
+                              ),
+                              const SizedBox(height: 8),
+                              for (final key in [
+                                'full_name',
+                                'phone',
+                                'country',
+                              ])
+                                if ((_profile![key]?.toString() ?? '')
+                                    .isNotEmpty)
+                                  _field(
+                                    key.replaceAll('_', ' '),
+                                    '${_profile![key]}',
+                                  ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Container(
+                      padding: const EdgeInsets.all(18),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: _primary.withValues(alpha: .12),
+                        ),
+                      ),
+                      child: const Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              Icon(Icons.info_outline, color: _orange),
+                              SizedBox(width: 9),
+                              Expanded(
+                                child: Text(
+                                  'All-user management',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w800,
+                                    color: _primary,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: 9),
+                          Text(
+                            'The current API documentation provides authenticated user '
+                            'and profile endpoints, but no administrator endpoint for '
+                            'listing, searching, editing or suspending all registered '
+                            'accounts. Those actions are intentionally unavailable '
+                            'until a supported endpoint exists.',
+                            style: TextStyle(height: 1.5),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
     );
   }
 
@@ -203,7 +217,10 @@ class _AdminManageUsersPageState extends State<AdminManageUsersPage> {
         children: [
           SizedBox(
             width: 90,
-            child: Text(label, style: const TextStyle(color: Color(0xFF718082))),
+            child: Text(
+              label,
+              style: const TextStyle(color: Color(0xFF718082)),
+            ),
           ),
           Expanded(
             child: Text(

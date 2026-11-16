@@ -43,13 +43,18 @@ class _AdminPlatformUsersPageState extends State<AdminPlatformUsersPage> {
       }
       final base = await auth.resolveBaseUrl();
       final token = await auth.requireToken();
-      final uri = Uri.parse('$base/admin/platform-users').replace(
-        queryParameters: {'page': '$page'},
-      );
-      final response = await http.get(uri, headers: {
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-      }).timeout(const Duration(seconds: 25));
+      final uri = Uri.parse(
+        '$base/admin/platform-users',
+      ).replace(queryParameters: {'page': '$page'});
+      final response = await http
+          .get(
+            uri,
+            headers: {
+              'Authorization': 'Bearer $token',
+              'Accept': 'application/json',
+            },
+          )
+          .timeout(const Duration(seconds: 25));
 
       dynamic decoded;
       try {
@@ -58,18 +63,20 @@ class _AdminPlatformUsersPageState extends State<AdminPlatformUsersPage> {
         throw Exception('The API returned an unreadable response.');
       }
       if (response.statusCode < 200 || response.statusCode >= 300) {
-        final message = decoded is Map
-            ? (decoded['message'] ?? 'Unable to load users').toString()
-            : 'Unable to load users';
+        final message =
+            decoded is Map
+                ? (decoded['message'] ?? 'Unable to load users').toString()
+                : 'Unable to load users';
         throw Exception('$message (HTTP ${response.statusCode})');
       }
       if (decoded is! Map || decoded['data'] is! List) {
         throw Exception('The API returned an unexpected users format.');
       }
-      final rows = (decoded['data'] as List)
-          .whereType<Map>()
-          .map((row) => Map<String, dynamic>.from(row))
-          .toList();
+      final rows =
+          (decoded['data'] as List)
+              .whereType<Map>()
+              .map((row) => Map<String, dynamic>.from(row))
+              .toList();
       if (!mounted) return;
       setState(() {
         _users = rows;
@@ -89,14 +96,16 @@ class _AdminPlatformUsersPageState extends State<AdminPlatformUsersPage> {
 
   @override
   Widget build(BuildContext context) {
-    final filtered = _users.where((user) {
-      final text = [
-        user['name'],
-        user['email'],
-        user['role'],
-      ].join(' ').toLowerCase();
-      return text.contains(_search.toLowerCase());
-    }).toList();
+    final filtered =
+        _users.where((user) {
+          final text =
+              [
+                user['name'],
+                user['email'],
+                user['role'],
+              ].join(' ').toLowerCase();
+          return text.contains(_search.toLowerCase());
+        }).toList();
 
     return Scaffold(
       backgroundColor: _background,
@@ -115,111 +124,132 @@ class _AdminPlatformUsersPageState extends State<AdminPlatformUsersPage> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 800),
-          child: _loading
-              ? const Center(child: CircularProgressIndicator(color: _primary))
-              : _error != null
+          child:
+              _loading
+                  ? const Center(
+                    child: CircularProgressIndicator(color: _primary),
+                  )
+                  : _error != null
                   ? Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(22),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const Icon(Icons.error_outline, color: _accent, size: 42),
-                            const SizedBox(height: 12),
-                            Text(_error!, textAlign: TextAlign.center),
-                            const SizedBox(height: 14),
-                            FilledButton(
-                              onPressed: () => _load(_page),
-                              child: const Text('Try again'),
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : RefreshIndicator(
-                      onRefresh: () => _load(_page),
-                      child: ListView(
-                        padding: const EdgeInsets.all(18),
+                    child: Padding(
+                      padding: const EdgeInsets.all(22),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(
-                            'Registered users ($_total)',
-                            style: const TextStyle(
-                              fontSize: 22,
-                              fontWeight: FontWeight.w800,
-                              color: _primary,
-                            ),
+                          const Icon(
+                            Icons.error_outline,
+                            color: _accent,
+                            size: 42,
                           ),
-                          const SizedBox(height: 6),
-                          const Text(
-                            'Browse accounts using the existing admin API.',
-                            style: TextStyle(color: Color(0xFF718082)),
-                          ),
-                          const SizedBox(height: 16),
-                          TextField(
-                            onChanged: (value) => setState(() => _search = value),
-                            decoration: InputDecoration(
-                              hintText: 'Search this page by name, email or role',
-                              prefixIcon: const Icon(Icons.search_rounded),
-                              filled: true,
-                              fillColor: Colors.white,
-                              border: OutlineInputBorder(
-                                borderRadius: BorderRadius.circular(14),
-                                borderSide: BorderSide.none,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(height: 16),
-                          if (filtered.isEmpty)
-                            const Padding(
-                              padding: EdgeInsets.all(20),
-                              child: Center(child: Text('No matching users on this page.')),
-                            ),
-                          for (final user in filtered)
-                            Card(
-                              color: Colors.white,
-                              elevation: 0,
-                              margin: const EdgeInsets.only(bottom: 9),
-                              child: ListTile(
-                                leading: CircleAvatar(
-                                  backgroundColor: _primary.withValues(alpha: .1),
-                                  child: const Icon(Icons.person_outline, color: _primary),
-                                ),
-                                title: Text(
-                                  (user['name'] ?? 'Unnamed user').toString(),
-                                  style: const TextStyle(fontWeight: FontWeight.w700),
-                                ),
-                                subtitle: Text(
-                                  '${user['email'] ?? ''}\n${user['role'] ?? ''}',
-                                ),
-                                isThreeLine: true,
-                              ),
-                            ),
                           const SizedBox(height: 12),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              IconButton(
-                                tooltip: 'Previous page',
-                                onPressed: _page > 1 ? () => _load(_page - 1) : null,
-                                icon: const Icon(Icons.chevron_left),
-                              ),
-                              Text('Page $_page of $_lastPage'),
-                              IconButton(
-                                tooltip: 'Next page',
-                                onPressed: _page < _lastPage ? () => _load(_page + 1) : null,
-                                icon: const Icon(Icons.chevron_right),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 8),
-                          const Text(
-                            'Account editing, role changes and suspension are not enabled because those actions require verified API endpoints.',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(fontSize: 12, color: Color(0xFF718082)),
+                          Text(_error!, textAlign: TextAlign.center),
+                          const SizedBox(height: 14),
+                          FilledButton(
+                            onPressed: () => _load(_page),
+                            child: const Text('Try again'),
                           ),
                         ],
                       ),
                     ),
+                  )
+                  : RefreshIndicator(
+                    onRefresh: () => _load(_page),
+                    child: ListView(
+                      padding: const EdgeInsets.all(18),
+                      children: [
+                        Text(
+                          'Registered users ($_total)',
+                          style: const TextStyle(
+                            fontSize: 22,
+                            fontWeight: FontWeight.w800,
+                            color: _primary,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        const Text(
+                          'Browse accounts using the existing admin API.',
+                          style: TextStyle(color: Color(0xFF718082)),
+                        ),
+                        const SizedBox(height: 16),
+                        TextField(
+                          onChanged: (value) => setState(() => _search = value),
+                          decoration: InputDecoration(
+                            hintText: 'Search this page by name, email or role',
+                            prefixIcon: const Icon(Icons.search_rounded),
+                            filled: true,
+                            fillColor: Colors.white,
+                            border: OutlineInputBorder(
+                              borderRadius: BorderRadius.circular(14),
+                              borderSide: BorderSide.none,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        if (filtered.isEmpty)
+                          const Padding(
+                            padding: EdgeInsets.all(20),
+                            child: Center(
+                              child: Text('No matching users on this page.'),
+                            ),
+                          ),
+                        for (final user in filtered)
+                          Card(
+                            color: Colors.white,
+                            elevation: 0,
+                            margin: const EdgeInsets.only(bottom: 9),
+                            child: ListTile(
+                              leading: CircleAvatar(
+                                backgroundColor: _primary.withValues(alpha: .1),
+                                child: const Icon(
+                                  Icons.person_outline,
+                                  color: _primary,
+                                ),
+                              ),
+                              title: Text(
+                                (user['name'] ?? 'Unnamed user').toString(),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                              subtitle: Text(
+                                '${user['email'] ?? ''}\n${user['role'] ?? ''}',
+                              ),
+                              isThreeLine: true,
+                            ),
+                          ),
+                        const SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconButton(
+                              tooltip: 'Previous page',
+                              onPressed:
+                                  _page > 1 ? () => _load(_page - 1) : null,
+                              icon: const Icon(Icons.chevron_left),
+                            ),
+                            Text('Page $_page of $_lastPage'),
+                            IconButton(
+                              tooltip: 'Next page',
+                              onPressed:
+                                  _page < _lastPage
+                                      ? () => _load(_page + 1)
+                                      : null,
+                              icon: const Icon(Icons.chevron_right),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        const Text(
+                          'Account editing, role changes and suspension are not enabled because those actions require verified API endpoints.',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFF718082),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
         ),
       ),
     );

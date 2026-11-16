@@ -232,7 +232,10 @@ class _TourismPortalAppState extends State<TourismPortalApp> {
 
     final secondary = appearance.secondary;
 
-    final background = appearance.mode == ThemeMode.dark ? FieldGuidePalette.night : FieldGuidePalette.night;
+    final background =
+        appearance.mode == ThemeMode.dark
+            ? FieldGuidePalette.night
+            : FieldGuidePalette.night;
 
     const surface = FieldGuidePalette.nightSurface;
 
@@ -408,63 +411,64 @@ class _TourismPortalAppState extends State<TourismPortalApp> {
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: appearance,
-      builder: (context, _) => MaterialApp(
-      debugShowCheckedModeBanner: false,
+      builder:
+          (context, _) => MaterialApp(
+            debugShowCheckedModeBanner: false,
 
-      title: 'Tourism Portal',
+            title: 'Tourism Portal',
 
-      theme: _applyFont(_lightTheme()),
+            theme: _applyFont(_lightTheme()),
 
-      darkTheme: _applyFont(_darkTheme()),
+            darkTheme: _applyFont(_darkTheme()),
 
-      // Keep light theme for now.
-      // Keep forms and dashboard readable until every dark-mode page is styled.
-      themeMode: ThemeMode.light,
+            // Keep light theme for now.
+            // Keep forms and dashboard readable until every dark-mode page is styled.
+            themeMode: ThemeMode.light,
 
-      // First page is handled through the session gate.
-      home: const _LaunchGate(),
+            // First page is handled through the session gate.
+            home: const _LaunchGate(),
 
-      // ========================================================
-      // ROUTES
-      // ========================================================
-      routes: {
-        // ------------------------------------------------------
-        // AUTHENTICATION
-        // ------------------------------------------------------
-        '/login': (context) => const LoginPage(),
+            // ========================================================
+            // ROUTES
+            // ========================================================
+            routes: {
+              // ------------------------------------------------------
+              // AUTHENTICATION
+              // ------------------------------------------------------
+              '/login': (context) => const LoginPage(),
 
-        '/register': (context) => const RegisterPage(),
+              '/register': (context) => const RegisterPage(),
 
-        '/complete-profile': (context) => const CompleteProfilePage(),
+              '/complete-profile': (context) => const CompleteProfilePage(),
 
-        // ------------------------------------------------------
-        // USER DASHBOARDS
-        // ------------------------------------------------------
-        '/admin-home': (context) => const AdminHomePage(),
+              // ------------------------------------------------------
+              // USER DASHBOARDS
+              // ------------------------------------------------------
+              '/admin-home': (context) => const AdminHomePage(),
 
-        '/tourist-home': (context) => const TouristHomePage(),
+              '/tourist-home': (context) => const TouristHomePage(),
 
-        '/guide-home': (context) => const GuideHomePage(),
+              '/guide-home': (context) => const GuideHomePage(),
 
-        '/operator-home': (context) => const TourOperatorHomePage(),
+              '/operator-home': (context) => const TourOperatorHomePage(),
 
-        '/operator-car-hire-bookings': (context) =>
-            const OperatorCarHireBookingsPage(),
+              '/operator-car-hire-bookings':
+                  (context) => const OperatorCarHireBookingsPage(),
 
-        '/tourist-car-hire-bookings': (context) =>
-            const TouristCarHireBookingsPage(),
+              '/tourist-car-hire-bookings':
+                  (context) => const TouristCarHireBookingsPage(),
 
-        // ------------------------------------------------------
-        // ALL TOURIST GUIDES
-        // ------------------------------------------------------
-        '/guides': (context) => const AllTouristGuidesPage(),
+              // ------------------------------------------------------
+              // ALL TOURIST GUIDES
+              // ------------------------------------------------------
+              '/guides': (context) => const AllTouristGuidesPage(),
 
-        // ------------------------------------------------------
-        // ALL TOUR OPERATORS
-        // ------------------------------------------------------
-        '/operators': (context) => const AllTourOperatorsPage(),
-      },
-      ),
+              // ------------------------------------------------------
+              // ALL TOUR OPERATORS
+              // ------------------------------------------------------
+              '/operators': (context) => const AllTourOperatorsPage(),
+            },
+          ),
     );
   }
 }
@@ -536,7 +540,11 @@ class _LaunchGateState extends State<_LaunchGate> {
         if (snapshot.connectionState != ConnectionState.done) {
           return Scaffold(
             backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-            body: Center(child: CircularProgressIndicator(color: Theme.of(context).colorScheme.primary)),
+            body: Center(
+              child: CircularProgressIndicator(
+                color: Theme.of(context).colorScheme.primary,
+              ),
+            ),
           );
         }
 

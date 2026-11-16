@@ -146,7 +146,12 @@ class OperatorManagementService {
       }
 
       for (var index = 0; index < galleryPaths.length; index++) {
-        request.files.add(await http.MultipartFile.fromPath('gallery[$index]', galleryPaths[index]));
+        request.files.add(
+          await http.MultipartFile.fromPath(
+            'gallery[$index]',
+            galleryPaths[index],
+          ),
+        );
       }
 
       final streamed = await request.send().timeout(

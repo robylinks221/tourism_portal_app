@@ -6,10 +6,7 @@ import '../services/country_service.dart';
 import 'app_ui.dart';
 
 class CountryDiscoverySection extends StatefulWidget {
-  const CountryDiscoverySection({
-    super.key,
-    this.isGuest = false,
-  });
+  const CountryDiscoverySection({super.key, this.isGuest = false});
 
   final bool isGuest;
 
@@ -64,10 +61,7 @@ class _CountryDiscoverySectionState extends State<CountryDiscoverySection> {
 }
 
 class _CountryGrid extends StatelessWidget {
-  const _CountryGrid({
-    required this.countries,
-    required this.isGuest,
-  });
+  const _CountryGrid({required this.countries, required this.isGuest});
 
   final List<TourismCountry> countries;
   final bool isGuest;
@@ -81,9 +75,10 @@ class _CountryGrid extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         const gap = 14.0;
-        final columns = constraints.maxWidth >= 950
-            ? 4
-            : constraints.maxWidth >= 620
+        final columns =
+            constraints.maxWidth >= 950
+                ? 4
+                : constraints.maxWidth >= 620
                 ? 3
                 : 2;
         final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
@@ -104,15 +99,17 @@ class _CountryGrid extends StatelessWidget {
 
             return _CountryCard(
               country: country,
-              onTap: () => Navigator.push<void>(
-                context,
-                MaterialPageRoute<void>(
-                  builder: (_) => CountryHubPage(
-                    country: country,
-                    isGuest: isGuest,
+              onTap:
+                  () => Navigator.push<void>(
+                    context,
+                    MaterialPageRoute<void>(
+                      builder:
+                          (_) => CountryHubPage(
+                            country: country,
+                            isGuest: isGuest,
+                          ),
+                    ),
                   ),
-                ),
-              ),
             );
           },
         );
@@ -122,10 +119,7 @@ class _CountryGrid extends StatelessWidget {
 }
 
 class _CountryCard extends StatelessWidget {
-  const _CountryCard({
-    required this.country,
-    required this.onTap,
-  });
+  const _CountryCard({required this.country, required this.onTap});
 
   final TourismCountry country;
   final VoidCallback onTap;
@@ -268,11 +262,7 @@ class _ImageFallback extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF487C79),
-            Color(0xFF165B5D),
-            Color(0xFF0B3D3F),
-          ],
+          colors: [Color(0xFF487C79), Color(0xFF165B5D), Color(0xFF0B3D3F)],
         ),
       ),
       child: Center(
@@ -329,10 +319,7 @@ class _CountryError extends StatelessWidget {
         children: [
           const Text('Countries could not be loaded.'),
           const SizedBox(height: 10),
-          OutlinedButton(
-            onPressed: onRetry,
-            child: const Text('Try Again'),
-          ),
+          OutlinedButton(onPressed: onRetry, child: const Text('Try Again')),
         ],
       ),
     );

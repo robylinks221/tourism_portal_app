@@ -166,7 +166,6 @@ class _AwardsHomePageState extends State<AwardsHomePage> {
   );
 }
 
-
 class _LeadingGuidesCarousel extends StatefulWidget {
   const _LeadingGuidesCarousel();
 
@@ -280,7 +279,8 @@ class _LeadingGuidesCarouselState extends State<_LeadingGuidesCarousel> {
         if (items.isEmpty) {
           return const _EmptyCard(
             icon: Icons.workspace_premium_outlined,
-            text: 'Leading finalists will appear here once finalists are published.',
+            text:
+                'Leading finalists will appear here once finalists are published.',
           );
         }
 
@@ -316,9 +316,10 @@ class _LeadingGuidesCarouselState extends State<_LeadingGuidesCarousel> {
                     height: 7,
                     margin: const EdgeInsets.symmetric(horizontal: 3),
                     decoration: BoxDecoration(
-                      color: index == _page
-                          ? _primary
-                          : _primary.withValues(alpha: .16),
+                      color:
+                          index == _page
+                              ? _primary
+                              : _primary.withValues(alpha: .16),
                       borderRadius: BorderRadius.circular(999),
                     ),
                   ),
@@ -478,9 +479,8 @@ class _LeadingGuideCard extends StatelessWidget {
                           name,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                                fontWeight: FontWeight.w800,
-                              ),
+                          style: Theme.of(context).textTheme.titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w800),
                         ),
                         if (resultText != null) ...[
                           const SizedBox(height: 5),

@@ -35,9 +35,7 @@ class CarHireBookingService {
 
       final response = await http
           .post(
-            Uri.parse(
-              '$baseUrl/car-hire/vehicles/${vehicle.id}/book',
-            ),
+            Uri.parse('$baseUrl/car-hire/vehicles/${vehicle.id}/book'),
             headers: {
               'Accept': 'application/json',
               'Content-Type': 'application/json',
@@ -65,13 +63,11 @@ class CarHireBookingService {
 
       final decoded = jsonDecode(response.body);
 
-      if (response.statusCode < 200 ||
-          response.statusCode >= 300) {
+      if (response.statusCode < 200 || response.statusCode >= 300) {
         throw ApiException(
           _message(
             decoded,
-            fallback:
-                'The car hire request could not be sent.',
+            fallback: 'The car hire request could not be sent.',
           ),
           statusCode: response.statusCode,
         );
@@ -84,34 +80,22 @@ class CarHireBookingService {
       }
 
       return CarHireBooking.fromJson(
-        Map<String, dynamic>.from(
-          decoded['booking'] as Map,
-        ),
+        Map<String, dynamic>.from(decoded['booking'] as Map),
       );
     } on ApiException {
       rethrow;
     } on ApiEndpointUnavailable {
-      throw const ApiException(
-        'Cannot reach the car hire booking service.',
-      );
+      throw const ApiException('Cannot reach the car hire booking service.');
     } on SocketException {
       ApiEndpointResolver.instance.invalidate(baseUrl);
-      throw const ApiException(
-        'The car hire booking connection failed.',
-      );
+      throw const ApiException('The car hire booking connection failed.');
     } on TimeoutException {
       ApiEndpointResolver.instance.invalidate(baseUrl);
-      throw const ApiException(
-        'The car hire booking request timed out.',
-      );
+      throw const ApiException('The car hire booking request timed out.');
     } on FormatException {
-      throw const ApiException(
-        'The car hire booking response was unreadable.',
-      );
+      throw const ApiException('The car hire booking response was unreadable.');
     } on http.ClientException {
-      throw const ApiException(
-        'The car hire booking request failed.',
-      );
+      throw const ApiException('The car hire booking request failed.');
     }
   }
 
@@ -134,14 +118,9 @@ class CarHireBookingService {
 
       final decoded = jsonDecode(response.body);
 
-      if (response.statusCode < 200 ||
-          response.statusCode >= 300) {
+      if (response.statusCode < 200 || response.statusCode >= 300) {
         throw ApiException(
-          _message(
-            decoded,
-            fallback:
-                'Car hire bookings could not be loaded.',
-          ),
+          _message(decoded, fallback: 'Car hire bookings could not be loaded.'),
           statusCode: response.statusCode,
         );
       }
@@ -153,43 +132,32 @@ class CarHireBookingService {
       return (decoded['bookings'] as List)
           .whereType<Map>()
           .map(
-            (item) => CarHireBooking.fromJson(
-              Map<String, dynamic>.from(item),
-            ),
+            (item) => CarHireBooking.fromJson(Map<String, dynamic>.from(item)),
           )
           .toList();
     } on ApiException {
       rethrow;
     } on ApiEndpointUnavailable {
-      throw const ApiException(
-        'Cannot reach the car hire booking service.',
-      );
+      throw const ApiException('Cannot reach the car hire booking service.');
     } on SocketException {
       ApiEndpointResolver.instance.invalidate(baseUrl);
-      throw const ApiException(
-        'The car hire booking connection failed.',
-      );
+      throw const ApiException('The car hire booking connection failed.');
     } on TimeoutException {
-      throw const ApiException(
-        'The car hire bookings request timed out.',
-      );
+      throw const ApiException('The car hire bookings request timed out.');
     } on FormatException {
       throw const ApiException(
         'The car hire bookings response was unreadable.',
       );
     } on http.ClientException {
-      throw const ApiException(
-        'The car hire bookings request failed.',
-      );
+      throw const ApiException('The car hire bookings request failed.');
     }
   }
 
-  Future<List<CarHireBooking>> operatorBookings({
-    String status = '',
-  }) async {
-    final query = status.trim().isEmpty
-        ? ''
-        : '?status=${Uri.encodeQueryComponent(status.trim())}';
+  Future<List<CarHireBooking>> operatorBookings({String status = ''}) async {
+    final query =
+        status.trim().isEmpty
+            ? ''
+            : '?status=${Uri.encodeQueryComponent(status.trim())}';
 
     final decoded = await _authorizedRequest(
       method: 'GET',
@@ -202,11 +170,7 @@ class CarHireBookingService {
 
     return (decoded['bookings'] as List)
         .whereType<Map>()
-        .map(
-          (item) => CarHireBooking.fromJson(
-            Map<String, dynamic>.from(item),
-          ),
-        )
+        .map((item) => CarHireBooking.fromJson(Map<String, dynamic>.from(item)))
         .toList();
   }
 
@@ -232,23 +196,12 @@ class CarHireBookingService {
     );
   }
 
-  Future<CarHireBooking> complete(
-    CarHireBooking booking,
-  ) {
-    return _bookingAction(
-      booking,
-      action: 'complete',
-    );
+  Future<CarHireBooking> complete(CarHireBooking booking) {
+    return _bookingAction(booking, action: 'complete');
   }
 
-  Future<CarHireBooking> cancelTouristBooking(
-    CarHireBooking booking,
-  ) {
-    return _bookingAction(
-      booking,
-      action: 'cancel',
-      operator: false,
-    );
+  Future<CarHireBooking> cancelTouristBooking(CarHireBooking booking) {
+    return _bookingAction(booking, action: 'cancel', operator: false);
   }
 
   Future<CarHireBooking> _bookingAction(
@@ -263,15 +216,14 @@ class CarHireBookingService {
     final decoded = await _authorizedRequest(
       method: 'POST',
       path: '$prefix/${booking.id}/$action',
-      body: operatorNotes.trim().isEmpty
-          ? const {}
-          : {'operator_notes': operatorNotes.trim()},
+      body:
+          operatorNotes.trim().isEmpty
+              ? const {}
+              : {'operator_notes': operatorNotes.trim()},
     );
 
     if (decoded is! Map || decoded['booking'] is! Map) {
-      throw const ApiException(
-        'The car hire booking response was unreadable.',
-      );
+      throw const ApiException('The car hire booking response was unreadable.');
     }
 
     return CarHireBooking.fromJson(
@@ -305,23 +257,15 @@ class CarHireBookingService {
             .timeout(const Duration(seconds: 20));
       } else {
         response = await http
-            .post(
-              uri,
-              headers: headers,
-              body: jsonEncode(body ?? const {}),
-            )
+            .post(uri, headers: headers, body: jsonEncode(body ?? const {}))
             .timeout(const Duration(seconds: 20));
       }
 
       final decoded = jsonDecode(response.body);
 
-      if (response.statusCode < 200 ||
-          response.statusCode >= 300) {
+      if (response.statusCode < 200 || response.statusCode >= 300) {
         throw ApiException(
-          _message(
-            decoded,
-            fallback: 'The car hire booking request failed.',
-          ),
+          _message(decoded, fallback: 'The car hire booking request failed.'),
           statusCode: response.statusCode,
         );
       }
@@ -330,27 +274,17 @@ class CarHireBookingService {
     } on ApiException {
       rethrow;
     } on ApiEndpointUnavailable {
-      throw const ApiException(
-        'Cannot reach the car hire booking service.',
-      );
+      throw const ApiException('Cannot reach the car hire booking service.');
     } on SocketException {
       ApiEndpointResolver.instance.invalidate(baseUrl);
-      throw const ApiException(
-        'The car hire booking connection failed.',
-      );
+      throw const ApiException('The car hire booking connection failed.');
     } on TimeoutException {
       ApiEndpointResolver.instance.invalidate(baseUrl);
-      throw const ApiException(
-        'The car hire booking request timed out.',
-      );
+      throw const ApiException('The car hire booking request timed out.');
     } on FormatException {
-      throw const ApiException(
-        'The car hire booking response was unreadable.',
-      );
+      throw const ApiException('The car hire booking response was unreadable.');
     } on http.ClientException {
-      throw const ApiException(
-        'The car hire booking request failed.',
-      );
+      throw const ApiException('The car hire booking request failed.');
     }
   }
 
@@ -359,10 +293,7 @@ class CarHireBookingService {
       '${date.month.toString().padLeft(2, '0')}-'
       '${date.day.toString().padLeft(2, '0')}';
 
-  static String _message(
-    dynamic decoded, {
-    required String fallback,
-  }) {
+  static String _message(dynamic decoded, {required String fallback}) {
     if (decoded is Map) {
       final message = decoded['message']?.toString().trim();
       if (message != null && message.isNotEmpty) {

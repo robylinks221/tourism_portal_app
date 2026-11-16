@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/premium_sign_out_button.dart';
 
 import '../services/account_management.dart';
 import '../services/auth_service.dart';
@@ -609,8 +610,6 @@ class _OperatorDashboard extends StatelessWidget {
                         ),
                       ),
                     ),
-
-
             ],
           ),
         ),
@@ -1259,11 +1258,7 @@ class _OperatorProfilePage extends StatelessWidget {
 
           const SizedBox(height: 20),
 
-          OutlinedButton.icon(
-            onPressed: onLogout,
-            icon: const Icon(Icons.logout_rounded),
-            label: const Text('Sign Out'),
-          ),
+          PremiumSignOutButton(onPressed: onLogout),
         ],
       ),
     );

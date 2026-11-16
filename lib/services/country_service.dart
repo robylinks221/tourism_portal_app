@@ -41,9 +41,7 @@ class CountryService {
       return raw
           .whereType<Map>()
           .map(
-            (item) => TourismCountry.fromJson(
-              Map<String, dynamic>.from(item),
-            ),
+            (item) => TourismCountry.fromJson(Map<String, dynamic>.from(item)),
           )
           .toList();
     } on ApiEndpointUnavailable {
@@ -79,20 +77,21 @@ class CountryService {
       final token = await AuthService.instance.requireToken();
       requestBaseUrl = await AuthService.instance.resolveFeatureBaseUrl();
 
-      final request = http.MultipartRequest(
-        'POST',
-        Uri.parse('$requestBaseUrl/admin/countries/${country.id}'),
-      )
-        ..headers.addAll({
-          'Accept': 'application/json',
-          'Authorization': 'Bearer $token',
-        })
-        ..fields.addAll({
-          'tagline': tagline.trim(),
-          'introduction': introduction.trim(),
-          'sort_order': sortOrder.toString(),
-          'is_active': isActive ? '1' : '0',
-        });
+      final request =
+          http.MultipartRequest(
+              'POST',
+              Uri.parse('$requestBaseUrl/admin/countries/${country.id}'),
+            )
+            ..headers.addAll({
+              'Accept': 'application/json',
+              'Authorization': 'Bearer $token',
+            })
+            ..fields.addAll({
+              'tagline': tagline.trim(),
+              'introduction': introduction.trim(),
+              'sort_order': sortOrder.toString(),
+              'is_active': isActive ? '1' : '0',
+            });
 
       if (moodIds.isEmpty) {
         request.fields['mood_ids'] = '';
@@ -132,8 +131,9 @@ class CountryService {
         );
       }
 
-      final streamed =
-          await request.send().timeout(const Duration(seconds: 90));
+      final streamed = await request.send().timeout(
+        const Duration(seconds: 90),
+      );
       _decode(await http.Response.fromStream(streamed));
     } on ApiEndpointUnavailable {
       throw const ApiException(
@@ -141,7 +141,9 @@ class CountryService {
       );
     } on SocketException {
       ApiEndpointResolver.instance.invalidate(requestBaseUrl);
-      throw const ApiException('Cannot save this country. Check the connection.');
+      throw const ApiException(
+        'Cannot save this country. Check the connection.',
+      );
     } on TimeoutException {
       ApiEndpointResolver.instance.invalidate(requestBaseUrl);
       throw const ApiException('Saving the country timed out.');
@@ -154,9 +156,10 @@ class CountryService {
     dynamic decoded;
 
     try {
-      decoded = response.body.isEmpty
-          ? <String, dynamic>{}
-          : jsonDecode(response.body);
+      decoded =
+          response.body.isEmpty
+              ? <String, dynamic>{}
+              : jsonDecode(response.body);
     } on FormatException {
       throw const ApiException('The server returned an unreadable response.');
     }

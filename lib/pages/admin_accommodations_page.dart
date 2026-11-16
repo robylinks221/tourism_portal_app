@@ -93,18 +93,18 @@ class _AdminAccommodationsPageState extends State<AdminAccommodationsPage> {
     if (saved == true && mounted) await _load();
   }
 
-
   Future<void> _manageRoomTypes(Accommodation accommodation) async {
     try {
       final service = await AccommodationRoomTypeService.forCurrentApp();
       if (!mounted) return;
       await Navigator.of(context).push<void>(
         MaterialPageRoute<void>(
-          builder: (_) => AccommodationRoomTypesPage(
-            accommodationId: accommodation.id,
-            service: service,
-            admin: true,
-          ),
+          builder:
+              (_) => AccommodationRoomTypesPage(
+                accommodationId: accommodation.id,
+                service: service,
+                admin: true,
+              ),
         ),
       );
     } catch (error) {
@@ -271,8 +271,8 @@ class _AdminAccommodationsPageState extends State<AdminAccommodationsPage> {
                                       value == 'edit'
                                           ? _edit(item)
                                           : value == 'rooms'
-                                              ? _manageRoomTypes(item)
-                                              : _delete(item),
+                                          ? _manageRoomTypes(item)
+                                          : _delete(item),
                               itemBuilder:
                                   (_) => const [
                                     PopupMenuItem(

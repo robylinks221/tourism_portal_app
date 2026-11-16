@@ -70,11 +70,13 @@ class _AllTourOperatorsPageState extends State<AllTourOperatorsPage> {
 
       final isGuest = currentUser == null;
 
-      final operators = isGuest
-          ? (await CommunityService.instance.fetchGuestProviders()).operators
-          : (await CommunityService.instance.fetchMembers())
-              .where((member) => member.isOperator)
-              .toList();
+      final operators =
+          isGuest
+              ? (await CommunityService.instance.fetchGuestProviders())
+                  .operators
+              : (await CommunityService.instance.fetchMembers())
+                  .where((member) => member.isOperator)
+                  .toList();
 
       if (!mounted) {
         return;

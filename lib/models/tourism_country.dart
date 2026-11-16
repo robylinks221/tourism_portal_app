@@ -52,10 +52,7 @@ class TourismCountry {
 
   static List<int> _intList(dynamic value) {
     if (value is! List) return const [];
-    return value
-        .map((item) => _int(item))
-        .where((item) => item > 0)
-        .toList();
+    return value.map((item) => _int(item)).where((item) => item > 0).toList();
   }
 
   static bool _bool(dynamic value) {

@@ -109,7 +109,9 @@ class AuthService {
 
     try {
       final profile = await fetchProfile();
-      return _withImageRevision(storageUrl(_profilePhotoPath(profile, user.role)));
+      return _withImageRevision(
+        storageUrl(_profilePhotoPath(profile, user.role)),
+      );
     } on ApiException {
       return '';
     }
@@ -260,7 +262,9 @@ class AuthService {
       for (final entry in files.entries) {
         final image = File(entry.value);
         if (!await image.exists() || await image.length() == 0) {
-          throw const ApiException('A selected image is missing or empty. Please select it again.');
+          throw const ApiException(
+            'A selected image is missing or empty. Please select it again.',
+          );
         }
         request.files.add(
           await http.MultipartFile.fromPath(entry.key, entry.value),
@@ -271,7 +275,9 @@ class AuthService {
         for (final path in entry.value) {
           final image = File(path);
           if (!await image.exists() || await image.length() == 0) {
-            throw const ApiException('A selected gallery image is missing or empty. Please select it again.');
+            throw const ApiException(
+              'A selected gallery image is missing or empty. Please select it again.',
+            );
           }
           request.files.add(
             await http.MultipartFile.fromPath('${entry.key}[]', path),
@@ -493,9 +499,10 @@ class AuthService {
       value = value.substring('public/'.length);
     }
     final baseUrl = ApiEndpointResolver.instance.preferredBaseUrl;
-    final apiRoot = baseUrl.endsWith('/api')
-        ? baseUrl.substring(0, baseUrl.length - 4)
-        : baseUrl;
+    final apiRoot =
+        baseUrl.endsWith('/api')
+            ? baseUrl.substring(0, baseUrl.length - 4)
+            : baseUrl;
     return '$apiRoot/storage/$value';
   }
 
@@ -503,10 +510,14 @@ class AuthService {
     if (url.isEmpty || _profilePhotoRevision == 0) return url;
     final uri = Uri.tryParse(url);
     if (uri == null) return url;
-    return uri.replace(queryParameters: {
-      ...uri.queryParameters,
-      'profile_revision': '$_profilePhotoRevision',
-    }).toString();
+    return uri
+        .replace(
+          queryParameters: {
+            ...uri.queryParameters,
+            'profile_revision': '$_profilePhotoRevision',
+          },
+        )
+        .toString();
   }
 
   String _connectionError(List<String> candidates) {

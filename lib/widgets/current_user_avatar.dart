@@ -85,10 +85,14 @@ class _CurrentUserAvatarState extends State<CurrentUserAvatar> {
     if (user.role == 'admin') {
       final uri = Uri.tryParse(photoUrl);
       if (uri != null && (uri.scheme == 'https' || uri.scheme == 'http')) {
-        return uri.replace(queryParameters: {
-          ...uri.queryParameters,
-          'admin_avatar_revision': '$revision',
-        }).toString();
+        return uri
+            .replace(
+              queryParameters: {
+                ...uri.queryParameters,
+                'admin_avatar_revision': '$revision',
+              },
+            )
+            .toString();
       }
     }
     return photoUrl;
@@ -97,9 +101,10 @@ class _CurrentUserAvatarState extends State<CurrentUserAvatar> {
   @override
   Widget build(BuildContext context) {
     final userName = AuthService.instance.currentUser?.name.trim() ?? '';
-    final initial = userName.isEmpty
-        ? 'U'
-        : String.fromCharCode(userName.runes.first).toUpperCase();
+    final initial =
+        userName.isEmpty
+            ? 'U'
+            : String.fromCharCode(userName.runes.first).toUpperCase();
     final diameter = widget.radius * 2;
 
     Widget fallback() {
@@ -120,21 +125,23 @@ class _CurrentUserAvatarState extends State<CurrentUserAvatar> {
 
     return Semantics(
       image: true,
-      label: userName.isEmpty
-          ? 'User profile picture'
-          : '$userName profile picture',
+      label:
+          userName.isEmpty
+              ? 'User profile picture'
+              : '$userName profile picture',
       child: Container(
         width: diameter,
         height: diameter,
         decoration: BoxDecoration(
           color: widget.backgroundColor,
           shape: BoxShape.circle,
-          border: widget.borderColor == null || widget.borderWidth <= 0
-              ? null
-              : Border.all(
-                  color: widget.borderColor!,
-                  width: widget.borderWidth,
-                ),
+          border:
+              widget.borderColor == null || widget.borderWidth <= 0
+                  ? null
+                  : Border.all(
+                    color: widget.borderColor!,
+                    width: widget.borderWidth,
+                  ),
         ),
         clipBehavior: Clip.antiAlias,
         child: FutureBuilder<String>(

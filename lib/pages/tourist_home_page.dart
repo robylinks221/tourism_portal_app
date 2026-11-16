@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../widgets/premium_sign_out_button.dart';
 
 import '../services/auth_service.dart';
 import '../services/account_management.dart';
@@ -301,8 +302,8 @@ class _HomePage extends StatelessWidget {
               children: [
                 CurrentUserAvatar(
                   radius: 24,
-                  backgroundColor: colors.primary.withValues(alpha: 
-                    isDark ? 0.18 : 0.13,
+                  backgroundColor: colors.primary.withValues(
+                    alpha: isDark ? 0.18 : 0.13,
                   ),
                   foregroundColor: colors.primary,
                 ),
@@ -323,11 +324,11 @@ class _HomePage extends StatelessWidget {
                       const SizedBox(height: 2),
 
                       Text(
-                            isGuest ? 'Guest' : 'Tourist',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: mutedText,
-                            ),
-                          ),
+                        isGuest ? 'Guest' : 'Tourist',
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: mutedText,
+                        ),
+                      ),
                     ],
                   ),
                 ),
@@ -579,8 +580,8 @@ class _ProfilePage extends StatelessWidget {
             else
               CurrentUserAvatar(
                 radius: 46,
-                backgroundColor: colors.primary.withValues(alpha: 
-                  isDark ? 0.18 : 0.13,
+                backgroundColor: colors.primary.withValues(
+                  alpha: isDark ? 0.18 : 0.13,
                 ),
                 foregroundColor: colors.primary,
               ),
@@ -698,18 +699,7 @@ class _ProfilePage extends StatelessWidget {
                 ),
               ),
             ] else
-              SizedBox(
-                width: double.infinity,
-                height: 54,
-                child: OutlinedButton.icon(
-                  onPressed: onLogout,
-                  icon: const Icon(Icons.logout_rounded),
-                  label: const Text(
-                    'Sign Out',
-                    style: TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                ),
-              ),
+              PremiumSignOutButton(onPressed: onLogout),
           ],
         ),
       ),

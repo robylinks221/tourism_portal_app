@@ -109,7 +109,9 @@ class _TrailStop extends StatelessWidget {
                     ],
                   ),
                   child: Text(
-                    stop.endDay != null && stop.endDay! > stop.day ? '${stop.day}–${stop.endDay}' : '${stop.day}',
+                    stop.endDay != null && stop.endDay! > stop.day
+                        ? '${stop.day}–${stop.endDay}'
+                        : '${stop.day}',
                     style: theme.textTheme.labelLarge?.copyWith(
                       color: Colors.white,
                       fontWeight: FontWeight.w900,
@@ -139,7 +141,9 @@ class _TrailStop extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    stop.endDay != null && stop.endDay! > stop.day ? 'DAYS ${stop.day}–${stop.endDay}' : 'DAY ${stop.day}',
+                    stop.endDay != null && stop.endDay! > stop.day
+                        ? 'DAYS ${stop.day}–${stop.endDay}'
+                        : 'DAY ${stop.day}',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.w900,

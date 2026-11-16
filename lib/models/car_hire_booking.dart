@@ -74,8 +74,7 @@ class CarHireBooking {
     }
 
     DateTime date(dynamic value) =>
-        DateTime.tryParse(value?.toString() ?? '') ??
-        DateTime.now();
+        DateTime.tryParse(value?.toString() ?? '') ?? DateTime.now();
 
     DateTime? optionalDate(dynamic value) =>
         DateTime.tryParse(value?.toString() ?? '');
@@ -108,15 +107,18 @@ class CarHireBooking {
       specialRequests: json['special_requests']?.toString(),
       operatorNotes: json['operator_notes']?.toString(),
       createdAt: optionalDate(json['created_at']),
-      vehicle: vehicleJson == null
-          ? null
-          : CarHireBookingVehicle.fromJson(vehicleJson),
-      operator: operatorJson == null
-          ? null
-          : CarHireBookingParty.fromJson(operatorJson),
-      tourist: touristJson == null
-          ? null
-          : CarHireBookingParty.fromJson(touristJson),
+      vehicle:
+          vehicleJson == null
+              ? null
+              : CarHireBookingVehicle.fromJson(vehicleJson),
+      operator:
+          operatorJson == null
+              ? null
+              : CarHireBookingParty.fromJson(operatorJson),
+      tourist:
+          touristJson == null
+              ? null
+              : CarHireBookingParty.fromJson(touristJson),
     );
   }
 }

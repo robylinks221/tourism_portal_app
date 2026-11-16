@@ -41,9 +41,7 @@ class _AdminCountriesPageState extends State<AdminCountriesPage> {
   Future<void> _edit(TourismCountry country) async {
     final changed = await Navigator.push<bool>(
       context,
-      MaterialPageRoute(
-        builder: (_) => _CountryEditorPage(country: country),
-      ),
+      MaterialPageRoute(builder: (_) => _CountryEditorPage(country: country)),
     );
 
     if (changed == true && mounted) {
@@ -128,10 +126,7 @@ class _AdminIntro extends StatelessWidget {
           SizedBox(height: 6),
           Text(
             'Manage the image and introduction shown on the tourist dashboard and each Country Hub. Tour totals are calculated automatically.',
-            style: TextStyle(
-              color: Color(0xFF53605D),
-              height: 1.45,
-            ),
+            style: TextStyle(color: Color(0xFF53605D), height: 1.45),
           ),
         ],
       ),
@@ -140,10 +135,7 @@ class _AdminIntro extends StatelessWidget {
 }
 
 class _CountryAdminCard extends StatelessWidget {
-  const _CountryAdminCard({
-    required this.country,
-    required this.onEdit,
-  });
+  const _CountryAdminCard({required this.country, required this.onEdit});
 
   final TourismCountry country;
   final VoidCallback onEdit;
@@ -211,9 +203,10 @@ class _CountryAdminCard extends StatelessWidget {
                         Text(
                           '${country.tourCount} ${country.tourCount == 1 ? 'Tour' : 'Tours'} • ${country.isActive ? 'Active' : 'Hidden'}',
                           style: TextStyle(
-                            color: country.isActive
-                                ? const Color(0xFF165B5D)
-                                : Colors.redAccent,
+                            color:
+                                country.isActive
+                                    ? const Color(0xFF165B5D)
+                                    : Colors.redAccent,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -223,8 +216,9 @@ class _CountryAdminCard extends StatelessWidget {
                   FilledButton(
                     onPressed: onEdit,
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFFF46627)
-                          .withValues(alpha: .12),
+                      backgroundColor: const Color(
+                        0xFFF46627,
+                      ).withValues(alpha: .12),
                       foregroundColor: const Color(0xFFF46627),
                       elevation: 0,
                       shape: const StadiumBorder(),
@@ -281,8 +275,9 @@ class _CountryEditorPageState extends State<_CountryEditorPage> {
     super.initState();
     _tagline = TextEditingController(text: widget.country.tagline);
     _introduction = TextEditingController(text: widget.country.introduction);
-    _sortOrder =
-        TextEditingController(text: widget.country.sortOrder.toString());
+    _sortOrder = TextEditingController(
+      text: widget.country.sortOrder.toString(),
+    );
     _active = widget.country.isActive;
     _selectedMoodIds = widget.country.moodIds.toSet();
     _selectedActivityIds = widget.country.activityIds.toSet();
@@ -466,9 +461,7 @@ class _CountryEditorPageState extends State<_CountryEditorPage> {
             TextFormField(
               controller: _sortOrder,
               keyboardType: TextInputType.number,
-              decoration: const InputDecoration(
-                labelText: 'Display order',
-              ),
+              decoration: const InputDecoration(labelText: 'Display order'),
               validator: (value) {
                 if (int.tryParse(value?.trim() ?? '') == null) {
                   return 'Enter a valid display order.';
@@ -499,19 +492,20 @@ class _CountryEditorPageState extends State<_CountryEditorPage> {
                   backgroundColor: _primary,
                   shape: const StadiumBorder(),
                 ),
-                child: _saving
-                    ? const SizedBox(
-                        width: 21,
-                        height: 21,
-                        child: CircularProgressIndicator(
-                          strokeWidth: 2,
-                          color: Colors.white,
+                child:
+                    _saving
+                        ? const SizedBox(
+                          width: 21,
+                          height: 21,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2,
+                            color: Colors.white,
+                          ),
+                        )
+                        : const Text(
+                          'Save Country',
+                          style: TextStyle(fontWeight: FontWeight.w900),
                         ),
-                      )
-                    : const Text(
-                        'Save Country',
-                        style: TextStyle(fontWeight: FontWeight.w900),
-                      ),
               ),
             ),
           ],
@@ -520,7 +514,6 @@ class _CountryEditorPageState extends State<_CountryEditorPage> {
     );
   }
 }
-
 
 class _ExperienceAssignments extends StatelessWidget {
   const _ExperienceAssignments({
@@ -547,9 +540,7 @@ class _ExperienceAssignments extends StatelessWidget {
           if (snapshot.connectionState != ConnectionState.done) {
             return const Padding(
               padding: EdgeInsets.symmetric(vertical: 18),
-              child: Center(
-                child: CircularProgressIndicator(),
-              ),
+              child: Center(child: CircularProgressIndicator()),
             );
           }
 
@@ -588,9 +579,7 @@ class _ExperienceAssignments extends StatelessWidget {
               const SizedBox(height: 12),
 
               if (items.isEmpty)
-                const Text(
-                  'No Safari Moods have been created yet.',
-                )
+                const Text('No Safari Moods have been created yet.')
               else
                 for (final mood in items)
                   CheckboxListTile(
@@ -605,13 +594,14 @@ class _ExperienceAssignments extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    subtitle: mood.subtitle.trim().isEmpty
-                        ? null
-                        : Text(
-                            mood.subtitle,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                    subtitle:
+                        mood.subtitle.trim().isEmpty
+                            ? null
+                            : Text(
+                              mood.subtitle,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                     onChanged: (checked) {
                       final next = {...selectedIds};
 
@@ -632,12 +622,7 @@ class _ExperienceAssignments extends StatelessWidget {
   }
 }
 
-
-
-enum _AssignmentType {
-  activities,
-  destinations,
-}
+enum _AssignmentType { activities, destinations }
 
 class _CatalogAssignments extends StatelessWidget {
   const _CatalogAssignments({
@@ -685,9 +670,10 @@ class _CatalogAssignments extends StatelessWidget {
           }
 
           final data = snapshot.data;
-          final List<CatalogItem> items = type == _AssignmentType.activities
-              ? (data?.activities ?? const <CatalogItem>[])
-              : (data?.destinations ?? const <CatalogItem>[]);
+          final List<CatalogItem> items =
+              type == _AssignmentType.activities
+                  ? (data?.activities ?? const <CatalogItem>[])
+                  : (data?.destinations ?? const <CatalogItem>[]);
 
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -727,19 +713,20 @@ class _CatalogAssignments extends StatelessWidget {
                         fontWeight: FontWeight.w800,
                       ),
                     ),
-                    subtitle: type == _AssignmentType.destinations &&
-                            item.location?.trim().isNotEmpty == true
-                        ? Text(
-                            item.location!,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          )
-                        : item.tagline?.trim().isNotEmpty == true
+                    subtitle:
+                        type == _AssignmentType.destinations &&
+                                item.location?.trim().isNotEmpty == true
                             ? Text(
-                                item.tagline!,
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              )
+                              item.location!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            )
+                            : item.tagline?.trim().isNotEmpty == true
+                            ? Text(
+                              item.tagline!,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            )
                             : null,
                     onChanged: (checked) {
                       final next = {...selectedIds};
@@ -761,7 +748,6 @@ class _CatalogAssignments extends StatelessWidget {
   }
 }
 
-
 class _ImageEditor extends StatelessWidget {
   const _ImageEditor({
     required this.title,
@@ -782,10 +768,7 @@ class _ImageEditor extends StatelessWidget {
     Widget image;
 
     if (localPath != null) {
-      image = Image.file(
-        File(localPath!),
-        fit: BoxFit.cover,
-      );
+      image = Image.file(File(localPath!), fit: BoxFit.cover);
     } else {
       image = _NetworkOrFallback(url: existingUrl);
     }
@@ -801,10 +784,7 @@ class _ImageEditor extends StatelessWidget {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(17),
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: image,
-            ),
+            child: AspectRatio(aspectRatio: 16 / 9, child: image),
           ),
           const SizedBox(height: 12),
           Text(
@@ -817,10 +797,7 @@ class _ImageEditor extends StatelessWidget {
           const SizedBox(height: 3),
           Text(
             subtitle,
-            style: const TextStyle(
-              color: Color(0xFF66716E),
-              fontSize: 12,
-            ),
+            style: const TextStyle(color: Color(0xFF66716E), fontSize: 12),
           ),
           const SizedBox(height: 10),
           OutlinedButton(
@@ -869,21 +846,19 @@ class _NetworkOrFallback extends StatelessWidget {
     return Image.network(
       url,
       fit: BoxFit.cover,
-      errorBuilder: (_, __, ___) => Container(
-        color: const Color(0xFF165B5D),
-        child: const Center(
-          child: Icon(Icons.broken_image_outlined, color: Colors.white54),
-        ),
-      ),
+      errorBuilder:
+          (_, __, ___) => Container(
+            color: const Color(0xFF165B5D),
+            child: const Center(
+              child: Icon(Icons.broken_image_outlined, color: Colors.white54),
+            ),
+          ),
     );
   }
 }
 
 class _ErrorState extends StatelessWidget {
-  const _ErrorState({
-    required this.message,
-    required this.onRetry,
-  });
+  const _ErrorState({required this.message, required this.onRetry});
 
   final String message;
   final VoidCallback onRetry;
@@ -902,15 +877,9 @@ class _ErrorState extends StatelessWidget {
               color: Color(0xFFF46627),
             ),
             const SizedBox(height: 12),
-            Text(
-              message,
-              textAlign: TextAlign.center,
-            ),
+            Text(message, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('Try Again'),
-            ),
+            FilledButton(onPressed: onRetry, child: const Text('Try Again')),
           ],
         ),
       ),

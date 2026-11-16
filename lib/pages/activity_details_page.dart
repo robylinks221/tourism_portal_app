@@ -11,10 +11,7 @@ import 'destination_details_page.dart';
 import 'tour_details_page.dart';
 
 class ActivityDetailsPage extends StatefulWidget {
-  const ActivityDetailsPage({
-    super.key,
-    required this.item,
-  });
+  const ActivityDetailsPage({super.key, required this.item});
 
   final CatalogItem item;
 
@@ -34,8 +31,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   }
 
   Future<_ActivityPageData> _load() async {
-    final detailFuture =
-        CatalogService.instance.fetchActivity(widget.item.slug);
+    final detailFuture = CatalogService.instance.fetchActivity(
+      widget.item.slug,
+    );
 
     final toursFuture = CatalogService.instance.fetchActivityTours(
       slug: widget.item.slug,
@@ -71,9 +69,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => item.isActivity
-            ? ActivityDetailsPage(item: item)
-            : DestinationDetailsPage(item: item),
+        builder:
+            (_) =>
+                item.isActivity
+                    ? ActivityDetailsPage(item: item)
+                    : DestinationDetailsPage(item: item),
       ),
     );
   }
@@ -81,9 +81,7 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
   Future<void> _openTour(OperatorTour tour) async {
     await Navigator.push<void>(
       context,
-      MaterialPageRoute<void>(
-        builder: (_) => TourDetailsPage(tour: tour),
-      ),
+      MaterialPageRoute<void>(builder: (_) => TourDetailsPage(tour: tour)),
     );
   }
 
@@ -100,10 +98,9 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _MatchingSafarisPage(
-          activity: activity,
-          onOpenTour: _openTour,
-        ),
+        builder:
+            (_) =>
+                _MatchingSafarisPage(activity: activity, onOpenTour: _openTour),
       ),
     );
   }
@@ -112,10 +109,11 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
     await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
-        builder: (_) => _LocalExpertsPage(
-          activity: activity,
-          onOpenProvider: _openProvider,
-        ),
+        builder:
+            (_) => _LocalExpertsPage(
+              activity: activity,
+              onOpenProvider: _openProvider,
+            ),
       ),
     );
   }
@@ -150,20 +148,23 @@ class _ActivityDetailsPageState extends State<ActivityDetailsPage> {
                     ),
                     child: Padding(
                       padding: const EdgeInsets.fromLTRB(18, 28, 18, 38),
-                      child: snapshot.connectionState != ConnectionState.done
-                          ? const _LoadingBody()
-                          : snapshot.hasError
+                      child:
+                          snapshot.connectionState != ConnectionState.done
+                              ? const _LoadingBody()
+                              : snapshot.hasError
                               ? _ErrorBody(onRetry: _retry)
                               : _Content(
-                                  data: snapshot.data!,
-                                  onOpenRelated: _openRelated,
-                                  onOpenTour: _openTour,
-                                  onOpenProvider: _openProvider,
-                                  onViewAllTours: () =>
-                                      _viewAllTours(snapshot.data!.detail),
-                                  onViewAllProviders: () =>
-                                      _viewAllProviders(snapshot.data!.detail),
-                                ),
+                                data: snapshot.data!,
+                                onOpenRelated: _openRelated,
+                                onOpenTour: _openTour,
+                                onOpenProvider: _openProvider,
+                                onViewAllTours:
+                                    () => _viewAllTours(snapshot.data!.detail),
+                                onViewAllProviders:
+                                    () => _viewAllProviders(
+                                      snapshot.data!.detail,
+                                    ),
+                              ),
                     ),
                   ),
                 ),
@@ -189,10 +190,7 @@ class _ActivityPageData {
 }
 
 class _Hero extends StatelessWidget {
-  const _Hero({
-    required this.item,
-    required this.onBack,
-  });
+  const _Hero({required this.item, required this.onBack});
 
   final CatalogItem item;
   final VoidCallback onBack;
@@ -206,21 +204,14 @@ class _Hero extends StatelessWidget {
     final place = [
       item.location,
       item.country,
-    ]
-        .where(
-          (value) => value != null && value.trim().isNotEmpty,
-        )
-        .join(', ');
+    ].where((value) => value != null && value.trim().isNotEmpty).join(', ');
 
     final fallback = Container(
       decoration: const BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [
-            Color(0xFF165B5D),
-            Color(0xFF0D3D3F),
-          ],
+          colors: [Color(0xFF165B5D), Color(0xFF0D3D3F)],
         ),
       ),
       alignment: Alignment.center,
@@ -239,14 +230,14 @@ class _Hero extends StatelessWidget {
           item.imageUrl.isEmpty
               ? fallback
               : Hero(
-                  tag: 'catalog-${item.type}-${item.id}',
-                  child: Image.network(
-                    item.imageUrl,
-                    fit: BoxFit.cover,
-                    filterQuality: FilterQuality.medium,
-                    errorBuilder: (_, __, ___) => fallback,
-                  ),
+                tag: 'catalog-${item.type}-${item.id}',
+                child: Image.network(
+                  item.imageUrl,
+                  fit: BoxFit.cover,
+                  filterQuality: FilterQuality.medium,
+                  errorBuilder: (_, __, ___) => fallback,
                 ),
+              ),
           const DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -413,61 +404,65 @@ class _Content extends StatelessWidget {
           icon: Icons.location_on_outlined,
           eyebrow: 'WHERE TO EXPERIENCE IT',
           title: 'Destinations for ${detail.name}',
-          child: related.isEmpty
-              ? Text(
-                  'No destinations have been connected to this activity yet.',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: _ink.withValues(alpha: .58),
-                  ),
-                )
-              : Column(
-                  children: [
-                    for (var index = 0; index < related.length; index++) ...[
-                      _RelatedCard(
-                        item: related[index],
-                        onTap: () => onOpenRelated(related[index]),
-                      ),
-                      if (index != related.length - 1)
-                        const SizedBox(height: 11),
+          child:
+              related.isEmpty
+                  ? Text(
+                    'No destinations have been connected to this activity yet.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: _ink.withValues(alpha: .58),
+                    ),
+                  )
+                  : Column(
+                    children: [
+                      for (var index = 0; index < related.length; index++) ...[
+                        _RelatedCard(
+                          item: related[index],
+                          onTap: () => onOpenRelated(related[index]),
+                        ),
+                        if (index != related.length - 1)
+                          const SizedBox(height: 11),
+                      ],
                     ],
-                  ],
-                ),
+                  ),
         ),
         const SizedBox(height: 18),
         _PremiumSection(
           icon: Icons.route_outlined,
           eyebrow: 'MATCHING SAFARIS',
           title: 'Tours featuring ${detail.name}',
-          child: data.tours.items.isEmpty
-              ? Text(
-                  'There are no published tours connected to this activity yet.',
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: _ink.withValues(alpha: .58),
-                  ),
-                )
-              : Column(
-                  children: [
-                    for (var index = 0;
+          child:
+              data.tours.items.isEmpty
+                  ? Text(
+                    'There are no published tours connected to this activity yet.',
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: _ink.withValues(alpha: .58),
+                    ),
+                  )
+                  : Column(
+                    children: [
+                      for (
+                        var index = 0;
                         index < data.tours.items.length;
-                        index++) ...[
-                      _TourCard(
-                        tour: data.tours.items[index],
-                        onTap: () => onOpenTour(data.tours.items[index]),
-                      ),
-                      if (index != data.tours.items.length - 1)
-                        const SizedBox(height: 12),
+                        index++
+                      ) ...[
+                        _TourCard(
+                          tour: data.tours.items[index],
+                          onTap: () => onOpenTour(data.tours.items[index]),
+                        ),
+                        if (index != data.tours.items.length - 1)
+                          const SizedBox(height: 12),
+                      ],
+                      if (data.tours.total > data.tours.items.length) ...[
+                        const SizedBox(height: 16),
+                        _ViewAllButton(
+                          label:
+                              'View All ${data.tours.total} Matching Safaris',
+                          icon: Icons.route_rounded,
+                          onPressed: onViewAllTours,
+                        ),
+                      ],
                     ],
-                    if (data.tours.total > data.tours.items.length) ...[
-                      const SizedBox(height: 16),
-                      _ViewAllButton(
-                        label:
-                            'View All ${data.tours.total} Matching Safaris',
-                        icon: Icons.route_rounded,
-                        onPressed: onViewAllTours,
-                      ),
-                    ],
-                  ],
-                ),
+                  ),
         ),
         if (data.providers.total > 0) ...[
           const SizedBox(height: 18),
@@ -477,13 +472,14 @@ class _Content extends StatelessWidget {
             title: 'Guides & operators for this activity',
             child: Column(
               children: [
-                for (var index = 0;
-                    index < data.providers.items.length;
-                    index++) ...[
+                for (
+                  var index = 0;
+                  index < data.providers.items.length;
+                  index++
+                ) ...[
                   _ProviderCard(
                     member: data.providers.items[index],
-                    onTap: () =>
-                        onOpenProvider(data.providers.items[index]),
+                    onTap: () => onOpenProvider(data.providers.items[index]),
                   ),
                   if (index != data.providers.items.length - 1)
                     const SizedBox(height: 11),
@@ -491,8 +487,7 @@ class _Content extends StatelessWidget {
                 if (data.providers.total > data.providers.items.length) ...[
                   const SizedBox(height: 16),
                   _ViewAllButton(
-                    label:
-                        'View All ${data.providers.total} Local Experts',
+                    label: 'View All ${data.providers.total} Local Experts',
                     icon: Icons.groups_rounded,
                     onPressed: onViewAllProviders,
                   ),
@@ -618,10 +613,7 @@ class _MatchingSafarisPageState extends State<_MatchingSafarisPage> {
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Matching Safaris',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
@@ -630,14 +622,12 @@ class _MatchingSafarisPageState extends State<_MatchingSafarisPage> {
           Text(
             widget.activity.name,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: _primary,
-                  fontWeight: FontWeight.w900,
-                ),
+              color: _primary,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 5),
-          Text(
-            '$_total matching ${_total == 1 ? 'safari' : 'safaris'}',
-          ),
+          Text('$_total matching ${_total == 1 ? 'safari' : 'safaris'}'),
           const SizedBox(height: 16),
           _SearchField(
             controller: _searchController,
@@ -657,14 +647,8 @@ class _MatchingSafarisPageState extends State<_MatchingSafarisPage> {
               ),
             ),
             items: const [
-              DropdownMenuItem(
-                value: 'best_match',
-                child: Text('Best Match'),
-              ),
-              DropdownMenuItem(
-                value: 'newest',
-                child: Text('Newest'),
-              ),
+              DropdownMenuItem(value: 'best_match', child: Text('Best Match')),
+              DropdownMenuItem(value: 'newest', child: Text('Newest')),
               DropdownMenuItem(
                 value: 'price_low',
                 child: Text('Price: Low to High'),
@@ -697,8 +681,7 @@ class _MatchingSafarisPageState extends State<_MatchingSafarisPage> {
                 tour: _items[index],
                 onTap: () => widget.onOpenTour(_items[index]),
               ),
-              if (index != _items.length - 1)
-                const SizedBox(height: 13),
+              if (index != _items.length - 1) const SizedBox(height: 13),
             ],
             if (_hasMore) ...[
               const SizedBox(height: 18),
@@ -716,11 +699,7 @@ class _MatchingSafarisPageState extends State<_MatchingSafarisPage> {
   }
 }
 
-enum _ProviderFilter {
-  all,
-  guides,
-  operators,
-}
+enum _ProviderFilter { all, guides, operators }
 
 class _LocalExpertsPage extends StatefulWidget {
   const _LocalExpertsPage({
@@ -844,10 +823,7 @@ class _LocalExpertsPageState extends State<_LocalExpertsPage> {
         surfaceTintColor: Colors.transparent,
         title: const Text(
           'Local Experts',
-          style: TextStyle(
-            color: _primary,
-            fontWeight: FontWeight.w900,
-          ),
+          style: TextStyle(color: _primary, fontWeight: FontWeight.w900),
         ),
       ),
       body: ListView(
@@ -856,14 +832,12 @@ class _LocalExpertsPageState extends State<_LocalExpertsPage> {
           Text(
             widget.activity.name,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  color: _primary,
-                  fontWeight: FontWeight.w900,
-                ),
+              color: _primary,
+              fontWeight: FontWeight.w900,
+            ),
           ),
           const SizedBox(height: 5),
-          Text(
-            '$_total local ${_total == 1 ? 'expert' : 'experts'}',
-          ),
+          Text('$_total local ${_total == 1 ? 'expert' : 'experts'}'),
           const SizedBox(height: 16),
           _SearchField(
             controller: _searchController,
@@ -921,8 +895,7 @@ class _LocalExpertsPageState extends State<_LocalExpertsPage> {
                 member: _items[index],
                 onTap: () => widget.onOpenProvider(_items[index]),
               ),
-              if (index != _items.length - 1)
-                const SizedBox(height: 11),
+              if (index != _items.length - 1) const SizedBox(height: 11),
             ],
             if (_hasMore) ...[
               const SizedBox(height: 18),
@@ -962,9 +935,7 @@ class _ViewAllButton extends StatelessWidget {
         onPressed: onPressed,
         style: OutlinedButton.styleFrom(
           foregroundColor: _primary,
-          side: BorderSide(
-            color: _primary.withValues(alpha: .22),
-          ),
+          side: BorderSide(color: _primary.withValues(alpha: .22)),
           shape: const StadiumBorder(),
         ),
         child: Row(
@@ -977,9 +948,7 @@ class _ViewAllButton extends StatelessWidget {
                 label,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  fontWeight: FontWeight.w900,
-                ),
+                style: const TextStyle(fontWeight: FontWeight.w900),
               ),
             ),
             const SizedBox(width: 5),
@@ -1010,10 +979,7 @@ class _SearchField extends StatelessWidget {
       textInputAction: TextInputAction.search,
       decoration: InputDecoration(
         hintText: hint,
-        prefixIcon: const Icon(
-          Icons.search_rounded,
-          color: Color(0xFF165B5D),
-        ),
+        prefixIcon: const Icon(Icons.search_rounded, color: Color(0xFF165B5D)),
         filled: true,
         fillColor: Colors.white,
         border: OutlineInputBorder(
@@ -1047,16 +1013,11 @@ class _FilterChip extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(999),
         child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: 15,
-            vertical: 10,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(999),
             border: Border.all(
-              color: selected
-                  ? _primary
-                  : _primary.withValues(alpha: .12),
+              color: selected ? _primary : _primary.withValues(alpha: .12),
             ),
           ),
           child: Text(
@@ -1110,21 +1071,20 @@ class _LoadMoreButton extends StatelessWidget {
               backgroundColor: const Color(0xFF165B5D),
               shape: const StadiumBorder(),
             ),
-            icon: loading
-                ? const SizedBox(
-                    width: 18,
-                    height: 18,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: Colors.white,
-                    ),
-                  )
-                : const Icon(Icons.expand_more_rounded),
+            icon:
+                loading
+                    ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2,
+                        color: Colors.white,
+                      ),
+                    )
+                    : const Icon(Icons.expand_more_rounded),
             label: Text(
               loading ? 'Loading...' : 'Load $next More',
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.w900),
             ),
           ),
         ),
@@ -1159,9 +1119,7 @@ class _PremiumSection extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(
-          color: _primary.withValues(alpha: .08),
-        ),
+        border: Border.all(color: _primary.withValues(alpha: .08)),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: .04),
@@ -1182,11 +1140,7 @@ class _PremiumSection extends StatelessWidget {
                   color: _primary.withValues(alpha: .08),
                   borderRadius: BorderRadius.circular(13),
                 ),
-                child: Icon(
-                  icon,
-                  color: _primary,
-                  size: 21,
-                ),
+                child: Icon(icon, color: _primary, size: 21),
               ),
               const SizedBox(width: 11),
               Expanded(
@@ -1224,10 +1178,7 @@ class _PremiumSection extends StatelessWidget {
 }
 
 class _RelatedCard extends StatelessWidget {
-  const _RelatedCard({
-    required this.item,
-    required this.onTap,
-  });
+  const _RelatedCard({required this.item, required this.onTap});
 
   final CatalogItem item;
   final VoidCallback onTap;
@@ -1267,10 +1218,9 @@ class _RelatedCard extends StatelessWidget {
                         item.name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style:
-                            Theme.of(context).textTheme.titleSmall?.copyWith(
-                                  fontWeight: FontWeight.w900,
-                                ),
+                        style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w900,
+                        ),
                       ),
                       if (item.tagline?.trim().isNotEmpty == true) ...[
                         const SizedBox(height: 5),
@@ -1278,13 +1228,13 @@ class _RelatedCard extends StatelessWidget {
                           item.tagline!,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context)
-                              .textTheme
-                              .bodySmall
-                              ?.copyWith(
-                                color: const Color(0xFF17211F)
-                                    .withValues(alpha: .56),
-                              ),
+                          style: Theme.of(
+                            context,
+                          ).textTheme.bodySmall?.copyWith(
+                            color: const Color(
+                              0xFF17211F,
+                            ).withValues(alpha: .56),
+                          ),
                         ),
                       ],
                     ],
@@ -1307,10 +1257,7 @@ class _RelatedCard extends StatelessWidget {
 }
 
 class _TourCard extends StatelessWidget {
-  const _TourCard({
-    required this.tour,
-    required this.onTap,
-  });
+  const _TourCard({required this.tour, required this.onTap});
 
   final OperatorTour tour;
   final VoidCallback onTap;
@@ -1321,9 +1268,10 @@ class _TourCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final destination = tour.destinationNames.isEmpty
-        ? 'East Africa'
-        : tour.destinationNames.first;
+    final destination =
+        tour.destinationNames.isEmpty
+            ? 'East Africa'
+            : tour.destinationNames.first;
 
     return Material(
       elevation: 10,
@@ -1359,11 +1307,14 @@ class _TourCard extends StatelessWidget {
                             vertical: 4,
                           ),
                           decoration: BoxDecoration(
-                            color: tour.isMultiCountry
-                                ? const Color(0xFFF46627)
-                                    .withValues(alpha: .12)
-                                : const Color(0xFF165B5D)
-                                    .withValues(alpha: .08),
+                            color:
+                                tour.isMultiCountry
+                                    ? const Color(
+                                      0xFFF46627,
+                                    ).withValues(alpha: .12)
+                                    : const Color(
+                                      0xFF165B5D,
+                                    ).withValues(alpha: .08),
                             borderRadius: BorderRadius.circular(999),
                           ),
                           child: Text(
@@ -1373,9 +1324,10 @@ class _TourCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              color: tour.isMultiCountry
-                                  ? const Color(0xFFF46627)
-                                  : const Color(0xFF165B5D),
+                              color:
+                                  tour.isMultiCountry
+                                      ? const Color(0xFFF46627)
+                                      : const Color(0xFF165B5D),
                               fontSize: 9.5,
                               fontWeight: FontWeight.w900,
                               letterSpacing: .3,
@@ -1419,8 +1371,9 @@ class _TourCard extends StatelessWidget {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: theme.textTheme.bodySmall?.copyWith(
-                                color: const Color(0xFF17211F)
-                                    .withValues(alpha: .56),
+                                color: const Color(
+                                  0xFF17211F,
+                                ).withValues(alpha: .56),
                               ),
                             ),
                           ),
@@ -1464,10 +1417,7 @@ class _TourCard extends StatelessWidget {
 }
 
 class _ProviderCard extends StatelessWidget {
-  const _ProviderCard({
-    required this.member,
-    required this.onTap,
-  });
+  const _ProviderCard({required this.member, required this.onTap});
 
   final CommunityMember member;
   final VoidCallback onTap;
@@ -1480,9 +1430,7 @@ class _ProviderCard extends StatelessWidget {
       alignment: Alignment.center,
       color: const Color(0xFFE7F0ED),
       child: Icon(
-        member.isGuide
-            ? Icons.person_outline_rounded
-            : Icons.business_outlined,
+        member.isGuide ? Icons.person_outline_rounded : Icons.business_outlined,
         color: const Color(0xFF165B5D),
       ),
     );
@@ -1509,8 +1457,7 @@ class _ProviderCard extends StatelessWidget {
                 padding: const EdgeInsets.all(2),
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  shape:
-                      member.isGuide ? BoxShape.circle : BoxShape.rectangle,
+                  shape: member.isGuide ? BoxShape.circle : BoxShape.rectangle,
                   borderRadius:
                       member.isGuide ? null : BorderRadius.circular(13),
                   boxShadow: [
@@ -1522,16 +1469,18 @@ class _ProviderCard extends StatelessWidget {
                   ],
                 ),
                 child: ClipRRect(
-                  borderRadius: member.isGuide
-                      ? BorderRadius.circular(999)
-                      : BorderRadius.circular(10),
-                  child: member.profilePhotoUrl.isEmpty
-                      ? fallback
-                      : Image.network(
-                          member.profilePhotoUrl,
-                          fit: member.isGuide ? BoxFit.cover : BoxFit.contain,
-                          errorBuilder: (_, __, ___) => fallback,
-                        ),
+                  borderRadius:
+                      member.isGuide
+                          ? BorderRadius.circular(999)
+                          : BorderRadius.circular(10),
+                  child:
+                      member.profilePhotoUrl.isEmpty
+                          ? fallback
+                          : Image.network(
+                            member.profilePhotoUrl,
+                            fit: member.isGuide ? BoxFit.cover : BoxFit.contain,
+                            errorBuilder: (_, __, ___) => fallback,
+                          ),
                 ),
               ),
               const SizedBox(width: 11),
@@ -1591,10 +1540,7 @@ class _ProviderCard extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right_rounded,
-                color: Color(0xFF165B5D),
-              ),
+              const Icon(Icons.chevron_right_rounded, color: Color(0xFF165B5D)),
             ],
           ),
         ),
@@ -1604,10 +1550,7 @@ class _ProviderCard extends StatelessWidget {
 }
 
 class _BorderedImage extends StatelessWidget {
-  const _BorderedImage({
-    required this.imageUrl,
-    required this.fallbackIcon,
-  });
+  const _BorderedImage({required this.imageUrl, required this.fallbackIcon});
 
   final String imageUrl;
   final IconData fallbackIcon;
@@ -1617,32 +1560,26 @@ class _BorderedImage extends StatelessWidget {
     final fallback = Container(
       color: const Color(0xFFE4EFEC),
       alignment: Alignment.center,
-      child: Icon(
-        fallbackIcon,
-        color: const Color(0xFF165B5D),
-        size: 30,
-      ),
+      child: Icon(fallbackIcon, color: const Color(0xFF165B5D), size: 30),
     );
 
-    final image = imageUrl.isEmpty
-        ? fallback
-        : Image.network(
-            imageUrl,
-            width: double.infinity,
-            height: double.infinity,
-            fit: BoxFit.cover,
-            errorBuilder: (_, __, ___) => fallback,
-          );
+    final image =
+        imageUrl.isEmpty
+            ? fallback
+            : Image.network(
+              imageUrl,
+              width: double.infinity,
+              height: double.infinity,
+              fit: BoxFit.cover,
+              errorBuilder: (_, __, ___) => fallback,
+            );
 
     return Padding(
       padding: const EdgeInsets.all(8),
       child: Container(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: Colors.white,
-            width: 2,
-          ),
+          border: Border.all(color: Colors.white, width: 2),
           boxShadow: [
             BoxShadow(
               color: Colors.black.withValues(alpha: .08),
@@ -1651,10 +1588,7 @@ class _BorderedImage extends StatelessWidget {
             ),
           ],
         ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(14),
-          child: image,
-        ),
+        child: ClipRRect(borderRadius: BorderRadius.circular(14), child: image),
       ),
     );
   }
@@ -1681,25 +1615,15 @@ class _EmptySearchState extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Icon(
-            icon,
-            size: 40,
-            color: const Color(0xFF165B5D),
-          ),
+          Icon(icon, size: 40, color: const Color(0xFF165B5D)),
           const SizedBox(height: 10),
           Text(
             title,
             textAlign: TextAlign.center,
-            style: const TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-            ),
+            style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
           ),
           const SizedBox(height: 5),
-          Text(
-            message,
-            textAlign: TextAlign.center,
-          ),
+          Text(message, textAlign: TextAlign.center),
         ],
       ),
     );
@@ -1713,17 +1637,13 @@ class _PageLoader extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Padding(
       padding: EdgeInsets.symmetric(vertical: 50),
-      child: Center(
-        child: CircularProgressIndicator(),
-      ),
+      child: Center(child: CircularProgressIndicator()),
     );
   }
 }
 
 class _InlineError extends StatelessWidget {
-  const _InlineError({
-    required this.onRetry,
-  });
+  const _InlineError({required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -1756,9 +1676,7 @@ class _LoadingBody extends StatelessWidget {
 }
 
 class _ErrorBody extends StatelessWidget {
-  const _ErrorBody({
-    required this.onRetry,
-  });
+  const _ErrorBody({required this.onRetry});
 
   final VoidCallback onRetry;
 
@@ -1782,10 +1700,7 @@ class _ErrorBody extends StatelessWidget {
           const Text(
             'This page could not be loaded',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontWeight: FontWeight.w900,
-              fontSize: 17,
-            ),
+            style: TextStyle(fontWeight: FontWeight.w900, fontSize: 17),
           ),
           const SizedBox(height: 6),
           const Text(
@@ -1809,9 +1724,10 @@ class _ErrorBody extends StatelessWidget {
 }
 
 String _price(OperatorTour tour) {
-  final amount = tour.price == tour.price.roundToDouble()
-      ? tour.price.toStringAsFixed(0)
-      : tour.price.toStringAsFixed(2);
+  final amount =
+      tour.price == tour.price.roundToDouble()
+          ? tour.price.toStringAsFixed(0)
+          : tour.price.toStringAsFixed(2);
 
   return '${tour.currency.isEmpty ? 'USD' : tour.currency} $amount';
 }

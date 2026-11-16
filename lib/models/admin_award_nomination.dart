@@ -45,19 +45,22 @@ class AdminAwardNomination {
       profilePhoto: profile['profile_photo']?.toString(),
       verifiedGuide:
           (guide['provider_verification_status']?.toString() ?? '') ==
-              'verified',
+          'verified',
       company: profile['company_name']?.toString(),
       country: profile['country']?.toString(),
       yearsExperience: _int(profile['years_experience']),
       status: json['status']?.toString() ?? 'pending',
-      ratings: rawRatings is List
-          ? rawRatings
-              .whereType<Map>()
-              .map((e) => AdminNominationRating.fromJson(
-                    Map<String, dynamic>.from(e),
-                  ))
-              .toList()
-          : const [],
+      ratings:
+          rawRatings is List
+              ? rawRatings
+                  .whereType<Map>()
+                  .map(
+                    (e) => AdminNominationRating.fromJson(
+                      Map<String, dynamic>.from(e),
+                    ),
+                  )
+                  .toList()
+              : const [],
       supportingComment:
           (json['supporting_comment'] ?? json['nomination_statement'])
               ?.toString(),
@@ -67,21 +70,19 @@ class AdminAwardNomination {
 }
 
 class AdminNominationRating {
-  const AdminNominationRating({
-    required this.name,
-    required this.rating,
-  });
+  const AdminNominationRating({required this.name, required this.rating});
 
   final String name;
   final int rating;
 
   factory AdminNominationRating.fromJson(Map<String, dynamic> json) {
     return AdminNominationRating(
-      name: (json['criterion_name'] ??
-              json['name'] ??
-              json['criterion_key'] ??
-              'Criterion')
-          .toString(),
+      name:
+          (json['criterion_name'] ??
+                  json['name'] ??
+                  json['criterion_key'] ??
+                  'Criterion')
+              .toString(),
       rating: _int(json['rating']),
     );
   }
