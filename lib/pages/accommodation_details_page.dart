@@ -5,8 +5,7 @@ import '../models/catalog_item.dart';
 import '../models/accommodation_room_type.dart';
 import '../services/accommodation_room_type_service.dart';
 
-/// Tourist-facing details for an accommodation already included in the
-/// destination response. No additional API endpoint is required.
+/// Tourist-facing accommodation details, with a gallery loaded from the API.
 class AccommodationDetailsPage extends StatefulWidget {
   const AccommodationDetailsPage({super.key, required this.accommodation});
 
@@ -25,6 +24,40 @@ class _AccommodationDetailsPageState extends State<AccommodationDetailsPage> {
 
   final PageController _galleryController = PageController();
   int _selectedPhoto = 0;
+  List<String>? _remoteGallery;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadGallery();
+  }
+
+  Future<void> _loadGallery() async {
+    try {
+      final service = await AccommodationRoomTypeService.forCurrentApp();
+      final details = await service.details(widget.accommodation.id);
+      final images = details['images'];
+      if (images is! List) return;
+      final urls = images
+          .whereType<String>()
+          .map((url) => url.trim())
+          .where((url) => url.isNotEmpty)
+          .toSet()
+          .toList();
+      if (!mounted) return;
+      setState(() {
+        _remoteGallery = urls;
+        _selectedPhoto = 0;
+      });
+      if (_galleryController.hasClients) {
+        _galleryController.jumpToPage(0);
+      }
+    } catch (error) {
+      // Keep the destination's existing photos if details are unavailable.
+      debugPrint('Accommodation gallery unavailable: $error');
+    }
+  }
+
   late final Future<List<AccommodationRoomType>> _roomTypesFuture =
       _loadRoomTypes();
 
@@ -43,7 +76,9 @@ class _AccommodationDetailsPageState extends State<AccommodationDetailsPage> {
 
   @override
   Widget build(BuildContext context) {
-    final photos = accommodation.galleryUrls;
+    final photos = _remoteGallery != null && _remoteGallery!.isNotEmpty
+        ? _remoteGallery!
+        : accommodation.galleryUrls;
     return Scaffold(
       backgroundColor: _canvas,
       appBar: AppBar(

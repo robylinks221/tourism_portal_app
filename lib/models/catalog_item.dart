@@ -198,7 +198,7 @@ class Accommodation {
       location: json['location']?.toString() ?? '',
       description: json['description']?.toString() ?? '',
       image: json['image']?.toString(),
-      gallery: _strings(json['gallery']),
+      gallery: <String>{..._strings(json['gallery']), ..._strings(json['images'])}.toList(),
       pricePerNight:
           double.tryParse(json['price_per_night']?.toString() ?? '') ?? 0,
       currency: json['currency']?.toString() ?? 'USD',

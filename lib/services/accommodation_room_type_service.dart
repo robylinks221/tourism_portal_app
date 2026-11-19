@@ -48,6 +48,10 @@ class AccommodationRoomTypeService {
     return Map<String, dynamic>.from(data);
   }
 
+  /// Public accommodation details return an unwrapped JSON object with images.
+  Future<Map<String, dynamic>> details(int accommodationId) =>
+      _send('GET', '/accommodations/$accommodationId');
+
   Future<List<AccommodationRoomType>> list(int accommodationId) async {
     final json = await _send(
       'GET',
