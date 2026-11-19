@@ -276,6 +276,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
   final _formKey = GlobalKey<FormState>();
   final _picker = ImagePicker();
   final _nameController = TextEditingController();
+  final _emailController = TextEditingController();
   final _phoneController = TextEditingController();
   final _biographyController = TextEditingController();
   final _companyNameController = TextEditingController();
@@ -312,6 +313,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
     final user = _user;
     if (user != null) {
       _nameController.text = user.name;
+      _emailController.text = user.email;
       _contactPersonController.text = user.name;
     }
     if (user?.role == 'tourist_guide' || user?.role == 'tour_operator') {
@@ -464,6 +466,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
   void dispose() {
     for (final controller in [
       _nameController,
+      _emailController,
       _phoneController,
       _biographyController,
       _companyNameController,
@@ -610,6 +613,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
 
     final role = _user!.role;
     final fields = <String, String>{
+      if (widget.isEditing) 'email': _emailController.text.trim().toLowerCase(),
       'country': _country!,
       'phone': _completePhone,
     };
@@ -1172,13 +1176,26 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: TextFormField(
-        initialValue: email,
-        enabled: false,
-        decoration: const InputDecoration(
+        controller: _emailController,
+        enabled: widget.isEditing,
+        keyboardType: TextInputType.emailAddress,
+        textCapitalization: TextCapitalization.none,
+        autocorrect: false,
+        decoration: InputDecoration(
           labelText: 'Account email',
-          prefixIcon: Icon(Icons.email_outlined),
-          helperText: 'Captured from account registration',
+          prefixIcon: const Icon(Icons.email_outlined),
+          helperText: widget.isEditing
+              ? 'Use an email address you can access.'
+              : 'You can change your email after completing your profile.',
         ),
+        validator: (value) {
+          final email = value?.trim() ?? '';
+          if (email.isEmpty) return 'Email address is required.';
+          if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(email)) {
+            return 'Enter a valid email address.';
+          }
+          return null;
+        },
       ),
     );
   }
@@ -1275,7 +1292,7 @@ class _CompleteProfilePageState extends State<CompleteProfilePage> {
               SizedBox(width: 9),
               Expanded(
                 child: Text(
-                  'The verified badge is granted only after an administrator reviews the profile. Editing professional details returns a verified profile to pending review.',
+                  'The verified badge is granted only after an administrator reviews the profile. Once an administrator verifies your account, editing your profile does not remove your verified status.',
                 ),
               ),
             ],

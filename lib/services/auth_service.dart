@@ -296,6 +296,16 @@ class AuthService {
       }
 
       currentUser = AuthUser.fromJson(Map<String, dynamic>.from(userJson));
+      // Keep a remembered login email in sync after an account email change.
+      if (path == '/profile' && fields.containsKey('email')) {
+        final remembered = await _storage.read(key: _rememberLoginKey);
+        if (remembered == 'true') {
+          await _storage.write(
+            key: _rememberedEmailKey,
+            value: currentUser!.email.trim().toLowerCase(),
+          );
+        }
+      }
       // An image upload can succeed while the old URL is still cached by the
       // image provider. Bump the revision and resolve the canonical image path.
       if (files.isNotEmpty || fileLists.isNotEmpty) {

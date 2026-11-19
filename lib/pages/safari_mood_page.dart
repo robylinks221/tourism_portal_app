@@ -655,7 +655,7 @@ class _TourRowCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 146,
+          height: 156,
           child: Row(
             children: [
               SizedBox(
@@ -832,7 +832,7 @@ class _CatalogRowCard extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: SizedBox(
-          height: 116,
+          height: 144,
           child: Row(
             children: [
               SizedBox(
